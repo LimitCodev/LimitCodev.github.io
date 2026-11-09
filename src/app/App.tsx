@@ -73,40 +73,19 @@ export default function App() {
         return;
       }
     }
-    console.log('Message sent:', message);
+    window.location.href = `mailto:callirgos.josue2015@gmail.com?subject=${encodeURIComponent('Contacto desde tu portafolio')}&body=${encodeURIComponent(message)}`;
     setMessage('');
     setIsContactOpen(false);
     setLastMessageTime(Date.now());
   };
 
 const handleDownloadCV = () => {
-    const cvLinks: Record<Language, string> = {
-      de: '/cv/CV_Aleman.pdf',
-      es: '/cv/CV_Espanol.pdf',
-      fr: '/cv/CV_Frances.pdf',
-      hi: '/cv/CV_Hindu.pdf',
-      en: '/cv/CV_English.pdf',
-      it: '/cv/CV_Italiano.pdf',
-      pt: '/cv/CV_Portugues.pdf',
-    };
-    
-    // 1. Identificamos el nombre del idioma (tu código original)
-    const languageName = languages.find(l => l.code === language)?.name || 'Español';
-    const cvUrl = cvLinks[language];
-
-    // 2. Lógica de descarga real
     const link = document.createElement('a');
-    link.href = cvUrl;
-    
-    // Esto le da un nombre bonito al archivo cuando el usuario lo reciba
-    link.setAttribute('download', `CV_Josue_${languageName}.pdf`); 
-    
+    link.href = '/cv/CV_Espanol.pdf';
+    link.setAttribute('download', 'CV_Alex_Ynocencio.pdf');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-
-    // 3. Feedback en consola (sustituye al molesto alert si prefieres)
-    console.log(`Iniciando descarga: CV en ${languageName} desde ${cvUrl}`);
   };
 
   const handleSearch = (e: React.FormEvent) => {
@@ -303,11 +282,6 @@ const handleDownloadCV = () => {
               <span className="hidden sm:inline">{t('downloadCV')}</span>
               <span className="sm:hidden">CV</span>
             </Button>
-            <div className="hidden md:block absolute top-full left-1/2 -translate-x-1/2 mt-1 w-48 text-center">
-              <span className={`text-[10px] leading-[1.2] ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`}>
-                {t('cvNote')}
-              </span>
-            </div>
           </div>
 
           {/* Profile Image */}
@@ -523,7 +497,6 @@ const handleDownloadCV = () => {
               </h2>
               <div className={`text-sm ${isDark ? 'text-[#bdc1c6]' : 'text-gray-700'}`}>
                 <p><span className="font-semibold">{t('nationality')}:</span> {t('nationalityValue')}</p>
-                <p><span className="font-semibold">{t('age')}:</span> {t('ageValue')}</p>
                 <p className="mt-3"><span className="font-semibold">{t('skills')}:</span></p>
                 <p className="mt-1">{t('skillsList')}</p>
               </div>
