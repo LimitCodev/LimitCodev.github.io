@@ -39,10 +39,10 @@ export function AllProjectsView({ isDark, language, t }: AllProjectsViewProps) {
               {/* Project Content */}
               <div className="flex-1">
                 <a
-                  href={project.link}
+                  href={project.link || undefined}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-2xl text-[#1a0dab] hover:underline cursor-pointer block mb-2"
+                  className={`text-2xl ${isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]'} hover:underline cursor-pointer block mb-2`}
                 >
                   {project.title[language]}
                 </a>
