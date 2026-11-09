@@ -1,4 +1,4 @@
-import { Language } from '../../utils/translations';
+import { Language, localized } from '../../utils/translations';
 import { projects } from '../../data/projects';
 import { platforms } from '../../data/platforms';
 
@@ -60,8 +60,8 @@ export function SearchResults({ isDark, language, t, query }: SearchResultsProps
       },
       { 
         title: { es: 'Cloud y Herramientas', en: 'Cloud and Tools', pt: 'Cloud e Ferramentas', de: 'Cloud und Werkzeuge', fr: 'Cloud et Outils', it: 'Cloud e Strumenti', hi: 'क्लाउड और उपकरण' },
-        desc: { es: 'Azure, Google Cloud, Oracle Cloud, Docker, Git', en: 'Azure, Google Cloud, Oracle Cloud, Docker, Git', pt: 'Azure, Google Cloud, Oracle Cloud, Docker, Git', de: 'Azure, Google Cloud, Oracle Cloud, Docker, Git', fr: 'Azure, Google Cloud, Oracle Cloud, Docker, Git', it: 'Azure, Google Cloud, Oracle Cloud, Docker, Git', hi: 'Azure, Google Cloud, Oracle Cloud, Docker, Git' },
-        searchText: 'cloud azure google oracle docker git herramientas tools ferramentas werkzeuge outils strumenti उपकरण'
+        desc: { es: 'Azure, Google Cloud, Docker, Git', en: 'Azure, Google Cloud, Docker, Git', pt: 'Azure, Google Cloud, Docker, Git', de: 'Azure, Google Cloud, Docker, Git', fr: 'Azure, Google Cloud, Docker, Git', it: 'Azure, Google Cloud, Docker, Git', hi: 'Azure, Google Cloud, Docker, Git' },
+        searchText: 'cloud azure google docker git herramientas tools ferramentas werkzeuge outils strumenti उपकरण'
       },
     ];
 
@@ -80,14 +80,9 @@ export function SearchResults({ isDark, language, t, query }: SearchResultsProps
     // Search in Scientific aspect
     const scientificKeywords = [
       {
-        title: { es: 'Open Source - Ecosistema Python', en: 'Open Source - Python Ecosystem', pt: 'Código Aberto - Ecossistema Python', de: 'Open Source - Python-Ökosystem', fr: 'Open Source - Écosystème Python', it: 'Open Source - Ecosistema Python', hi: 'ओपन सोर्स - Python इकोसिस्टम' },
-        desc: { es: 'Contribuciones al ecosistema Python con paquetes publicados en PyPI', en: 'Contributions to Python ecosystem with packages published on PyPI', pt: 'Contribuições ao ecossistema Python com pacotes publicados no PyPI', de: 'Beiträge zum Python-Ökosystem mit auf PyPI veröffentlichten Paketen', fr: 'Contributions à l\'écosystème Python avec des packages publiés sur PyPI', it: 'Contributi all\'ecosistema Python con pacchetti pubblicati su PyPI', hi: 'PyPI पर प्रकाशित पैकेज के साथ Python इकोसिस्टम में योगदान' },
-        searchText: 'open source python pypi investigación research científico scientific ecosistema ecosystem ökosystem écosystème ecossistema सोर्स'
-      },
-      {
-        title: { es: 'Open Source - JavaScript/TypeScript', en: 'Open Source - JavaScript/TypeScript', pt: 'Código Aberto - JavaScript/TypeScript', de: 'Open Source - JavaScript/TypeScript', fr: 'Open Source - JavaScript/TypeScript', it: 'Open Source - JavaScript/TypeScript', hi: 'ओपन सोर्स - JavaScript/TypeScript' },
-        desc: { es: 'Paquetes publicados en npm para el ecosistema JavaScript/TypeScript', en: 'Packages published on npm for JavaScript/TypeScript ecosystem', pt: 'Pacotes publicados no npm para o ecossistema JavaScript/TypeScript', de: 'Auf npm veröffentlichte Pakete für das JavaScript/TypeScript-Ökosystem', fr: 'Packages publiés sur npm pour l\'écosystème JavaScript/TypeScript', it: 'Pacchetti pubblicati su npm per l\'ecosistema JavaScript/TypeScript', hi: 'JavaScript/TypeScript इकोसिस्टम के लिए npm पर प्रकाशित पैकेज' },
-        searchText: 'open source javascript typescript npm investigación research ecosistema ecosystem ökosystem écosystème सोर्स'
+        title: localized("Visión por computadora en tiempo real", "Real-time computer vision"),
+        desc: localized("VigiaCallao: YOLO26n, BoT-SORT y alertas en tiempo real", "VigiaCallao: YOLO26n, BoT-SORT and real-time alerts"),
+        searchText: 'yolo vision visión computadora computer callao vigia video alertas alerts investigación research científico scientific'
       },
     ];
 
@@ -111,8 +106,8 @@ export function SearchResults({ isDark, language, t, query }: SearchResultsProps
         searchText: 'universidad unac callao ingeniería sistemas university engineering student educación education universität université università विश्वविद्यालय'
       },
       {
-        title: { es: 'Certificaciones Microsoft Azure', en: 'Microsoft Azure Certifications', pt: 'Certificações Microsoft Azure', de: 'Microsoft Azure-Zertifizierungen', fr: 'Certifications Microsoft Azure', it: 'Certificazioni Microsoft Azure', hi: 'Microsoft Azure प्रमाणपत्र' },
-        desc: { es: 'Azure AI Engineer Associate (AZ-204)', en: 'Azure AI Engineer Associate (AZ-204)', pt: 'Azure AI Engineer Associate (AZ-204)', de: 'Azure AI Engineer Associate (AZ-204)', fr: 'Azure AI Engineer Associate (AZ-204)', it: 'Azure AI Engineer Associate (AZ-204)', hi: 'Azure AI Engineer Associate (AZ-204)' },
+        title: localized("Bootcamp Azure AI Engineer Associate", "Azure AI Engineer Associate Bootcamp"),
+        desc: localized("Código Facilito, 2025", "Código Facilito, 2025"),
         searchText: 'certificación microsoft azure certification ai engineer zertifizierung प्रमाणपत्र certificazione'
       },
       {
@@ -223,10 +218,10 @@ export function SearchResults({ isDark, language, t, query }: SearchResultsProps
             
             {/* Title */}
             <a
-              href={result.url}
+              href={/^https?:/.test(result.url) ? result.url : undefined}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xl text-[#1a0dab] hover:underline cursor-pointer block mb-2"
+              className={`text-xl ${isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]'} hover:underline cursor-pointer block mb-2`}
             >
               {result.title}
             </a>
