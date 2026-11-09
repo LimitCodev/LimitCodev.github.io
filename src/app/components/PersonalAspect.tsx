@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Language } from '../../utils/translations';
+import { Language, localized } from '../../utils/translations';
 import { SortSelector } from './SortSelector';
 
 interface PersonalAspectProps {
@@ -11,99 +11,31 @@ interface PersonalAspectProps {
 export function PersonalAspect({ isDark, language, t }: PersonalAspectProps) {
   const [sortBy, setSortBy] = useState<'date' | 'relevance'>('date');
 
-  const personalData = {
-    name: 'Alex Ynocencio',
-    phone: '',
-    email: '',
-    linkedin: 'ynocencio-alex-342862332',
-    github: 'LimitCodev',
-    portfolio: 'LimitCodev.github.io',
-  };
-
   const searchResults = [
     {
-      title: {
-        es: 'Alex Ynocencio - Portafolio Personal',
-        en: 'Alex Ynocencio - Personal Portfolio',
-        pt: 'Alex Ynocencio - Portfólio Pessoal',
-        de: 'Alex Ynocencio - Persönliches Portfolio',
-        fr: 'Alex Ynocencio - Portfolio Personnel',
-        it: 'Alex Ynocencio - Portfolio Personale',
-        hi: 'Alex Ynocencio - व्यक्तिगत पोर्टफोलियो',
-      },
-      url: personalData.portfolio,
-      description: {
-        es: `Estudiante de Ingeniería de Sistemas en la Universidad Nacional del Callao. Desarrollador con pasión por la tecnología y la innovación. Contacto: ${personalData.email} | Tel: ${personalData.phone}`,
-        en: `Systems Engineering Student at Universidad Nacional del Callao. Developer with passion for technology and innovation. Contact: ${personalData.email} | Phone: ${personalData.phone}`,
-        pt: `Estudante de Engenharia de Sistemas na Universidad Nacional del Callao. Desenvolvedor apaixonado por tecnologia e inovação. Contato: ${personalData.email} | Tel: ${personalData.phone}`,
-        de: `Systemtechnik-Student an der Universidad Nacional del Callao. Entwickler mit Leidenschaft für Technologie und Innovation. Kontakt: ${personalData.email} | Tel: ${personalData.phone}`,
-        fr: `Étudiant en génie des systèmes à l'Universidad Nacional del Callao. Développeur passionné de technologie et d'innovation. Contact: ${personalData.email} | Tél: ${personalData.phone}`,
-        it: `Studente di Ingegneria dei Sistemi presso Universidad Nacional del Callao. Sviluppatore appassionato di tecnologia e innovazione. Contatto: ${personalData.email} | Tel: ${personalData.phone}`,
-        hi: `Universidad Nacional del Callao में सिस्टम इंजीनियरिंग का छात्र। प्रौद्योगिकी और नवाचार के प्रति जुनूनी डेवलपर। संपर्क: ${personalData.email} | फोन: ${personalData.phone}`,
-      },
+      title: localized("Alex Ynocencio - Portafolio Personal", "Alex Ynocencio - Personal Portfolio"),
+      url: "https://limitcodev.github.io/",
+      description: localized("Estudiante de Ingeniería de Sistemas en la Universidad Nacional del Callao, en el Tercio Superior. Construyo pipelines de datos y sistemas de monitoreo en tiempo real.", "Systems Engineering student at Universidad Nacional del Callao, in the top third of my school. I build data pipelines and real-time monitoring systems."),
     },
     {
-      title: {
-        es: 'GitHub - LimitCodev',
-        en: 'GitHub - LimitCodev',
-        pt: 'GitHub - LimitCodev',
-        de: 'GitHub - LimitCodev',
-        fr: 'GitHub - LimitCodev',
-        it: 'GitHub - LimitCodev',
-        hi: 'GitHub - LimitCodev',
-      },
-      url: `https://github.com/${personalData.github}`,
-      description: {
-        es: 'Proyectos de código abierto y contribuciones a la comunidad de desarrollo. Especialización en Python, JavaScript/TypeScript, y desarrollo de sistemas IoT con ESP32.',
-        en: 'Open source projects and contributions to the development community. Specialization in Python, JavaScript/TypeScript, and IoT systems development with ESP32.',
-        pt: 'Projetos de código aberto e contribuições para a comunidade de desenvolvimento. Especialização em Python, JavaScript/TypeScript e desenvolvimento de sistemas IoT com ESP32.',
-        de: 'Open-Source-Projekte und Beiträge zur Entwickler-Community. Spezialisierung auf Python, JavaScript/TypeScript und IoT-Systementwicklung mit ESP32.',
-        fr: 'Projets open source et contributions à la communauté de développement. Spécialisation en Python, JavaScript/TypeScript et développement de systèmes IoT avec ESP32.',
-        it: 'Progetti open source e contributi alla comunità di sviluppo. Specializzazione in Python, JavaScript/TypeScript e sviluppo di sistemi IoT con ESP32.',
-        hi: 'ओपन सोर्स परियोजनाएँ और विकास समुदाय में योगदान। Python, JavaScript/TypeScript और ESP32 के साथ IoT सिस्टम विकास में विशेषज्ञता।',
-      },
+      title: localized("GitHub - LimitCodev", "GitHub - LimitCodev"),
+      url: "https://github.com/LimitCodev",
+      description: localized("Proyectos en Python, TypeScript, Dart y PHP: analítica de video, apps móviles, dashboards de datos y aplicaciones web.", "Projects in Python, TypeScript, Dart and PHP: video analytics, mobile apps, data dashboards and web applications."),
     },
     {
-      title: {
-        es: 'LinkedIn - Ynocencio Alex',
-        en: 'LinkedIn - Ynocencio Alex',
-        pt: 'LinkedIn - Ynocencio Alex',
-        de: 'LinkedIn - Ynocencio Alex',
-        fr: 'LinkedIn - Ynocencio Alex',
-        it: 'LinkedIn - Ynocencio Alex',
-        hi: 'LinkedIn - Ynocencio Alex',
-      },
-      url: `https://linkedin.com/in/${personalData.linkedin}`,
-      description: {
-        es: 'Perfil profesional con experiencia en desarrollo de software, análisis de datos y proyectos de investigación científica. Certificaciones en Microsoft Azure, BigData Academy y más.',
-        en: 'Professional profile with experience in software development, data analysis and scientific research projects. Certifications in Microsoft Azure, BigData Academy and more.',
-        pt: 'Perfil profissional com experiência em desenvolvimento de software, análise de dados e projetos de pesquisa científica. Certificações em Microsoft Azure, BigData Academy e mais.',
-        de: 'Professionelles Profil mit Erfahrung in Softwareentwicklung, Datenanalyse und wissenschaftlichen Forschungsprojekten. Zertifizierungen in Microsoft Azure, BigData Academy und mehr.',
-        fr: 'Profil professionnel avec expérience en développement logiciel, analyse de données et projets de recherche scientifique. Certifications Microsoft Azure, BigData Academy et plus.',
-        it: 'Profilo professionale con esperienza nello sviluppo software, analisi dati e progetti di ricerca scientifica. Certificazioni in Microsoft Azure, BigData Academy e altro.',
-        hi: 'सॉफ्टवेयर विकास, डेटा विश्लेषण और वैज्ञानिक अनुसंधान परियोजनाओं में अनुभव के साथ पेशेवर प्रोफ़ाइल। Microsoft Azure, BigData Academy और अधिक में प्रमाणपत्र।',
-      },
+      title: localized("LinkedIn - Ynocencio Alex", "LinkedIn - Ynocencio Alex"),
+      url: "https://www.linkedin.com/in/ynocencio-alex-342862332/",
+      description: localized("Mi perfil profesional, con formación, certificaciones y proyectos.", "My professional profile, with education, certifications and projects."),
     },
     {
-      title: {
-        es: 'Idiomas y Habilidades de Comunicación',
-        en: 'Languages and Communication Skills',
-        pt: 'Idiomas e Habilidades de Comunicação',
-        de: 'Sprachen und Kommunikationsfähigkeiten',
-        fr: 'Langues et Compétences en Communication',
-        it: 'Lingue e Competenze Comunicative',
-        hi: 'भाषाएँ और संचार कौशल',
-      },
-      url: '#',
-      description: {
-        es: 'Español (Nativo), Inglés (Intermedio). Capacidad de comunicación técnica y colaboración en equipos multidisciplinarios.',
-        en: 'Spanish (Native), English (Intermediate). Technical communication skills and collaboration in multidisciplinary teams.',
-        pt: 'Espanhol (Nativo), Inglês (Intermediário). Habilidades de comunicação técnica e colaboração em equipes multidisciplinares.',
-        de: 'Spanisch (Muttersprache), Englisch (Mittelstufe). Technische Kommunikationsfähigkeiten und Zusammenarbeit in multidisziplinären Teams.',
-        fr: 'Espagnol (Natif), Anglais (Intermédiaire). Compétences en communication technique et collaboration dans des équipes multidisciplinaires.',
-        it: 'Spagnolo (Madrelingua), Inglese (Intermedio). Competenze di comunicazione tecnica e collaborazione in team multidisciplinari.',
-        hi: 'स्पेनिश (मातृभाषा), अंग्रेजी (मध्यवर्ती)। तकनीकी संचार कौशल और बहु-विषयक टीमों में सहयोग।',
-      },
+      title: localized("Fiscalizador Distrital (FISDIS) - JNE", "District Inspector (FISDIS) - JNE"),
+      url: "https://portal.jne.gob.pe/",
+      description: localized("Abril de 2026. Supervisión y control durante la jornada de elecciones generales, asegurando el cumplimiento de protocolos y normativas, y gestión de reportes digitales y documentación oficial.", "April 2026. Supervision and control during the general election day, ensuring compliance with protocols and regulations, and management of digital reports and official documentation."),
+    },
+    {
+      title: localized("Idiomas y Habilidades de Comunicación", "Languages and Communication Skills"),
+      url: "https://limitcodev.github.io/",
+      description: localized("Español (Nativo), Inglés (Intermedio). Capacidad de comunicación técnica y colaboración en equipos multidisciplinarios.", "Spanish (Native), English (Intermediate). Technical communication skills and collaboration in multidisciplinary teams."),
     },
   ];
 
@@ -124,7 +56,7 @@ export function PersonalAspect({ isDark, language, t }: PersonalAspectProps) {
             {/* Title */}
             <a
               href={result.url}
-              className="text-xl text-[#1a0dab] hover:underline cursor-pointer block mb-2"
+              className={`text-xl ${isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]'} hover:underline cursor-pointer block mb-2`}
               target="_blank"
               rel="noopener noreferrer"
             >
