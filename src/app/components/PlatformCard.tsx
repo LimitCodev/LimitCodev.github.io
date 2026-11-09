@@ -14,7 +14,7 @@ export function PlatformCard({ platform, isDark, language }: PlatformCardProps) 
 
   return (
     <a
-      href={platform.url}
+      href={platform.url || undefined}
       target="_blank"
       rel="noopener noreferrer"
       onMouseEnter={() => setIsHovered(true)}
@@ -46,11 +46,11 @@ export function PlatformCard({ platform, isDark, language }: PlatformCardProps) 
             </h3>
           </div>
         </div>
-        <ExternalLink
+        {platform.url && <ExternalLink
           className={`w-5 h-5 ${
             isDark ? 'text-[#9aa0a6]' : 'text-gray-500'
           } transition-transform ${isHovered ? 'translate-x-1 -translate-y-1' : ''}`}
-        />
+        />}
       </div>
 
       {/* Stats - Always visible on mobile, hover on desktop */}
