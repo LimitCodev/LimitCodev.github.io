@@ -19,6 +19,18 @@ export function AcademicoAspect({ isDark, language, t }: AcademicoAspectProps) {
       description: localized("Cursando el grado de Bachiller, fin esperado en 2028. Tercio Superior en la Escuela Profesional de Ingeniería de Sistemas.", "Bachelor's degree in progress, expected 2028. Top third of the School of Systems Engineering."),
     },
     {
+      title: localized("Logro - Finalista de Jump Chile 2026", "Achievement - Finalist, Jump Chile 2026"),
+      url: "Centro de Innovación UC Anacleto Angelini",
+      year: "Nov 2026",
+      description: localized("Finalista con BlueTalk, entre los 10 mejores de más de 100 equipos.", "Finalist with BlueTalk, in the top 10 of more than 100 teams."),
+    },
+    {
+      title: localized("Logro - Global Nominee (NASA Space Apps Challenge 2026)", "Achievement - Global Nominee (NASA Space Apps Challenge 2026)"),
+      url: "spaceappschallenge.org",
+      year: "Nov 2026",
+      description: localized("Detective del Perú fue nominado por la sede de la Universidad Continental para la evaluación global.", "Detective del Perú was nominated by the Universidad Continental local event for global judging."),
+    },
+    {
       title: localized("Logro - Finalista del Reto Callao Tech", "Achievement - Finalist, Reto Callao Tech"),
       url: "Congreso de la República del Perú (CCIT)",
       year: "Jul 2026",
