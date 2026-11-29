@@ -22,7 +22,7 @@ export function AcademicoAspect({ isDark, language, t }: AcademicoAspectProps) {
       title: localized("Logro - Finalista de Jump Chile 2026", "Achievement - Finalist, Jump Chile 2026"),
       url: "Centro de Innovación UC Anacleto Angelini",
       year: "Nov 2026",
-      description: localized("Finalista con BlueTalk, entre los 10 mejores de más de 100 equipos.", "Finalist with BlueTalk, in the top 10 of more than 100 teams."),
+      description: localized("Con BlueTalk: 3.er lugar en la semifinal y top 10 en la final presencial en Santiago, entre 20 equipos internacionales. Único equipo peruano, con estudiantes de la UNI, la UNMSM y la UNAC.", "With BlueTalk: 3rd place in the semifinal and top 10 at the in-person final in Santiago, among 20 international teams. The only Peruvian team, with students from UNI, UNMSM and UNAC."),
     },
     {
       title: localized("Logro - Global Nominee (NASA Space Apps Challenge 2026)", "Achievement - Global Nominee (NASA Space Apps Challenge 2026)"),
