@@ -26,7 +26,7 @@ export function CientificoAspect({ isDark, language, t }: CientificoAspectProps)
     },
     {
       title: localized("Sistema de Monitoreo Sísmico con ESP32", "ESP32 Seismic Monitoring System"),
-      url: "En mantenimiento",
+      url: localized("En mantenimiento", "Under maintenance")[language],
       description: localized("🚧 En mantenimiento: pronto agregaré los detalles de este proyecto.", "🚧 Under maintenance: project details coming soon."),
     },
     {

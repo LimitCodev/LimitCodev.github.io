@@ -21,7 +21,7 @@ export function CoderAspect({ isDark, language, t }: CoderAspectProps) {
     },
     {
       title: localized("Desarrollo Web y Apps", "Web and App Development"),
-      url: "Habilidades técnicas",
+      url: localized("Habilidades técnicas", "Technical skills")[language],
       description: localized("HTML, CSS, Tailwind, React, Flutter, Electron, Flask, FastAPI, Flet.", "HTML, CSS, Tailwind, React, Flutter, Electron, Flask, FastAPI, Flet."),
     },
     {
@@ -31,22 +31,22 @@ export function CoderAspect({ isDark, language, t }: CoderAspectProps) {
     },
     {
       title: localized("IoT y Sistemas Embebidos", "IoT and Embedded Systems"),
-      url: "Habilidades técnicas",
+      url: localized("Habilidades técnicas", "Technical skills")[language],
       description: localized("ESP32, MicroPython, Arduino IDE, Arduino CLI.", "ESP32, MicroPython, Arduino IDE, Arduino CLI."),
     },
     {
       title: localized("Nube, Contenedores y Seguridad", "Cloud, Containers and Security"),
-      url: "Habilidades técnicas",
+      url: localized("Habilidades técnicas", "Technical skills")[language],
       description: localized("Azure, Google Cloud Platform, Docker, Kubernetes, AppArmor, UFW.", "Azure, Google Cloud Platform, Docker, Kubernetes, AppArmor, UFW."),
     },
     {
       title: localized("Bases de Datos y Análisis de Datos", "Databases and Data Analysis"),
-      url: "Habilidades técnicas",
+      url: localized("Habilidades técnicas", "Technical skills")[language],
       description: localized("SQL Server, PostgreSQL, MySQL, MariaDB, Power BI, Tableau, Power Query, Power Pivot, Excel, BigQuery.", "SQL Server, PostgreSQL, MySQL, MariaDB, Power BI, Tableau, Power Query, Power Pivot, Excel, BigQuery."),
     },
     {
       title: localized("Herramientas y Sistemas Operativos", "Tools and Operating Systems"),
-      url: "Habilidades técnicas",
+      url: localized("Habilidades técnicas", "Technical skills")[language],
       description: localized("Git, GitHub CLI, Neovim, VS Code, DBeaver, Wireshark, tmux, Arch Linux, Windows.", "Git, GitHub CLI, Neovim, VS Code, DBeaver, Wireshark, tmux, Arch Linux, Windows."),
     },
   ];

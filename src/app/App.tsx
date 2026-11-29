@@ -42,8 +42,8 @@ type AspectType = 'home' | 'personal' | 'coder' | 'cientifico' | 'academico' | '
 const COOLDOWN_TIME = 5 * 60 * 1000; // 5 minutes in milliseconds
 
 export default function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
-  const [language, setLanguage] = useState<Language>('es');
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [language, setLanguage] = useState<Language>('en');
   const [currentAspect, setCurrentAspect] = useState<AspectType>('home');
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -55,6 +55,9 @@ export default function App() {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const { history, addToHistory, removeFromHistory } = useSearchHistory();
   const { shouldAnimate, isAnimating } = useInitialAnimation();
+
+  // El idioma visible cambia en el cliente: <html lang> debe seguirlo (lectores de pantalla y traductores).
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
 
   const t = (key: string) => {
     return translations[language][key as keyof typeof translations.es] || key;
