@@ -12,6 +12,30 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "lukia",
+    title: localized("LukIA - Finanzas personales con IA", "LukIA - AI personal finance"),
+    description: localized("App de finanzas personales con IA para universitarios peruanos, hecha en Expo / React Native con TypeScript.", "AI-powered personal finance app for Peruvian university students, built with Expo / React Native and TypeScript."),
+    aspect: "coder",
+    link: "https://github.com/lukia-app/lukia",
+    year: "2026-11",
+  },
+  {
+    id: "detective-del-peru",
+    title: localized("Detective del Perú - NASA Space Apps Challenge 2026", "Detective del Perú - NASA Space Apps Challenge 2026"),
+    description: localized("Tendencias climáticas por departamento del Perú con datos satelitales de la NASA: pruebas de Mann-Kendall y pendiente de Sen con corrección de Benjamini-Hochberg, API de solo lectura en Rust (Axum) y procesamiento en Python con NASA POWER y GPM IMERG. Nominado por la sede local para la evaluación global (Global Nominee).", "Climate trends for each region of Peru from NASA satellite data: Mann-Kendall tests and Sen's slope with Benjamini-Hochberg correction, a read-only Rust (Axum) API and Python processing with NASA POWER and GPM IMERG. Nominated by the local event for global judging (Global Nominee)."),
+    aspect: "cientifico",
+    link: "https://github.com/unac-team-challenges/nasa-challenge-frontend",
+    year: "2026-11",
+  },
+  {
+    id: "datafest-2026",
+    title: localized("Modelo de propensión - BCP DataFest 2026", "Propensity model - BCP DataFest 2026"),
+    description: localized("Modelo que estima la probabilidad de conversión de clientes bancarios: pipeline en Python con LightGBM, Gini de 0,2479 en el mes reservado para validación (línea base: 0,2256).", "Model that predicts how likely bank customers are to convert: Python pipeline with LightGBM, Gini of 0.2479 on the held-out month (baseline: 0.2256)."),
+    aspect: "cientifico",
+    link: "https://github.com/LimitCodev/pipeline-datafest-2026",
+    year: "2026-10",
+  },
+  {
     id: "vigia-callao",
     title: localized("VigiaCallao - Reto Callao Tech 2026", "VigiaCallao - Reto Callao Tech 2026"),
     description: localized("Centro de control que vigila zonas restringidas del Puerto del Callao con analítica de video en tiempo real. En un equipo de 3 me encargué del módulo de machine learning: detección con YOLO26n, seguimiento con BoT-SORT, monitor de permanencia en zona y envío de alertas a una consola en Flutter, sobre un backend Flask con Socket.IO. Finalista del Reto Callao Tech 2026, con certificado de reconocimiento de la Comisión de Ciencia, Innovación y Tecnología del Congreso del Perú.", "Control centre that watches restricted zones of the Port of Callao with real-time video analytics. In a team of 3 I owned the machine learning module: YOLO26n detection, BoT-SORT tracking, zone-dwell monitoring and alerts sent to a Flutter operator console over a Flask and Socket.IO backend. Finalist at Reto Callao Tech 2026, with a certificate of recognition from the Science, Innovation and Technology Committee of the Congress of Peru."),

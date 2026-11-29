@@ -13,7 +13,7 @@ export function PersonalAspect({ isDark, language, t }: PersonalAspectProps) {
 
   const searchResults = [
     {
-      title: localized("Alex Ynocencio - Portafolio Personal", "Alex Ynocencio - Personal Portfolio"),
+      title: localized("Alex Ynocencio (LimitCodev) - Portafolio Personal", "Alex Ynocencio (LimitCodev) - Personal Portfolio"),
       url: "https://limitcodev.github.io/",
       description: localized("Estudiante de Ingeniería de Sistemas en la Universidad Nacional del Callao, en el Tercio Superior. Construyo pipelines de datos y sistemas de monitoreo en tiempo real.", "Systems Engineering student at Universidad Nacional del Callao, in the top third of my school. I build data pipelines and real-time monitoring systems."),
     },
@@ -23,8 +23,8 @@ export function PersonalAspect({ isDark, language, t }: PersonalAspectProps) {
       description: localized("Proyectos en Python, TypeScript, Dart y PHP: analítica de video, apps móviles, dashboards de datos y aplicaciones web.", "Projects in Python, TypeScript, Dart and PHP: video analytics, mobile apps, data dashboards and web applications."),
     },
     {
-      title: localized("LinkedIn - Ynocencio Alex", "LinkedIn - Ynocencio Alex"),
-      url: "https://www.linkedin.com/in/ynocencio-alex-342862332/",
+      title: localized("LinkedIn - Alex Ynocencio", "LinkedIn - Alex Ynocencio"),
+      url: "https://www.linkedin.com/in/alex-ynocencio",
       description: localized("Mi perfil profesional, con formación, certificaciones y proyectos.", "My professional profile, with education, certifications and projects."),
     },
     {
@@ -35,7 +35,7 @@ export function PersonalAspect({ isDark, language, t }: PersonalAspectProps) {
     {
       title: localized("Idiomas y Habilidades de Comunicación", "Languages and Communication Skills"),
       url: "https://limitcodev.github.io/",
-      description: localized("Español (Nativo), Inglés (Intermedio). Capacidad de comunicación técnica y colaboración en equipos multidisciplinarios.", "Spanish (Native), English (Intermediate). Technical communication skills and collaboration in multidisciplinary teams."),
+      description: localized("Español (Nativo), Inglés (Básico). Capacidad de comunicación técnica y colaboración en equipos multidisciplinarios.", "Spanish (Native), English (Elementary). Technical communication skills and collaboration in multidisciplinary teams."),
     },
   ];
 
