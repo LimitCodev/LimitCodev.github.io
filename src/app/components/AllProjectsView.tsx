@@ -1,4 +1,4 @@
-import { Language } from '../../utils/translations';
+import { Language, localized } from '../../utils/translations';
 import { projects, Project } from '../../data/projects';
 
 interface AllProjectsViewProps {
@@ -49,6 +49,19 @@ export function AllProjectsView({ isDark, language, t }: AllProjectsViewProps) {
                 
                 <div className={`text-sm mb-3 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`}>
                   {project.year}
+                  {project.demo && (
+                    <>
+                      {' · '}
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]'} hover:underline`}
+                      >
+                        {localized('Demo en vivo', 'Live demo')[language]}
+                      </a>
+                    </>
+                  )}
                 </div>
                 
                 <p className={`${isDark ? 'text-[#bdc1c6]' : 'text-gray-700'} mb-3`}>

@@ -6,6 +6,7 @@ export interface Project {
   description: Record<Language, string>;
   aspect: 'personal' | 'coder' | 'cientifico' | 'academico';
   link: string;
+  demo?: string; // demo en vivo, si existe
   year: string;
   image?: string;
 }
@@ -17,6 +18,7 @@ export const projects: Project[] = [
     description: localized("App de finanzas personales con IA para universitarios peruanos, hecha en Expo / React Native con TypeScript.", "AI-powered personal finance app for Peruvian university students, built with Expo / React Native and TypeScript."),
     aspect: "coder",
     link: "https://github.com/lukia-app/lukia",
+    demo: "https://limitcodev.github.io/lukia/",
     year: "2026-11",
   },
   {
@@ -25,6 +27,7 @@ export const projects: Project[] = [
     description: localized("Tendencias climáticas por departamento del Perú con datos satelitales de la NASA: pruebas de Mann-Kendall y pendiente de Sen con corrección de Benjamini-Hochberg, API de solo lectura en Rust (Axum) y procesamiento en Python con NASA POWER y GPM IMERG. Nominado por la sede local para la evaluación global (Global Nominee).", "Climate trends for each region of Peru from NASA satellite data: Mann-Kendall tests and Sen's slope with Benjamini-Hochberg correction, a read-only Rust (Axum) API and Python processing with NASA POWER and GPM IMERG. Nominated by the local event for global judging (Global Nominee)."),
     aspect: "cientifico",
     link: "https://github.com/unac-team-challenges/nasa-challenge-frontend",
+    demo: "https://detective-peru.vercel.app",
     year: "2026-11",
   },
   {
@@ -46,9 +49,10 @@ export const projects: Project[] = [
   {
     id: "bluetalk",
     title: localized("BlueTalk - Comunicación aumentativa", "BlueTalk - Augmentative communication"),
-    description: localized("App Android de comunicación aumentativa y alternativa para niños autistas: pictogramas con voz, juegos, rutinas diarias, bienestar y modo de acompañamiento para padres. Hecha con Flutter para funcionar 100% offline en celulares de bajos recursos. MVP piloto con 252 pruebas automatizadas aprobadas.", "Android augmentative and alternative communication app for autistic children: pictograms with voice, games, daily routines, wellbeing and a companion mode for parents. Built with Flutter to run 100% offline on low-end phones. Pilot MVP with 252 passing automated tests."),
+    description: localized("App Android de comunicación aumentativa y alternativa para niños autistas: pictogramas con voz, juegos, rutinas diarias, bienestar y modo de acompañamiento para padres. Hecha con Flutter para funcionar 100% offline en celulares de bajos recursos, con 435 pruebas automatizadas y API en Rust. Soy CTO de BlueTalk Innovation (equipo de 5). Finalista de Jump Chile 2026: top 10 de más de 100 equipos y único equipo de Perú.", "Android augmentative and alternative communication app for autistic children: pictograms with voice, games, daily routines, wellbeing and a companion mode for parents. Built with Flutter to run 100% offline on low-end phones, with 435 automated tests and a Rust API. I am the CTO of BlueTalk Innovation (team of 5). Finalist at Jump Chile 2026: top 10 out of 100+ teams and the only team from Peru."),
     aspect: "coder",
     link: "https://github.com/LimitCodev/BlueTalk",
+    demo: "https://bluetalk-beta.vercel.app",
     year: "2026-11-03",
   },
   {
