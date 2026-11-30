@@ -32,9 +32,13 @@ export function AllProjectsView({ isDark, language, t }: AllProjectsViewProps) {
             } rounded-lg p-6 hover:shadow-lg transition-shadow`}
           >
             <div className="flex gap-6">
-              {/* Project Image Placeholder */}
-              <div className={`hidden sm:flex flex-shrink-0 w-40 h-40 ${isDark ? 'bg-[#202124]' : 'bg-gray-200'} rounded-lg items-center justify-center`}>
-                <span className={`text-4xl ${isDark ? 'text-[#9aa0a6]' : 'text-gray-400'}`}>📦</span>
+              {/* Captura del proyecto (o caja vacía si aún no hay) */}
+              <div className={`hidden sm:flex flex-shrink-0 w-40 h-40 overflow-hidden ${isDark ? 'bg-[#202124]' : 'bg-gray-200'} rounded-lg items-center justify-center`}>
+                {project.image ? (
+                  <img src={project.image} alt="" loading="lazy" className="w-full h-full object-cover object-left-top" />
+                ) : (
+                  <span className={`text-4xl ${isDark ? 'text-[#9aa0a6]' : 'text-gray-400'}`}>📦</span>
+                )}
               </div>
               
               {/* Project Content */}

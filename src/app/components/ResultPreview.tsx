@@ -19,7 +19,7 @@ const aspectKey: Record<AspectId, string> = {
 
 // Vista previa con forma de ventana de navegador antiguo: barra con la URL y la «página» debajo.
 export function ResultPreview({ item, isDark, language, t, onOpenAspect }: ResultPreviewProps) {
-  const image = githubImage(item.href);
+  const image = item.image ?? githubImage(item.href);
   const [imageFailed, setImageFailed] = useState(false);
   useEffect(() => setImageFailed(false), [image]);
 

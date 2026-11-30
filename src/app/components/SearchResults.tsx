@@ -23,6 +23,7 @@ const index: ResultItem[] = [
     href: p.link || p.demo,
     demo: p.link ? p.demo : undefined,
     year: p.year,
+    image: p.image,
     tags: p.tags,
     aspect: p.aspect,
   })),
