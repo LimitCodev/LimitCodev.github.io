@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Search, Mic, Camera, Moon, Sun, X, Clock } from 'lucide-react';
+import { Search, Mic, Camera, Moon, Sun } from 'lucide-react';
 import { Button } from './components/ui/button';
 import {
   DropdownMenu,
@@ -22,6 +22,7 @@ import { CientificoAspect } from './components/CientificoAspect';
 import { AcademicoAspect } from './components/AcademicoAspect';
 import { AllProjectsView } from './components/AllProjectsView';
 import { SearchResults } from './components/SearchResults';
+import { SearchDropdown, buildEntries, useSuggestionKeys } from './components/SearchDropdown';
 import { translations, Language } from '../utils/translations';
 import { useSearchHistory } from '../hooks/useSearchHistory';
 import { useInitialAnimation } from '../hooks/useInitialAnimation';
@@ -145,16 +146,31 @@ export default function App() {
     </button>
   );
 
-  const handleHistoryClick = (query: string) => {
-    setSearchQuery(query);
-    setCurrentAspect('search');
-    setShowHistoryDropdown(false);
-  };
-
   const handleRemoveHistory = (e: React.MouseEvent, query: string) => {
     e.stopPropagation();
     removeFromHistory(query);
   };
+  // Sugerencias al escribir (historial + títulos del portafolio), con teclado.
+  const suggestionEntries = buildEntries(searchQuery, history, language);
+  const pickSuggestion = (text: string) => {
+    setSearchQuery(text);
+    addToHistory(text);
+    setCurrentAspect('search');
+    setShowHistoryDropdown(false);
+  };
+  const suggestions = useSuggestionKeys(suggestionEntries, pickSuggestion, () => setShowHistoryDropdown(false));
+  const searchDropdown = showHistoryDropdown && (
+    <SearchDropdown
+      entries={suggestionEntries}
+      query={searchQuery}
+      active={suggestions.active}
+      isDark={theme === 'dark'}
+      onPick={pickSuggestion}
+      onRemove={handleRemoveHistory}
+      onHover={suggestions.setActive}
+    />
+  );
+
 
   const getCurrentLanguage = () => {
     return languages.find(l => l.code === language);
@@ -226,7 +242,11 @@ export default function App() {
                     <input
                       type="text"
                       value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
+                      onChange={(e) => { setSearchQuery(e.target.value); setShowHistoryDropdown(true); suggestions.setActive(-1); }}
+                      onKeyDown={suggestions.onKeyDown}
+                      role="combobox"
+                      aria-expanded={showHistoryDropdown && suggestionEntries.length > 0}
+                      aria-autocomplete="list"
                       onFocus={() => setShowHistoryDropdown(true)}
                       className={`flex-1 bg-transparent outline-none text-sm ${
                         isDark ? 'text-white' : 'text-black'
@@ -238,35 +258,7 @@ export default function App() {
                   </div>
                 </form>
                 
-                {/* Search History Dropdown */}
-                {showHistoryDropdown && history.length > 0 && (
-                  <div 
-                    className={`absolute top-full left-0 right-0 mt-1 ${
-                      isDark ? 'bg-[#303134] border border-[#5f6368]' : 'bg-white border border-gray-300'
-                    } rounded-lg shadow-lg z-50`}
-                  >
-                    {history.map((item, index) => (
-                      <div
-                        key={index}
-                        onClick={() => handleHistoryClick(item)}
-                        className={`flex items-center justify-between px-4 py-3 cursor-pointer ${
-                          isDark ? 'hover:bg-[#3c4043]' : 'hover:bg-gray-100'
-                        } ${index === 0 ? 'rounded-t-lg' : ''} ${index === history.length - 1 ? 'rounded-b-lg' : ''}`}
-                      >
-                        <div className="flex items-center gap-3 flex-1">
-                          <Clock className={`w-4 h-4 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                          <span className={`text-sm ${isDark ? 'text-white' : 'text-black'}`}>{item}</span>
-                        </div>
-                        <button
-                          onClick={(e) => handleRemoveHistory(e, item)}
-                          className={`p-1 rounded hover:bg-opacity-10 ${isDark ? 'hover:bg-white' : 'hover:bg-black'}`}
-                        >
-                          <X className={`w-4 h-4 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                {searchDropdown}
               </div>
             </>
           )}
@@ -372,7 +364,11 @@ export default function App() {
                   <input
                     type="text"
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => { setSearchQuery(e.target.value); setShowHistoryDropdown(true); suggestions.setActive(-1); }}
+                      onKeyDown={suggestions.onKeyDown}
+                      role="combobox"
+                      aria-expanded={showHistoryDropdown && suggestionEntries.length > 0}
+                      aria-autocomplete="list"
                     onFocus={() => setShowHistoryDropdown(true)}
                     className={`flex-1 bg-transparent outline-none ${
                       isDark ? 'text-white' : 'text-black'
@@ -384,35 +380,7 @@ export default function App() {
                 </div>
               </form>
 
-              {/* Search History Dropdown */}
-              {showHistoryDropdown && history.length > 0 && (
-                <div 
-                  className={`absolute top-full left-0 right-0 mt-1 ${
-                    isDark ? 'bg-[#303134] border border-[#5f6368]' : 'bg-white border border-gray-300'
-                  } rounded-lg shadow-lg z-50`}
-                >
-                  {history.map((item, index) => (
-                    <div
-                      key={index}
-                      onClick={() => handleHistoryClick(item)}
-                      className={`flex items-center justify-between px-4 py-3 cursor-pointer ${
-                        isDark ? 'hover:bg-[#3c4043]' : 'hover:bg-gray-100'
-                      } ${index === 0 ? 'rounded-t-lg' : ''} ${index === history.length - 1 ? 'rounded-b-lg' : ''}`}
-                    >
-                      <div className="flex items-center gap-3 flex-1">
-                        <Clock className={`w-4 h-4 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                        <span className={`text-sm ${isDark ? 'text-white' : 'text-black'}`}>{item}</span>
-                      </div>
-                      <button
-                        onClick={(e) => handleRemoveHistory(e, item)}
-                        className={`p-1 rounded hover:bg-opacity-10 ${isDark ? 'hover:bg-white' : 'hover:bg-black'}`}
-                      >
-                        <X className={`w-4 h-4 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
+              {searchDropdown}
             </div>
 
             {/* Aspectos Section */}
