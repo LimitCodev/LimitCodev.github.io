@@ -13,7 +13,7 @@ if [ "${1:-}" = --privado ]; then
   : "${CV_TELEFONO:?falta CV_TELEFONO}"
   wa=$(tr -dc 0-9 <<<"$CV_TELEFONO")
   for idioma in "${!nombre[@]}"; do
-    { printf '\\def\\telefono{\\faPhone\\ \\href{https://wa.me/%s}{%s} \\quad}\n' "$wa" "$CV_TELEFONO"; cat "$idioma.tex"; } > "$salida/$idioma.tex"
+    { printf '\\def\\telefono{\\href{https://wa.me/%s}{%s}\\sep}\n' "$wa" "$CV_TELEFONO"; cat "$idioma.tex"; } > "$salida/$idioma.tex"
   done
 fi
 for idioma in "${!nombre[@]}"; do

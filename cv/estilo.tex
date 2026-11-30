@@ -1,5 +1,7 @@
 % Diseño común del CV. Cada idioma carga babel y luego hace \input{estilo}.
 % Compila con pdfLaTeX (Overleaf) o con XeTeX (tectonic, necesario para hindi).
+% Estilo Harvard/MIT: una columna, educación primero, títulos en versalitas con filete,
+% fechas alineadas a la derecha y aire entre bloques (sin tablas ni columnas: lo leen bien los ATS).
 \usepackage{iftex}
 \ifXeTeX
   \usepackage{fontspec}
@@ -8,8 +10,7 @@
   \usepackage[T1]{fontenc}
   \usepackage{lmodern}
 \fi
-\usepackage{geometry}
-\geometry{a4paper, top=1.2cm, bottom=1.2cm, left=1.5cm, right=1.5cm}
+\usepackage[a4paper, top=1.4cm, bottom=1.3cm, left=1.6cm, right=1.6cm]{geometry}
 \usepackage{titlesec}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
@@ -17,28 +18,28 @@
 \usepackage{xcolor}
 \usepackage{fontawesome5}
 
-% Color definitions
-\definecolor{gray}{HTML}{666666}
-\definecolor{linkblue}{HTML}{0000EE}
+\definecolor{gray}{HTML}{555555}
+\definecolor{linkblue}{HTML}{1A4F9C}
 
-% Section formatting - lighter weight
-\titleformat{\section}
-  {\normalfont\Large\bfseries}
-  {}
-  {0pt}
-  {}
-  [\vspace{-0.5ex}{\color{black}\hrule}\vspace{0.3ex}]
-\titlespacing{\section}{0pt}{1.0ex}{0.6ex}
-
-% Remove page numbers
 \pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
 
-% Custom itemize with circle bullets
-\setlist[itemize]{label=$\circ$, leftmargin=*, itemsep=0.05em, parsep=0pt, topsep=0.1em}
+% Títulos de sección: versalitas, filete fino y espacio arriba
+\titleformat{\section}{\large\scshape\bfseries}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{0pt}{9pt}{5pt}
 
-% Adjust line spacing in skill sections
-\newcommand{\skillspace}{\vspace{0.1em}}
-% Enlace azul, como en el diseño original
+\setlist[itemize]{label=\textbullet, leftmargin=1.2em, itemsep=2pt, parsep=0pt, topsep=2pt}
+
+% \entrada{Título}{Fecha}{Subtítulo (cursiva)}{Derecha de la 2.ª línea (lugar o enlace)}
+\newcommand{\entrada}[4]{%
+  \textbf{#1} \hfill #2\par
+  \ifx\relax#3\relax\else{\itshape #3}\hfill {\small #4}\par\fi
+  \vspace{1pt}}
+% \linea{Texto en negrita}{resto}{fecha}: logros y certificaciones de una sola línea
+\newcommand{\linea}[3]{\textbf{#1}#2\hfill #3\par\vspace{3pt}}
+\newcommand{\bloque}{\vspace{5pt}}
 \newcommand{\enlace}[2]{{\color{linkblue}\href{#1}{#2}}}
+\newcommand{\sep}{\enspace{\color{gray}|}\enspace}
 % Teléfono: vacío en el CV público. compilar.sh --privado lo define antes de cargar este archivo.
 \providecommand{\telefono}{}
