@@ -1,246 +1,72 @@
-import { Language, localized } from '../../utils/translations';
+import type { Language } from '../../utils/translations';
 import { projects } from '../../data/projects';
 import { platforms } from '../../data/platforms';
-
-interface SearchResult {
-  title: string;
-  url: string;
-  description: string;
-  aspect: string;
-  source: 'project' | 'coder' | 'cientifico' | 'academico' | 'platform';
-}
+import { aspectItems, AspectId, ResultItem, urlLabel } from '../../data/aspects';
+import { hostOf, matches } from '../../utils/search';
+import { ResultList } from './ResultList';
 
 interface SearchResultsProps {
   isDark: boolean;
   language: Language;
   t: (key: string) => string;
   query: string;
+  onOpenAspect: (aspect: AspectId) => void;
 }
 
-export function SearchResults({ isDark, language, t, query }: SearchResultsProps) {
-  const getSearchResults = (): SearchResult[] => {
-    if (!query.trim()) return [];
-    
-    const results: SearchResult[] = [];
-    const lowerQuery = query.toLowerCase().trim();
+// Índice del buscador: proyectos + los resultados de cada sección + plataformas con enlace.
+// Sin listas duplicadas: si cambia un dato en src/data, el buscador lo encuentra solo.
+const index: ResultItem[] = [
+  ...projects.map((p): ResultItem => ({
+    title: p.title,
+    description: p.description,
+    url: p.link ? hostOf(p.link) : p.demo ? hostOf(p.demo) : p.title.es,
+    href: p.link || p.demo,
+    demo: p.link ? p.demo : undefined,
+    year: p.year,
+    tags: p.tags,
+    aspect: p.aspect,
+  })),
+  ...(Object.entries(aspectItems) as [AspectId, ResultItem[]][]).flatMap(([aspect, items]) =>
+    items.map((item) => ({ ...item, aspect })),
+  ),
+  ...platforms
+    .filter((p) => p.url)
+    .map((p): ResultItem => ({
+      title: { es: p.name, en: p.name, pt: p.name, de: p.name, fr: p.name, it: p.name, hi: p.name },
+      description: Object.fromEntries(
+        Object.entries(p.stats).map(([lang, stats]) => [lang, stats.join(', ')]),
+      ) as Record<Language, string>,
+      url: hostOf(p.url),
+      href: p.url,
+      tags: 'plataforma platform programacion competitiva competitive programming',
+      aspect: 'coder',
+    })),
+];
 
-    // Search in projects with exact matching
-    projects.forEach(project => {
-      const title = project.title[language].toLowerCase();
-      const description = project.description[language].toLowerCase();
-      
-      // Check if query is contained in title or description
-      if (title.includes(lowerQuery) || description.includes(lowerQuery)) {
-        results.push({
-          title: project.title[language],
-          url: project.link,
-          description: project.description[language],
-          aspect: project.aspect,
-          source: 'project',
-        });
-      }
-    });
+// Se busca en el idioma visible y en inglés, para que «hackathon» o «vision» funcionen en cualquier idioma.
+const searchText = (item: ResultItem, language: Language) =>
+  [item.title[language], item.title.en, item.description[language], item.description.en,
+   urlLabel(item.url, language), item.year, item.tags].join(' ');
 
-    // Search in Coder aspect - exact word matching
-    const coderKeywords = [
-      { 
-        title: { es: 'Lenguajes de Programación', en: 'Programming Languages', pt: 'Linguagens de Programación', de: 'Programmiersprachen', fr: 'Langages de Programmation', it: 'Linguaggi di Programmazione', hi: 'प्रोग्रामिंग भाषाएँ' },
-        desc: { es: 'Python, SQL, C++, JavaScript, TypeScript, Kotlin, R', en: 'Python, SQL, C++, JavaScript, TypeScript, Kotlin, R', pt: 'Python, SQL, C++, JavaScript, TypeScript, Kotlin, R', de: 'Python, SQL, C++, JavaScript, TypeScript, Kotlin, R', fr: 'Python, SQL, C++, JavaScript, TypeScript, Kotlin, R', it: 'Python, SQL, C++, JavaScript, TypeScript, Kotlin, R', hi: 'Python, SQL, C++, JavaScript, TypeScript, Kotlin, R' },
-        searchText: 'lenguajes programación programming languages python sql c++ javascript typescript kotlin programacion linguagens programmiersprachen langages linguaggi भाषाएँ'
-      },
-      { 
-        title: { es: 'Desarrollo Web', en: 'Web Development', pt: 'Desenvolvimento Web', de: 'Webentwicklung', fr: 'Développement Web', it: 'Sviluppo Web', hi: 'वेब विकास' },
-        desc: { es: 'HTML, CSS, React, Flask, FastAPI', en: 'HTML, CSS, React, Flask, FastAPI', pt: 'HTML, CSS, React, Flask, FastAPI', de: 'HTML, CSS, React, Flask, FastAPI', fr: 'HTML, CSS, React, Flask, FastAPI', it: 'HTML, CSS, React, Flask, FastAPI', hi: 'HTML, CSS, React, Flask, FastAPI' },
-        searchText: 'web desarrollo development html css react flask fastapi frontend backend webentwicklung développement sviluppo desenvolvimento विकास'
-      },
-      { 
-        title: { es: 'IoT y Sistemas Embebidos', en: 'IoT and Embedded Systems', pt: 'IoT e Sistemas Embarcados', de: 'IoT und Eingebettete Systeme', fr: 'IoT et Systèmes Embarqués', it: 'IoT e Sistemi Embedded', hi: 'IoT और एम्बेडेड सिस्टम' },
-        desc: { es: 'ESP32, MicroPython, Arduino IDE', en: 'ESP32, MicroPython, Arduino IDE', pt: 'ESP32, MicroPython, Arduino IDE', de: 'ESP32, MicroPython, Arduino IDE', fr: 'ESP32, MicroPython, Arduino IDE', it: 'ESP32, MicroPython, Arduino IDE', hi: 'ESP32, MicroPython, Arduino IDE' },
-        searchText: 'iot esp32 micropython arduino embebidos embedded sistemas systems eingebettete systèmes sistemi एम्बेडेड सिस्टम'
-      },
-      { 
-        title: { es: 'Cloud y Herramientas', en: 'Cloud and Tools', pt: 'Cloud e Ferramentas', de: 'Cloud und Werkzeuge', fr: 'Cloud et Outils', it: 'Cloud e Strumenti', hi: 'क्लाउड और उपकरण' },
-        desc: { es: 'Azure, Google Cloud, Docker, Git', en: 'Azure, Google Cloud, Docker, Git', pt: 'Azure, Google Cloud, Docker, Git', de: 'Azure, Google Cloud, Docker, Git', fr: 'Azure, Google Cloud, Docker, Git', it: 'Azure, Google Cloud, Docker, Git', hi: 'Azure, Google Cloud, Docker, Git' },
-        searchText: 'cloud azure google docker git herramientas tools ferramentas werkzeuge outils strumenti उपकरण'
-      },
-    ];
+export function SearchResults({ isDark, language, t, query, onOpenAspect }: SearchResultsProps) {
+  const muted = `max-w-4xl mx-auto px-8 py-12 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`;
+  if (!query.trim()) return <p className={muted}>{t('enterSearch')}</p>;
 
-    coderKeywords.forEach(item => {
-      if (item.searchText.toLowerCase().includes(lowerQuery)) {
-        results.push({
-          title: item.title[language],
-          url: 'skills/coder',
-          description: item.desc[language],
-          aspect: 'coder',
-          source: 'coder',
-        });
-      }
-    });
-
-    // Search in Scientific aspect
-    const scientificKeywords = [
-      {
-        title: localized("Visión por computadora en tiempo real", "Real-time computer vision"),
-        desc: localized("VigiaCallao: YOLO26n, BoT-SORT y alertas en tiempo real", "VigiaCallao: YOLO26n, BoT-SORT and real-time alerts"),
-        searchText: 'yolo vision visión computadora computer callao vigia video alertas alerts investigación research científico scientific'
-      },
-    ];
-
-    scientificKeywords.forEach(item => {
-      if (item.searchText.toLowerCase().includes(lowerQuery)) {
-        results.push({
-          title: item.title[language],
-          url: 'research/open-source',
-          description: item.desc[language],
-          aspect: 'cientifico',
-          source: 'cientifico',
-        });
-      }
-    });
-
-    // Search in Academic aspect
-    const academicKeywords = [
-      {
-        title: { es: 'Universidad Nacional del Callao', en: 'Universidad Nacional del Callao', pt: 'Universidad Nacional del Callao', de: 'Universidad Nacional del Callao', fr: 'Universidad Nacional del Callao', it: 'Universidad Nacional del Callao', hi: 'Universidad Nacional del Callao' },
-        desc: { es: 'Estudiante de Ingeniería de Sistemas', en: 'Systems Engineering Student', pt: 'Estudante de Engenharia de Sistemas', de: 'Systemtechnik-Student', fr: 'Étudiant en Génie des Systèmes', it: 'Studente di Ingegneria dei Sistemi', hi: 'सिस्टम इंजीनियरिंग का छात्र' },
-        searchText: 'universidad unac callao ingeniería sistemas university engineering student educación education universität université università विश्वविद्यालय'
-      },
-      {
-        title: localized("Bootcamp Azure AI Engineer Associate", "Azure AI Engineer Associate Bootcamp"),
-        desc: localized("Código Facilito, 2025", "Código Facilito, 2025"),
-        searchText: 'certificación microsoft azure certification ai engineer zertifizierung प्रमाणपत्र certificazione'
-      },
-      {
-        title: { es: 'NASA Space Apps Challenge', en: 'NASA Space Apps Challenge', pt: 'NASA Space Apps Challenge', de: 'NASA Space Apps Challenge', fr: 'NASA Space Apps Challenge', it: 'NASA Space Apps Challenge', hi: 'NASA Space Apps Challenge' },
-        desc: { es: 'Galactic Problem Solver Certificate', en: 'Galactic Problem Solver Certificate', pt: 'Certificado Galactic Problem Solver', de: 'Galactic Problem Solver Certificate', fr: 'Certificat Galactic Problem Solver', it: 'Certificato Galactic Problem Solver', hi: 'Galactic Problem Solver Certificate' },
-        searchText: 'nasa hackathon space apps challenge logros achievements galactic problem solver certificate हैकाथॉन'
-      },
-    ];
-
-    academicKeywords.forEach(item => {
-      if (item.searchText.toLowerCase().includes(lowerQuery)) {
-        results.push({
-          title: item.title[language],
-          url: 'academic/certifications',
-          description: item.desc[language],
-          aspect: 'academico',
-          source: 'academico',
-        });
-      }
-    });
-
-    // Search in Platforms
-    platforms.forEach(platform => {
-      const platformName = platform.name.toLowerCase();
-      const statsText = platform.stats[language].join(' ').toLowerCase();
-      
-      // Check if query is contained in platform name or stats
-      if (platformName.includes(lowerQuery) || statsText.includes(lowerQuery)) {
-        results.push({
-          title: platform.name,
-          url: platform.url,
-          description: platform.stats[language].join(', '),
-          aspect: 'coder',
-          source: 'platform',
-        });
-      }
-    });
-
-    // Sort results by aspect and date
-    results.sort((a, b) => {
-      // First sort by aspect
-      if (a.aspect !== b.aspect) {
-        return a.aspect.localeCompare(b.aspect);
-      }
-      // If same aspect and both are projects, sort by date
-      if (a.source === 'project' && b.source === 'project') {
-        const projectA = projects.find(p => p.title[language] === a.title);
-        const projectB = projects.find(p => p.title[language] === b.title);
-        if (projectA && projectB) {
-          return new Date(projectB.year).getTime() - new Date(projectA.year).getTime();
-        }
-      }
-      return 0;
-    });
-
-    return results;
-  };
-
-  const results = getSearchResults();
-
-  const getAspectLabel = (aspect: string) => {
-    const labels = {
-      personal: t('personal'),
-      coder: t('coder'),
-      cientifico: t('scientific'),
-      academico: t('academic'),
-      project: t('showAllProjects'),
-      platform: t('showAllPlatforms'),
-    };
-    return labels[aspect as keyof typeof labels] || aspect;
-  };
-
-  if (!query.trim()) {
-    return (
-      <div className={`max-w-4xl mx-auto px-8 py-12 ${isDark ? 'text-white' : 'text-black'}`}>
-        <p className={isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}>
-          {language === 'es' ? 'Ingresa un término de búsqueda' : 'Enter a search term'}
-        </p>
-      </div>
-    );
-  }
-
-  if (results.length === 0) {
-    return (
-      <div className={`max-w-4xl mx-auto px-8 py-12 ${isDark ? 'text-white' : 'text-black'}`}>
-        <p className={isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}>
-          {language === 'es' ? `No se encontraron resultados para "${query}"` : `No results found for "${query}"`}
-        </p>
-      </div>
-    );
-  }
+  const results = index.filter((item) => matches(query, searchText(item, language)));
+  if (results.length === 0) return <p className={muted}>{t('noResults').replace('{q}', query)}</p>;
 
   return (
-    <div className={`max-w-4xl mx-auto px-8 py-8 ${isDark ? 'text-white' : 'text-black'}`}>
-      <div className={`mb-6 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'} text-sm`}>
-        {language === 'es' ? `Aproximadamente ${results.length} resultados` : `About ${results.length} results`}
-      </div>
-      
-      <div className="space-y-8">
-        {results.map((result, index) => (
-          <div key={index} className="mb-8">
-            {/* URL */}
-            <div className="flex items-center gap-2 mb-1">
-              <div className={`text-sm ${isDark ? 'text-[#bdc1c6]' : 'text-gray-700'}`}>
-                {result.url}
-              </div>
-            </div>
-            
-            {/* Title */}
-            <a
-              href={/^https?:/.test(result.url) ? result.url : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`text-xl ${isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]'} hover:underline cursor-pointer block mb-2`}
-            >
-              {result.title}
-            </a>
-            
-            {/* Description */}
-            <p className={`text-sm mb-2 ${isDark ? 'text-[#bdc1c6]' : 'text-gray-700'}`}>
-              {result.description}
-            </p>
-            
-            {/* Aspect Badge */}
-            <div className={`text-sm ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`}>
-              <span className="font-semibold">{t('aspect')}:</span>{' '}
-              <span className={isDark ? 'text-[#8ab4f8]' : 'text-blue-600'}>
-                {getAspectLabel(result.aspect)}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <ResultList
+      items={results}
+      isDark={isDark}
+      language={language}
+      t={t}
+      onOpenAspect={onOpenAspect}
+      header={
+        <div className={`mb-4 text-sm ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`}>
+          {t('resultsCount').replace('{n}', String(results.length))}
+        </div>
+      }
+    />
   );
 }
