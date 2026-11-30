@@ -27,14 +27,15 @@ import { useSearchHistory } from '../hooks/useSearchHistory';
 import { useInitialAnimation } from '../hooks/useInitialAnimation';
 import profileImage from 'figma:asset/c1f52a07183fdaaac638e216ecaf6b93647b3084.png';
 
+// Cada idioma con su propio nombre (endónimo): así lo reconoce quien lo habla, esté la web en el idioma que esté.
 const languages = [
-  { code: 'de' as Language, name: 'Alemán', short: 'DE' },
-  { code: 'es' as Language, name: 'Español', short: 'ESP' },
-  { code: 'fr' as Language, name: 'Francés', short: 'FR' },
-  { code: 'hi' as Language, name: 'Hindú', short: 'HI' },
-  { code: 'en' as Language, name: 'Inglés', short: 'EN' },
+  { code: 'de' as Language, name: 'Deutsch', short: 'DE' },
+  { code: 'en' as Language, name: 'English', short: 'EN' },
+  { code: 'es' as Language, name: 'Español', short: 'ES' },
+  { code: 'fr' as Language, name: 'Français', short: 'FR' },
+  { code: 'hi' as Language, name: 'हिन्दी', short: 'HI' },
   { code: 'it' as Language, name: 'Italiano', short: 'IT' },
-  { code: 'pt' as Language, name: 'Portugués', short: 'PT' },
+  { code: 'pt' as Language, name: 'Português', short: 'PT' },
 ];
 
 type AspectType = 'home' | 'personal' | 'coder' | 'cientifico' | 'academico' | 'allProjects' | 'search';
@@ -82,10 +83,15 @@ export default function App() {
     setLastMessageTime(Date.now());
   };
 
-const handleDownloadCV = () => {
+  // Cada idioma tiene su PDF en public/cv/ (los genera cv/compilar.sh).
+  const cvFiles: Record<Language, string> = {
+    es: 'Espanol', en: 'English', de: 'Aleman', fr: 'Frances', hi: 'Hindu', it: 'Italiano', pt: 'Portugues',
+  };
+
+  const handleDownloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/cv/CV_Espanol.pdf';
-    link.setAttribute('download', 'CV_Alex_Ynocencio.pdf');
+    link.href = `/cv/CV_${cvFiles[language]}.pdf`;
+    link.setAttribute('download', `CV_Alex_Ynocencio_${language.toUpperCase()}.pdf`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
