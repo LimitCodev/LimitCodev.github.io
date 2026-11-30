@@ -1,0 +1,44 @@
+% Diseño común del CV. Cada idioma carga babel y luego hace \input{estilo}.
+% Compila con pdfLaTeX (Overleaf) o con XeTeX (tectonic, necesario para hindi).
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{geometry}
+\geometry{a4paper, top=1.2cm, bottom=1.2cm, left=1.5cm, right=1.5cm}
+\usepackage{titlesec}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+
+% Color definitions
+\definecolor{gray}{HTML}{666666}
+\definecolor{linkblue}{HTML}{0000EE}
+
+% Section formatting - lighter weight
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {}
+  {0pt}
+  {}
+  [\vspace{-0.5ex}{\color{black}\hrule}\vspace{0.3ex}]
+\titlespacing{\section}{0pt}{1.0ex}{0.6ex}
+
+% Remove page numbers
+\pagestyle{empty}
+
+% Custom itemize with circle bullets
+\setlist[itemize]{label=$\circ$, leftmargin=*, itemsep=0.05em, parsep=0pt, topsep=0.1em}
+
+% Adjust line spacing in skill sections
+\newcommand{\skillspace}{\vspace{0.1em}}
+% Enlace azul, como en el diseño original
+\newcommand{\enlace}[2]{{\color{linkblue}\href{#1}{#2}}}
+% Teléfono: vacío en el CV público. compilar.sh --privado lo define antes de cargar este archivo.
+\providecommand{\telefono}{}
