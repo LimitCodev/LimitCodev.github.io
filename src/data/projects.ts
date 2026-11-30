@@ -77,6 +77,7 @@ export const projects: Project[] = [
     description: localized("Sistema electoral universitario con vistas para votante, mesa y estadísticas, backend en Node.js y base de datos SQL.", "University election system with voter, polling station and statistics views, a Node.js backend and a SQL database."),
     aspect: "academico",
     link: "https://github.com/LimitCodev/UNACedula",
+    demo: "https://unacedula.vercel.app",
     year: "2026-06-23",
   },
   {
