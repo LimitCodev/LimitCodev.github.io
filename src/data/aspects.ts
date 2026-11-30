@@ -9,6 +9,7 @@ export interface ResultItem {
   url: string | Record<Language, string>; // texto que se ve encima del título, como la URL en Google
   href?: string; // enlace real; sin él, el título no se pinta como enlace
   demo?: string;
+  image?: string; // captura propia en public/previews/ (si no hay, se usa la imagen de GitHub)
   year?: string;
   tags?: string; // palabras extra para el buscador (sin mostrar)
   aspect?: AspectId;
@@ -43,6 +44,7 @@ export const personalItems: ResultItem[] = [
     title: localized("CTO - BlueTalk Innovation", "CTO - BlueTalk Innovation"),
     url: "bluetalk-beta.vercel.app",
     href: "https://bluetalk-beta.vercel.app",
+    image: "/previews/bluetalk.webp",
     year: "2026-09",
     tags: "experiencia experience trabajo work startup emprendimiento jump chile",
     description: localized("Desde septiembre de 2026. Lidero la parte técnica de una app de comunicación aumentativa para niñas y niños con autismo, en un equipo de 5. Finalista de Jump Chile 2026.", "Since September 2026. I lead the technical side of an augmentative communication app for autistic children, in a team of 5. Finalist at Jump Chile 2026."),
@@ -122,6 +124,7 @@ export const cientificoItems: ResultItem[] = [
     url: "github.com/unac-team-challenges/nasa-challenge-frontend",
     href: "https://github.com/unac-team-challenges/nasa-challenge-frontend",
     demo: "https://detective-peru.vercel.app",
+    image: "/previews/detective.webp",
     year: "2026-11",
     tags: "nasa hackathon hackaton space apps global nominee clima climate rust axum python estadistica",
     description: localized("Global Nominee del NASA Space Apps Challenge 2026. Tendencias de lluvia y vegetación por departamento con NASA POWER, GPM IMERG y MODIS, pruebas de Mann-Kendall y pendiente de Sen, y API en Rust (Axum).", "Global Nominee at NASA Space Apps Challenge 2026. Rain and vegetation trends for each region of Peru with NASA POWER, GPM IMERG and MODIS, Mann-Kendall tests and Sen's slope, and a Rust (Axum) API."),
@@ -177,6 +180,7 @@ export const academicoItems: ResultItem[] = [
     url: "spaceappschallenge.org",
     href: "https://www.spaceappschallenge.org/",
     demo: "https://detective-peru.vercel.app",
+    image: "/previews/detective.webp",
     year: "2026-11",
     tags: "logros achievements hackathon hackaton nasa detective",
     description: localized("Detective del Perú fue nominado por la sede de la Universidad Continental para la evaluación global.", "Detective del Perú was nominated by the Universidad Continental local event for global judging."),

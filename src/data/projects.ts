@@ -8,7 +8,7 @@ export interface Project {
   link: string;
   demo?: string; // demo en vivo, si existe
   year: string;
-  image?: string;
+  image?: string; // captura propia en public/previews/
   tags?: string; // palabras extra para el buscador (tecnologías, eventos); no se muestran
 }
 
@@ -19,7 +19,6 @@ export const projects: Project[] = [
     description: localized("App de finanzas personales con IA para universitarios peruanos, hecha en Expo / React Native con TypeScript.", "AI-powered personal finance app for Peruvian university students, built with Expo / React Native and TypeScript."),
     aspect: "coder",
     link: "https://github.com/lukia-app/lukia",
-    demo: "https://limitcodev.github.io/lukia/",
     year: "2026-11",
     tags: "react native expo typescript supabase postgresql finanzas finance ia ai movil mobile",
   },
@@ -30,6 +29,7 @@ export const projects: Project[] = [
     aspect: "cientifico",
     link: "https://github.com/unac-team-challenges/nasa-challenge-frontend",
     demo: "https://detective-peru.vercel.app",
+    image: "/previews/detective.webp",
     year: "2026-11",
     tags: "hackathon hackaton nasa space apps rust axum python clima climate datos data estadistica vercel",
   },
@@ -58,6 +58,7 @@ export const projects: Project[] = [
     aspect: "coder",
     link: "https://github.com/LimitCodev/BlueTalk",
     demo: "https://bluetalk-beta.vercel.app",
+    image: "/previews/bluetalk.webp",
     year: "2026-11-03",
     tags: "jump chile emprendimiento startup competencia competition flutter dart rust aws autismo caa movil mobile android",
   },
@@ -86,6 +87,7 @@ export const projects: Project[] = [
     aspect: "academico",
     link: "https://github.com/LimitCodev/UNACedula",
     demo: "https://unacedula.vercel.app",
+    image: "/previews/unacedula.webp",
     year: "2026-06-23",
     tags: "node.js express tidb mysql seguridad security hmac votacion voting docker vercel",
   },
@@ -96,6 +98,7 @@ export const projects: Project[] = [
     aspect: "coder",
     link: "https://github.com/LimitCodev/mimesa-app",
     demo: "https://limitcodev.github.io/mimesa-app/",
+    image: "/previews/mimesa.webp",
     year: "2026-09",
     tags: "html css javascript api render estudiantes students notas web",
   },
@@ -106,6 +109,7 @@ export const projects: Project[] = [
     aspect: "academico",
     link: "https://github.com/LimitCodev/MachineLearning_Page",
     demo: "https://limitcodev.github.io/MachineLearning_Page",
+    image: "/previews/ml-page.webp",
     year: "2026-04",
     tags: "machine learning ia ai html css javascript educacion education web",
   },
