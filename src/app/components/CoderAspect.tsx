@@ -17,37 +17,37 @@ export function CoderAspect({ isDark, language, t }: CoderAspectProps) {
     {
       title: localized("Lenguajes de Programación", "Programming Languages"),
       url: "github.com/LimitCodev",
-      description: localized("Python, SQL, C++, TypeScript, JavaScript, Kotlin, R, Dart, PHP.", "Python, SQL, C++, TypeScript, JavaScript, Kotlin, R, Dart, PHP."),
+      description: localized("Python, TypeScript, JavaScript, Rust, SQL, Dart, PHP, C++, Kotlin, R.", "Python, TypeScript, JavaScript, Rust, SQL, Dart, PHP, C++, Kotlin, R."),
     },
     {
-      title: localized("Desarrollo Web y Apps", "Web and App Development"),
+      title: localized("Backend", "Backend"),
       url: localized("Habilidades técnicas", "Technical skills")[language],
-      description: localized("HTML, CSS, Tailwind, React, Flutter, Electron, Flask, FastAPI, Flet.", "HTML, CSS, Tailwind, React, Flutter, Electron, Flask, FastAPI, Flet."),
+      description: localized("FastAPI, Flask, Axum (Rust), Node.js (Express), Next.js, CodeIgniter 4, REST, SSE, WebSockets.", "FastAPI, Flask, Axum (Rust), Node.js (Express), Next.js, CodeIgniter 4, REST, SSE, WebSockets."),
     },
     {
-      title: localized("Inteligencia Artificial y Visión Computacional", "Artificial Intelligence and Computer Vision"),
+      title: localized("Frontend y Móvil", "Frontend and Mobile"),
+      url: localized("Habilidades técnicas", "Technical skills")[language],
+      description: localized("React, Vite, Tailwind CSS, Three.js, Flutter, React Native (Expo), Electron.", "React, Vite, Tailwind CSS, Three.js, Flutter, React Native (Expo), Electron."),
+    },
+    {
+      title: localized("Datos e Inteligencia Artificial", "Data and Artificial Intelligence"),
       url: "github.com/LimitCodev/VigiaCallao",
-      description: localized("YOLO26, BoT-SORT.", "YOLO26, BoT-SORT."),
+      description: localized("PostgreSQL (pgvector), MySQL, TiDB, pandas, LightGBM, YOLO, LLM, RAG, Power BI.", "PostgreSQL (pgvector), MySQL, TiDB, pandas, LightGBM, YOLO, LLM, RAG, Power BI."),
+    },
+    {
+      title: localized("Nube y DevOps", "Cloud and DevOps"),
+      url: localized("Habilidades técnicas", "Technical skills")[language],
+      description: localized("AWS (Lambda, ECS, S3, Bedrock), Terraform, GitHub Actions, Podman, Docker, Vercel, Azure, GCP.", "AWS (Lambda, ECS, S3, Bedrock), Terraform, GitHub Actions, Podman, Docker, Vercel, Azure, GCP."),
+    },
+    {
+      title: localized("Calidad y Entorno", "Quality and Tooling"),
+      url: localized("Habilidades técnicas", "Technical skills")[language],
+      description: localized("pytest, Vitest, Playwright, Arch Linux, Neovim, lazygit, Bruno, Claude Code, herdr.", "pytest, Vitest, Playwright, Arch Linux, Neovim, lazygit, Bruno, Claude Code, herdr."),
     },
     {
       title: localized("IoT y Sistemas Embebidos", "IoT and Embedded Systems"),
       url: localized("Habilidades técnicas", "Technical skills")[language],
       description: localized("ESP32, MicroPython, Arduino IDE, Arduino CLI.", "ESP32, MicroPython, Arduino IDE, Arduino CLI."),
-    },
-    {
-      title: localized("Nube, Contenedores y Seguridad", "Cloud, Containers and Security"),
-      url: localized("Habilidades técnicas", "Technical skills")[language],
-      description: localized("Azure, Google Cloud Platform, Docker, Kubernetes, AppArmor, UFW.", "Azure, Google Cloud Platform, Docker, Kubernetes, AppArmor, UFW."),
-    },
-    {
-      title: localized("Bases de Datos y Análisis de Datos", "Databases and Data Analysis"),
-      url: localized("Habilidades técnicas", "Technical skills")[language],
-      description: localized("SQL Server, PostgreSQL, MySQL, MariaDB, Power BI, Tableau, Power Query, Power Pivot, Excel, BigQuery.", "SQL Server, PostgreSQL, MySQL, MariaDB, Power BI, Tableau, Power Query, Power Pivot, Excel, BigQuery."),
-    },
-    {
-      title: localized("Herramientas y Sistemas Operativos", "Tools and Operating Systems"),
-      url: localized("Habilidades técnicas", "Technical skills")[language],
-      description: localized("Git, GitHub CLI, Neovim, VS Code, DBeaver, Wireshark, tmux, Arch Linux, Windows.", "Git, GitHub CLI, Neovim, VS Code, DBeaver, Wireshark, tmux, Arch Linux, Windows."),
     },
   ];
 
