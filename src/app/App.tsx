@@ -106,6 +106,45 @@ export default function App() {
     }
   };
 
+  // Búsqueda por voz con la Web Speech API (Chrome, Edge, Safari). Donde no existe, el micrófono queda como adorno.
+  const SpeechRecognitionApi =
+    typeof window !== 'undefined' ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition : undefined;
+  const [listening, setListening] = useState(false);
+  const speechLang: Record<Language, string> = {
+    es: 'es-PE', en: 'en-US', de: 'de-DE', fr: 'fr-FR', hi: 'hi-IN', it: 'it-IT', pt: 'pt-BR',
+  };
+
+  const handleVoiceSearch = () => {
+    if (!SpeechRecognitionApi || listening) return;
+    const recognition = new SpeechRecognitionApi();
+    recognition.lang = speechLang[language];
+    recognition.onresult = (event: any) => {
+      const heard = event.results[0][0].transcript.trim();
+      if (!heard) return;
+      setSearchQuery(heard);
+      addToHistory(heard);
+      setCurrentAspect('search');
+      setShowHistoryDropdown(false);
+    };
+    recognition.onend = () => setListening(false);
+    recognition.onerror = () => setListening(false);
+    setListening(true);
+    recognition.start();
+  };
+
+  const micButton = (size: string) => (
+    <button
+      type="button"
+      onClick={handleVoiceSearch}
+      disabled={!SpeechRecognitionApi}
+      aria-label={t('voiceSearch')}
+      title={listening ? t('listening') : t('voiceSearch')}
+      className="flex-shrink-0 disabled:cursor-default"
+    >
+      <Mic className={`${size} ${listening ? 'text-[#ea4335] animate-pulse' : isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
+    </button>
+  );
+
   const handleHistoryClick = (query: string) => {
     setSearchQuery(query);
     setCurrentAspect('search');
@@ -155,9 +194,10 @@ export default function App() {
   return (
     <div className={`min-h-screen flex flex-col ${isDark ? 'bg-[#202124]' : 'bg-white'}`}>
       {/* Header */}
-      <header className="flex items-center justify-between px-6 py-4 gap-4">
+      <header className="flex flex-wrap sm:flex-nowrap items-center justify-between px-4 sm:px-6 py-4 gap-x-4 gap-y-3">
         {/* Logo and Search Bar - Left side */}
-        <div className="flex items-center gap-4 flex-1 min-w-0">
+        {/* En celular el contenedor «desaparece» (contents): logo y botones van arriba y el buscador baja a su propia fila */}
+        <div className="contents sm:flex items-center gap-4 flex-1 min-w-0">
           {currentAspect !== 'home' && (
             <>
               <button
@@ -175,7 +215,7 @@ export default function App() {
               </button>
               
               {/* Search Bar - Only in aspect views */}
-              <div className="flex-1 max-w-2xl relative" ref={searchInputRef}>
+              <div className="flex-1 max-w-2xl relative order-last basis-full sm:order-none sm:basis-auto" ref={searchInputRef}>
                 <form onSubmit={handleSearch}>
                   <div
                     className={`flex items-center gap-3 px-4 py-2 rounded-full ${
@@ -193,8 +233,8 @@ export default function App() {
                       }`}
                       placeholder={t('search')}
                     />
-                    <Mic className={`w-4 h-4 flex-shrink-0 cursor-pointer ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                    <Camera className={`w-4 h-4 flex-shrink-0 cursor-pointer ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
+                    {micButton('w-4 h-4')}
+                    <Camera aria-hidden="true" className={`w-4 h-4 flex-shrink-0 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
                   </div>
                 </form>
                 
@@ -272,6 +312,7 @@ export default function App() {
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
+            aria-label={isDark ? 'Light mode' : 'Dark mode'}
             className={`p-2 rounded-full hover:bg-[#303134] ${isDark ? 'text-white' : 'text-black'}`}
           >
             {isDark ? <Sun className="w-4 h-4 md:w-5 md:h-5" /> : <Moon className="w-4 h-4 md:w-5 md:h-5" />}
@@ -338,8 +379,8 @@ export default function App() {
                     }`}
                     placeholder={t('search')}
                   />
-                  <Mic className={`w-5 h-5 cursor-pointer ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                  <Camera className={`w-5 h-5 cursor-pointer ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
+                  {micButton('w-5 h-5')}
+                  <Camera aria-hidden="true" className={`w-5 h-5 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
                 </div>
               </form>
 
@@ -443,7 +484,7 @@ export default function App() {
         {currentAspect === 'cientifico' && <CientificoAspect isDark={isDark} language={language} t={t} />}
         {currentAspect === 'academico' && <AcademicoAspect isDark={isDark} language={language} t={t} />}
         {currentAspect === 'allProjects' && <AllProjectsView isDark={isDark} language={language} t={t} />}
-        {currentAspect === 'search' && <SearchResults isDark={isDark} language={language} t={t} query={searchQuery} />}
+        {currentAspect === 'search' && <SearchResults isDark={isDark} language={language} t={t} query={searchQuery} onOpenAspect={setCurrentAspect} />}
       </main>
 
       {/* Footer */}

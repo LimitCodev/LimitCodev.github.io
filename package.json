@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "check": "node src/utils/search.check.ts",
     "dev": "vite"
   },
   "dependencies": {

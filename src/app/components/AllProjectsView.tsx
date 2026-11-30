@@ -1,5 +1,6 @@
 import { Language, localized } from '../../utils/translations';
 import { projects, Project } from '../../data/projects';
+import { dateKey, displayYear } from '../../utils/search';
 
 interface AllProjectsViewProps {
   isDark: boolean;
@@ -19,11 +20,11 @@ export function AllProjectsView({ isDark, language, t }: AllProjectsViewProps) {
   };
 
   return (
-    <div className={`max-w-4xl mx-auto px-8 py-12 ${isDark ? 'text-white' : 'text-black'}`}>
+    <div className={`max-w-4xl mx-auto px-4 sm:px-8 py-12 ${isDark ? 'text-white' : 'text-black'}`}>
       <h2 className="text-3xl mb-8">{t('projectsTitle')}</h2>
       
       <div className="space-y-8">
-        {projects.map((project) => (
+        {[...projects].sort((a, b) => dateKey(b.year) - dateKey(a.year)).map((project) => (
           <div
             key={project.id}
             className={`${
@@ -32,7 +33,7 @@ export function AllProjectsView({ isDark, language, t }: AllProjectsViewProps) {
           >
             <div className="flex gap-6">
               {/* Project Image Placeholder */}
-              <div className={`flex-shrink-0 w-40 h-40 ${isDark ? 'bg-[#202124]' : 'bg-gray-200'} rounded-lg flex items-center justify-center`}>
+              <div className={`hidden sm:flex flex-shrink-0 w-40 h-40 ${isDark ? 'bg-[#202124]' : 'bg-gray-200'} rounded-lg items-center justify-center`}>
                 <span className={`text-4xl ${isDark ? 'text-[#9aa0a6]' : 'text-gray-400'}`}>📦</span>
               </div>
               
@@ -48,7 +49,7 @@ export function AllProjectsView({ isDark, language, t }: AllProjectsViewProps) {
                 </a>
                 
                 <div className={`text-sm mb-3 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`}>
-                  {project.year}
+                  {displayYear(project.year, language)}
                   {project.demo && (
                     <>
                       {' · '}

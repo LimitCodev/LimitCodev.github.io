@@ -9,6 +9,7 @@ export interface Project {
   demo?: string; // demo en vivo, si existe
   year: string;
   image?: string;
+  tags?: string; // palabras extra para el buscador (tecnologías, eventos); no se muestran
 }
 
 export const projects: Project[] = [
@@ -20,6 +21,7 @@ export const projects: Project[] = [
     link: "https://github.com/lukia-app/lukia",
     demo: "https://limitcodev.github.io/lukia/",
     year: "2026-11",
+    tags: "react native expo typescript supabase postgresql finanzas finance ia ai movil mobile",
   },
   {
     id: "detective-del-peru",
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     link: "https://github.com/unac-team-challenges/nasa-challenge-frontend",
     demo: "https://detective-peru.vercel.app",
     year: "2026-11",
+    tags: "hackathon hackaton nasa space apps rust axum python clima climate datos data estadistica vercel",
   },
   {
     id: "datafest-2026",
@@ -37,6 +40,7 @@ export const projects: Project[] = [
     aspect: "cientifico",
     link: "https://github.com/LimitCodev/pipeline-datafest-2026",
     year: "2026-10",
+    tags: "datathon competencia competition bcp machine learning lightgbm python datos data banca",
   },
   {
     id: "vigia-callao",
@@ -45,6 +49,7 @@ export const projects: Project[] = [
     aspect: "cientifico",
     link: "https://github.com/LimitCodev/VigiaCallao",
     year: "2026-07-01",
+    tags: "reto competencia competition yolo vision computer python flask socket.io flutter machine learning ia ai",
   },
   {
     id: "bluetalk",
@@ -54,6 +59,7 @@ export const projects: Project[] = [
     link: "https://github.com/LimitCodev/BlueTalk",
     demo: "https://bluetalk-beta.vercel.app",
     year: "2026-11-03",
+    tags: "jump chile emprendimiento startup competencia competition flutter dart rust aws autismo caa movil mobile android",
   },
   {
     id: "cine",
@@ -62,6 +68,7 @@ export const projects: Project[] = [
     aspect: "academico",
     link: "https://github.com/LimitCodev/CINEsesitasVerlas",
     year: "2026-10-19",
+    tags: "php mysql ajax api web",
   },
   {
     id: "golero",
@@ -70,6 +77,7 @@ export const projects: Project[] = [
     aspect: "academico",
     link: "https://github.com/LimitCodev/GOLER-",
     year: "2026-07-19",
+    tags: "php mysql mvc web futbol football",
   },
   {
     id: "unacedula",
@@ -79,6 +87,27 @@ export const projects: Project[] = [
     link: "https://github.com/LimitCodev/UNACedula",
     demo: "https://unacedula.vercel.app",
     year: "2026-06-23",
+    tags: "node.js express tidb mysql seguridad security hmac votacion voting docker vercel",
+  },
+  {
+    id: "mimesa",
+    title: localized("MiMesa - App para estudiantes", "MiMesa - Student app"),
+    description: localized("App web para estudiantes: promedio de notas, tareas y cuentas en soles. Hecha en HTML, CSS y JavaScript, con API propia desplegada en Render.", "Web app for students: grade averages, tasks and expenses in soles. Built with HTML, CSS and JavaScript, with its own API deployed on Render."),
+    aspect: "coder",
+    link: "https://github.com/LimitCodev/mimesa-app",
+    demo: "https://limitcodev.github.io/mimesa-app/",
+    year: "2026-09",
+    tags: "html css javascript api render estudiantes students notas web",
+  },
+  {
+    id: "machine-learning-page",
+    title: localized("Machine Learning Page - Web educativa", "Machine Learning Page - Educational website"),
+    description: localized("Página web educativa que explica los conceptos básicos de machine learning, hecha con HTML, CSS y JavaScript.", "Educational website that explains the basics of machine learning, built with HTML, CSS and JavaScript."),
+    aspect: "academico",
+    link: "https://github.com/LimitCodev/MachineLearning_Page",
+    demo: "https://limitcodev.github.io/MachineLearning_Page",
+    year: "2026-04",
+    tags: "machine learning ia ai html css javascript educacion education web",
   },
   {
     id: "mimo-project",
@@ -87,6 +116,7 @@ export const projects: Project[] = [
     aspect: "coder",
     link: "https://github.com/LimitCodev/Mimo-Project-1",
     year: "2026-04-06",
+    tags: "quantum cuantica typescript ibm",
   },
   {
     id: "unac-library",
@@ -95,6 +125,7 @@ export const projects: Project[] = [
     aspect: "academico",
     link: "https://github.com/LimitCodev/unac-digital-library",
     year: "2025-12-06",
+    tags: "biblioteca library",
   },
   {
     id: "pio-music",
@@ -103,6 +134,7 @@ export const projects: Project[] = [
     aspect: "coder",
     link: "https://github.com/LimitCodev/PIO-Music---Personal-Challenge",
     year: "2025-11-30",
+    tags: "react native electron musica music",
   },
   {
     id: "hack-cis-ieee",
@@ -111,6 +143,7 @@ export const projects: Project[] = [
     aspect: "academico",
     link: "https://github.com/LimitCodev/HACK-CIS_UNI_2025-IEEE_CIS_UNI",
     year: "2025-11-03",
+    tags: "hackathon hackaton ieee machine learning python ia ai",
   },
   {
     id: "chica-del-clima",
@@ -119,6 +152,7 @@ export const projects: Project[] = [
     aspect: "cientifico",
     link: "https://github.com/LimitCodev/2025_NASA_Space_Apps_Challenge",
     year: "2025-10-05",
+    tags: "hackathon hackaton nasa space apps fastapi python aire air datos data",
   },
   {
     id: "seismic-monitoring",
@@ -127,5 +161,6 @@ export const projects: Project[] = [
     aspect: "cientifico",
     link: "",
     year: "2025",
+    tags: "esp32 iot micropython arduino sismo earthquake",
   },
 ];
