@@ -29,6 +29,8 @@ import { useInitialAnimation } from '../hooks/useInitialAnimation';
 import profileImage from 'figma:asset/c1f52a07183fdaaac638e216ecaf6b93647b3084.png';
 
 // Cada idioma con su propio nombre (endónimo): así lo reconoce quien lo habla, esté la web en el idioma que esté.
+declare const __BUILD_DATE__: string; // la define vite.config.ts
+
 const languages = [
   { code: 'de' as Language, name: 'Deutsch', short: 'DE' },
   { code: 'en' as Language, name: 'English', short: 'EN' },
@@ -442,7 +444,7 @@ export default function App() {
             
             {/* Last Updated */}
             <div className={`mt-8 text-xs ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'} ${shouldAnimate ? 'initial-hidden animate-fade-in-scale delay-1000' : ''}`}>
-              {t('lastUpdated')}
+              {t('lastUpdated')}: {new Date(`${__BUILD_DATE__}T12:00:00`).toLocaleDateString(language)}
             </div>
           </div>
         )}

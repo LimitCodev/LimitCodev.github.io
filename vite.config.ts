@@ -7,6 +7,10 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   // Para repositorios tipo <usuario>.github.io la base debe ser '/'
   base: '/',
+  // Fecha del build para «Última actualización» (antes se cambiaba a mano en 7 idiomas).
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+  },
   plugins: [
     react(),
     tailwindcss(),
