@@ -43,7 +43,7 @@ export const translations = {
     cvNote: '*Nota: El idioma del CV será cambiado dependiendo del idioma que seleccionó en la página',
     
     // Last Updated
-    lastUpdated: 'Última Actualización: 29/11/2026',
+    lastUpdated: 'Última Actualización',
     
     // Coding Platforms
     codingPlatforms: 'Plataformas de Programación',
@@ -152,7 +152,7 @@ export const translations = {
     cvNote: '*Note: The CV language will change depending on the language you selected on the page',
     
     // Last Updated
-    lastUpdated: 'Last Updated: 29/11/2026',
+    lastUpdated: 'Last Updated',
     
     // Coding Platforms
     codingPlatforms: 'Programming Platforms',
@@ -261,7 +261,7 @@ export const translations = {
     cvNote: '*Nota: O idioma do CV será alterado dependendo do idioma que você selecionou na página',
     
     // Last Updated
-    lastUpdated: 'Última Atualização: 29/11/2026',
+    lastUpdated: 'Última Atualização',
     
     // Coding Platforms
     codingPlatforms: 'Plataformas de Programação',
@@ -370,7 +370,7 @@ export const translations = {
     cvNote: '*Hinweis: Die Sprache des Lebenslaufs ändert sich je nach ausgewählter Sprache auf der Seite',
     
     // Last Updated
-    lastUpdated: 'Letzte Aktualisierung: 29/11/2026',
+    lastUpdated: 'Letzte Aktualisierung',
     
     // Coding Platforms
     codingPlatforms: 'Programmierplattformen',
@@ -479,7 +479,7 @@ export const translations = {
     cvNote: '*Note: La langue du CV sera modifiée en fonction de la langue que vous avez sélectionnée sur la page',
     
     // Last Updated
-    lastUpdated: 'Dernière Mise à Jour: 29/11/2026',
+    lastUpdated: 'Dernière Mise à Jour',
     
     // Coding Platforms
     codingPlatforms: 'Plateformes de Programmation',
@@ -588,7 +588,7 @@ export const translations = {
     cvNote: '*Nota: La lingua del CV cambierà in base alla lingua che hai selezionato nella pagina',
     
     // Last Updated
-    lastUpdated: 'Ultimo Aggiornamento: 29/11/2026',
+    lastUpdated: 'Ultimo Aggiornamento',
     
     // Coding Platforms
     codingPlatforms: 'Piattaforme di Programmazione',
@@ -697,7 +697,7 @@ export const translations = {
     cvNote: '*नोट: CV की भाषा पृष्ठ पर चुनी गई भाषा के अनुसार बदल जाएगी',
     
     // Last Updated
-    lastUpdated: 'अंतिम अद्यतन: 29/11/2026',
+    lastUpdated: 'अंतिम अद्यतन',
     
     // Coding Platforms
     codingPlatforms: 'कोडिंग प्लेटफॉर्म',
