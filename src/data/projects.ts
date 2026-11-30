@@ -63,6 +63,17 @@ export const projects: Project[] = [
     tags: "jump chile emprendimiento startup competencia competition flutter dart rust aws autismo caa movil mobile android",
   },
   {
+    id: "encuentrame",
+    title: localized("EncuentraME - Buscador de perfiles públicos", "EncuentraME - Public profile finder"),
+    description: localized("Un solo buscador que verifica en paralelo si un usuario existe en GitHub, Dev.to, Stack Overflow, Reddit y otras redes, con huella en la web (Wikipedia y DuckDuckGo) por Ajax y expedientes con CRUD, buscador y paginador. PHP y MySQL; demo pública de solo lectura en Vercel con TiDB.", "One search box that checks in parallel whether a username exists on GitHub, Dev.to, Stack Overflow, Reddit and other networks, plus a web footprint (Wikipedia and DuckDuckGo) over Ajax and records with CRUD, search and pagination. PHP and MySQL; read-only public demo on Vercel with TiDB."),
+    aspect: "academico",
+    link: "https://github.com/LimitCodev/EncuentraME",
+    demo: "https://encuentrame-mu.vercel.app",
+    image: "/previews/encuentrame.webp",
+    year: "2026-10",
+    tags: "php mysql ajax tidb vercel redes sociales social networks crud buscador search",
+  },
+  {
     id: "cine",
     title: localized("CINEsesitasVerlas", "CINEsesitasVerlas"),
     description: localized("Aplicación web en PHP y MySQL para buscar películas reales con APIs públicas vía Ajax, ver su tráiler oficial y armar una cartelera personal con CRUD, buscador y paginador.", "PHP and MySQL web app to search real films through public APIs with Ajax, watch their official trailer and build a personal listing with CRUD, search and pagination."),
