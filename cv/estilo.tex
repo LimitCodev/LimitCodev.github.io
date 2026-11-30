@@ -10,7 +10,7 @@
   \usepackage[T1]{fontenc}
   \usepackage{lmodern}
 \fi
-\usepackage[a4paper, top=1.4cm, bottom=1.3cm, left=1.6cm, right=1.6cm]{geometry}
+\usepackage[a4paper, top=1.1cm, bottom=1.0cm, left=1.6cm, right=1.6cm]{geometry}
 \usepackage{titlesec}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
@@ -23,13 +23,13 @@
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\linespread{1.04}
+\linespread{1.0}
 
 % Títulos de sección: versalitas, filete fino y espacio arriba
 \titleformat{\section}{\large\scshape\bfseries}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing{\section}{0pt}{9pt}{5pt}
+\titlespacing{\section}{0pt}{7pt}{4pt}
 
-\setlist[itemize]{label=\textbullet, leftmargin=1.2em, itemsep=2pt, parsep=0pt, topsep=2pt}
+\setlist[itemize]{label=\textbullet, leftmargin=1.2em, itemsep=1pt, parsep=0pt, topsep=1pt}
 
 % \entrada{Título}{Fecha}{Subtítulo (cursiva)}{Derecha de la 2.ª línea (lugar o enlace)}
 \newcommand{\entrada}[4]{%
@@ -37,8 +37,8 @@
   \ifx\relax#3\relax\else{\itshape #3}\hfill {\small #4}\par\fi
   \vspace{1pt}}
 % \linea{Texto en negrita}{resto}{fecha}: logros y certificaciones de una sola línea
-\newcommand{\linea}[3]{\textbf{#1}#2\hfill #3\par\vspace{3pt}}
-\newcommand{\bloque}{\vspace{5pt}}
+\newcommand{\linea}[3]{\textbf{#1}#2\hfill #3\par\vspace{2pt}}
+\newcommand{\bloque}{\vspace{4pt}}
 \newcommand{\enlace}[2]{{\color{linkblue}\href{#1}{#2}}}
 \newcommand{\sep}{\enspace{\color{gray}|}\enspace}
 % Teléfono: vacío en el CV público. compilar.sh --privado lo define antes de cargar este archivo.
