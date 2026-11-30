@@ -118,6 +118,15 @@ export const coderItems: ResultItem[] = [
 
 export const cientificoItems: ResultItem[] = [
   {
+    title: localized("Detective del Perú - Tendencias climáticas con datos de la NASA", "Detective del Perú - Climate trends from NASA data"),
+    url: "github.com/unac-team-challenges/nasa-challenge-frontend",
+    href: "https://github.com/unac-team-challenges/nasa-challenge-frontend",
+    demo: "https://detective-peru.vercel.app",
+    year: "2026-11",
+    tags: "nasa hackathon hackaton space apps global nominee clima climate rust axum python estadistica",
+    description: localized("Global Nominee del NASA Space Apps Challenge 2026. Tendencias de lluvia y vegetación por departamento con NASA POWER, GPM IMERG y MODIS, pruebas de Mann-Kendall y pendiente de Sen, y API en Rust (Axum).", "Global Nominee at NASA Space Apps Challenge 2026. Rain and vegetation trends for each region of Peru with NASA POWER, GPM IMERG and MODIS, Mann-Kendall tests and Sen's slope, and a Rust (Axum) API."),
+  },
+  {
     title: localized("VigiaCallao - Visión por computadora en tiempo real", "VigiaCallao - Real-time computer vision"),
     url: "github.com/LimitCodev/VigiaCallao",
     href: "https://github.com/LimitCodev/VigiaCallao",
@@ -167,6 +176,7 @@ export const academicoItems: ResultItem[] = [
     title: localized("Logro - Global Nominee (NASA Space Apps Challenge 2026)", "Achievement - Global Nominee (NASA Space Apps Challenge 2026)"),
     url: "spaceappschallenge.org",
     href: "https://www.spaceappschallenge.org/",
+    demo: "https://detective-peru.vercel.app",
     year: "2026-11",
     tags: "logros achievements hackathon hackaton nasa detective",
     description: localized("Detective del Perú fue nominado por la sede de la Universidad Continental para la evaluación global.", "Detective del Perú was nominated by the Universidad Continental local event for global judging."),

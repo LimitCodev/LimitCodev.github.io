@@ -13,7 +13,7 @@ interface SearchResultsProps {
   onOpenAspect: (aspect: AspectId) => void;
 }
 
-// Índice del buscador: proyectos + los resultados de cada sección + plataformas con enlace.
+// Índice del buscador: proyectos + los resultados de cada sección + plataformas.
 // Sin listas duplicadas: si cambia un dato en src/data, el buscador lo encuentra solo.
 const index: ResultItem[] = [
   ...projects.map((p): ResultItem => ({
@@ -29,15 +29,13 @@ const index: ResultItem[] = [
   ...(Object.entries(aspectItems) as [AspectId, ResultItem[]][]).flatMap(([aspect, items]) =>
     items.map((item) => ({ ...item, aspect })),
   ),
-  ...platforms
-    .filter((p) => p.url)
-    .map((p): ResultItem => ({
+  ...platforms.map((p): ResultItem => ({
       title: { es: p.name, en: p.name, pt: p.name, de: p.name, fr: p.name, it: p.name, hi: p.name },
       description: Object.fromEntries(
         Object.entries(p.stats).map(([lang, stats]) => [lang, stats.join(', ')]),
       ) as Record<Language, string>,
-      url: hostOf(p.url),
-      href: p.url,
+      url: p.url ? hostOf(p.url) : p.name,
+      href: p.url || undefined,
       tags: 'plataforma platform programacion competitiva competitive programming',
       aspect: 'coder',
     })),

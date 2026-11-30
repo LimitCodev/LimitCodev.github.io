@@ -3,14 +3,15 @@ import mimoLogo from 'figma:asset/6a85f52cf81aa07feeb1f6276a6b964fb4f16a98.png';
 import codeforcesLogo from 'figma:asset/c81a8ca19d19387010ddd279b3b18b7203ad207f.png';
 import hackerrankLogo from 'figma:asset/d77a430d1edd83370bc8a4b66138f531e45a64bc.png';
 
-const enMantenimiento: Platform['stats'] = {
-  es: ['🚧 En mantenimiento'],
-  en: ['🚧 Under maintenance'],
-  pt: ['🚧 Em manutenção'],
-  de: ['🚧 In Wartung'],
-  fr: ['🚧 En maintenance'],
-  it: ['🚧 In manutenzione'],
-  hi: ['🚧 रखरखाव में'],
+// Plataformas donde practico de vez en cuando (sin perfil que mostrar todavía).
+const practico: Platform['stats'] = {
+  es: ['🎯 Practico aquí en mis ratos libres'],
+  en: ['🎯 I practise here in my spare time'],
+  pt: ['🎯 Pratico aqui nas horas vagas'],
+  de: ['🎯 Hier übe ich in meiner Freizeit'],
+  fr: ['🎯 Je m’entraîne ici pendant mon temps libre'],
+  it: ['🎯 Mi esercito qui nel tempo libero'],
+  hi: ['🎯 खाली समय में यहाँ अभ्यास करता हूँ'],
 };
 
 export interface Platform {
@@ -46,7 +47,7 @@ export const platforms: Platform[] = [
     name: 'CodeForces',
     logo: codeforcesLogo,
     url: '',
-    stats: enMantenimiento,
+    stats: practico,
     color: '#1F8ACB',
   },
   {
@@ -54,7 +55,7 @@ export const platforms: Platform[] = [
     name: 'LeetCode',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png',
     url: '',
-    stats: enMantenimiento,
+    stats: practico,
     color: '#FFA116',
   },
   {
@@ -62,7 +63,7 @@ export const platforms: Platform[] = [
     name: 'Mimo',
     logo: mimoLogo,
     url: '',
-    stats: enMantenimiento,
+    stats: practico,
     color: '#6C63FF',
   },
   {
@@ -70,7 +71,7 @@ export const platforms: Platform[] = [
     name: 'Stack Overflow',
     logo: 'https://upload.wikimedia.org/wikipedia/commons/e/ef/Stack_Overflow_icon.svg',
     url: '',
-    stats: enMantenimiento,
+    stats: practico,
     color: '#F48024',
   },
   {
@@ -78,7 +79,7 @@ export const platforms: Platform[] = [
     name: 'CodeChef',
     logo: 'https://cdn.codechef.com/images/cc-logo.svg',
     url: '',
-    stats: enMantenimiento,
+    stats: practico,
     color: '#5B4638',
   },
 ];
