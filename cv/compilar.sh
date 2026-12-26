@@ -13,11 +13,11 @@ if [ "${1:-}" = --privado ]; then
   : "${CV_TELEFONO:?falta CV_TELEFONO}"
   wa=$(tr -dc 0-9 <<<"$CV_TELEFONO")
   for idioma in "${!nombre[@]}"; do
-    { printf '\\def\\telefono{\\href{https://wa.me/%s}{%s}\\sep}\n' "$wa" "$CV_TELEFONO"; cat "$idioma.tex"; } > "$salida/$idioma.tex"
+    { printf '\\def\\telefono{%s}\\def\\telefonoWa{%s}\n' "$CV_TELEFONO" "$wa"; cat "$idioma.tex"; } > "$salida/$idioma.tex"
   done
 fi
+printf '%s\n' "${!nombre[@]}" | xargs -P3 -I{} sh -c 'tectonic -o "$0" "$0/{}.tex" >"$0/{}.log" 2>&1 || { cat "$0/{}.log"; exit 1; }' "$salida"
 for idioma in "${!nombre[@]}"; do
-  tectonic -o "$salida" "$salida/$idioma.tex" 2>/dev/null
   paginas=$(pdfinfo "$salida/$idioma.pdf" | awk '/^Pages:/{print $2}')
   [ "$paginas" = 1 ] || echo "⚠️  $idioma.tex ocupa $paginas páginas"
   cp "$salida/$idioma.pdf" "$destino/CV_${nombre[$idioma]}.pdf"
