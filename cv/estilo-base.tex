@@ -40,7 +40,7 @@
 \newcommand{\fecha}[1]{\textit{#1}}
 \newcommand{\s}{ \textcolor{gris}{|} }
 % Teléfono: vacío en el CV público. compilar.sh --privado lo define antes de cargar este archivo.
-\providecommand{\telefono}{}
+\ifdefined\telefono\else\def\telefono{}\fi
 \newcommand{\cabecera}[2]{%
   \begin{center}
     {\Huge\bfseries Alex Ynocencio}\\[3pt]
