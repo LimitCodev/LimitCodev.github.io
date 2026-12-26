@@ -9,7 +9,7 @@ const EMAIL = 'callirgos.josue2015@gmail.com';
 export function ContactDialog({ open, onOpenChange, isDark, t }: { open: boolean; onOpenChange: (open: boolean) => void; isDark: boolean; t: (key: string) => string }) {
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
-  const outline = isDark ? 'bg-transparent border-[#5f6368] text-white hover:bg-[#3c4043] hover:text-white' : '';
+  const outline = isDark ? 'dark:bg-transparent dark:border-[#5f6368] text-white dark:hover:bg-[#3c4043] hover:text-white' : '';
 
   const copy = async () => {
     try {

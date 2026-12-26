@@ -133,7 +133,7 @@ export default function App() {
   const link = isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]';
   const muted = isDark ? 'text-[#9aa0a6]' : 'text-gray-600';
   const hover = isDark ? 'hover:bg-white/10' : 'hover:bg-black/5';
-  const outline = isDark ? 'bg-transparent border-[#5f6368] text-[#8ab4f8] hover:bg-[#303134] hover:text-[#8ab4f8]' : 'border-gray-300';
+  const outline = isDark ? 'dark:bg-transparent dark:border-[#5f6368] text-[#8ab4f8] dark:hover:bg-[#303134] hover:text-[#8ab4f8]' : 'border-gray-300';
   const googleButton = `h-9 px-4 text-sm rounded-md border border-transparent ${isDark ? 'bg-[#303134] text-[#e8eaed] hover:border-[#5f6368]' : 'bg-[#f8f9fa] text-[#3c4043] hover:border-gray-300 hover:shadow-sm'}`;
 
   const cvButton = (
@@ -229,6 +229,7 @@ export default function App() {
                   go(v, ['search', 'images', 'allProjects'].includes(v) ? q : '');
                 }}
                 aria-current={v === view ? 'page' : undefined}
+                ref={v === view ? (tab) => tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) : undefined}
                 className={`flex items-center gap-1.5 px-3 py-2.5 text-sm whitespace-nowrap border-b-[3px] ${
                   v === view
                     ? isDark ? 'border-[#8ab4f8] text-[#8ab4f8]' : 'border-[#1a73e8] text-[#1a73e8]'
