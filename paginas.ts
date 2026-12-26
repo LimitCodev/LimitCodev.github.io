@@ -1,0 +1,98 @@
+import type { Project } from './src/data/projects';
+import { displayYear } from './src/utils/search.ts';
+
+// Una página HTML por proyecto e idioma. La app es una sola URL y abre las secciones con botones: sin estas páginas
+// los buscadores no pueden descubrir los proyectos.
+const SITE = 'https://limitcodev.github.io';
+const NAME = 'Alex Josue Ynocencio Callirgos';
+const LANGS = {
+  es: { base: '/proyectos/', projects: 'Proyectos', home: 'Portafolio', code: 'Código', demo: 'Demo en vivo', all: 'Todos los proyectos', other: 'English', intro: `Proyectos de ${NAME} (LimitCodev), desarrollador backend, datos e IA en Lima, Perú.` },
+  en: { base: '/en/projects/', projects: 'Projects', home: 'Portfolio', code: 'Code', demo: 'Live demo', all: 'All projects', other: 'Español', intro: `Projects by ${NAME} (LimitCodev), backend, data and AI developer in Lima, Peru.` },
+} as const;
+type Lang = keyof typeof LANGS;
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const summary = (s: string) => (s.length <= 155 ? s : `${s.slice(0, s.lastIndexOf(' ', 152))}…`);
+
+function page(lang: Lang, slug: string, title: string, description: string, image: string, body: string, data: object) {
+  const url = (l: Lang) => `${SITE}${LANGS[l].base}${slug}`;
+  const other: Lang = lang === 'es' ? 'en' : 'es';
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} | Alex Ynocencio</title>
+<meta name="description" content="${esc(summary(description))}">
+<link rel="canonical" href="${url(lang)}">
+<link rel="alternate" hreflang="es" href="${url('es')}">
+<link rel="alternate" hreflang="en" href="${url('en')}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(summary(description))}">
+<meta property="og:url" content="${url(lang)}">
+<meta property="og:image" content="${SITE}${image}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<style>
+:root{color-scheme:light dark}
+body{max-width:44rem;margin:0 auto;padding:1.5rem 1rem 3rem;font:1.0625rem/1.6 system-ui,sans-serif;background:light-dark(#fff,#202124);color:light-dark(#202124,#e8eaed)}
+a{color:light-dark(#1a0dab,#8ab4f8)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 .5rem}
+img{max-width:100%;height:auto;border-radius:.5rem}
+li{margin:.75rem 0}
+</style>
+</head>
+<body>
+<nav><a href="/">Alex Ynocencio · ${LANGS[lang].home}</a><a href="${LANGS[lang].base}">${LANGS[lang].projects}</a><a href="${LANGS[other].base}${slug}" hreflang="${other}" lang="${other}">${LANGS[other === 'en' ? 'es' : 'en'].other}</a></nav>
+<main>
+${body}
+</main>
+</body>
+</html>
+`;
+}
+
+export function buildPages(projects: Project[], date: string) {
+  const ready = projects.filter((p) => !p.description.es.startsWith('🚧'));
+  const files: { fileName: string; source: string }[] = [];
+  const author = { '@type': 'Person', name: NAME, alternateName: 'LimitCodev', url: `${SITE}/` };
+  for (const lang of Object.keys(LANGS) as Lang[]) {
+    const t = LANGS[lang];
+    for (const p of ready) {
+      const links = [p.demo && [t.demo, p.demo], p.link && [t.code, p.link]].filter(Boolean) as string[][];
+      files.push({
+        fileName: `${t.base.slice(1)}${p.id}/index.html`,
+        source: page(lang, `${p.id}/`, p.title[lang], p.description[lang], p.image ?? '/og-image.png',
+          `<h1>${esc(p.title[lang])}</h1>
+<p>${esc(displayYear(p.year, lang))} · ${NAME}</p>
+${p.image ? `<img src="${p.image}" alt="${esc(p.title[lang])}">\n` : ''}<p>${esc(p.description[lang])}</p>
+<p>${links.map(([label, href]) => `<a href="${esc(href)}">${label}</a>`).join(' · ')}</p>
+<p><a href="${t.base}">${t.all}</a></p>`,
+          { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title[lang], description: p.description[lang], url: `${SITE}${t.base}${p.id}/`, inLanguage: lang, sameAs: links.map(([, href]) => href), contributor: author }),
+      });
+    }
+    files.push({
+      fileName: `${t.base.slice(1)}index.html`,
+      source: page(lang, '', t.projects, t.intro, '/og-image.png',
+        `<h1>${t.projects} · Alex Ynocencio</h1>
+<p>${t.intro}</p>
+<ul>
+${ready.map((p) => `<li><a href="${t.base}${p.id}/">${esc(p.title[lang])}</a><br>${esc(summary(p.description[lang]))}</li>`).join('\n')}
+</ul>`,
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.projects, url: `${SITE}${t.base}`, inLanguage: lang, author }),
+    });
+  }
+  const urls = ['/', ...files.map((f) => `/${f.fileName.replace(/index\.html$/, '')}`)];
+  files.push({
+    fileName: 'sitemap.xml',
+    source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${date}</lastmod></url>`).join('\n')}
+</urlset>
+`,
+  });
+  return files;
+}

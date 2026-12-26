@@ -169,6 +169,14 @@ export const academicoItems: ResultItem[] = [
     description: localized("Cursando el grado de Bachiller, fin esperado en 2028. Tercio Superior en la Escuela Profesional de Ingeniería de Sistemas.", "Bachelor's degree in progress, expected 2028. Top third of the School of Systems Engineering."),
   },
   {
+    title: localized("Logro - Finalista de Data League 2026", "Achievement - Finalist, Data League 2026"),
+    url: "FIEECS · Universidad Nacional de Ingeniería (UNI)",
+    href: "https://github.com/unac-team-challenges/dl2026-reto2-frontend",
+    year: "2026-12",
+    tags: "logros achievements datathon competencia competition credito credit machine learning",
+    description: localized("Equipo de 4. Superamos la semifinal y competimos en la Gran Final entre 6 equipos, con un modelo de demanda de crédito de consumo y una app web que prioriza a quién llamar.", "Team of 4. We got through the semifinal and competed in the Grand Final among 6 teams, with a consumer credit demand model and a web app that ranks who to call first."),
+  },
+  {
     title: localized("Logro - Finalista de Jump Chile 2026", "Achievement - Finalist, Jump Chile 2026"),
     url: "Centro de Innovación UC Anacleto Angelini",
     year: "2026-11",
@@ -184,6 +192,15 @@ export const academicoItems: ResultItem[] = [
     year: "2026-11",
     tags: "logros achievements hackathon hackaton nasa detective",
     description: localized("Detective del Perú fue nominado por la sede de la Universidad Continental para la evaluación global.", "Detective del Perú was nominated by the Universidad Continental local event for global judging."),
+  },
+  {
+    title: localized("Participación - RobotiFest UCR 2026", "Participation - RobotiFest UCR 2026"),
+    url: "Universidad de Costa Rica",
+    href: "https://drive.google.com/file/d/14MnNvg5qXX1Gv09NsxWyM-RfBRHqhPAA/view",
+    demo: "https://www.youtube.com/watch?v=nSi-YfAQgEY",
+    year: "2026-10",
+    tags: "certificado certificate bluetalk ucr costa rica robotica robotics proyectos abiertos open projects",
+    description: localized("Certificado por participar con BlueTalk en la categoría Proyectos abiertos (19 al 23 de octubre de 2026).", "Certificate for taking part with BlueTalk in the Open Projects category (19 to 23 October 2026)."),
   },
   {
     title: localized("Logro - Finalista del Reto Callao Tech", "Achievement - Finalist, Reto Callao Tech"),
@@ -211,7 +228,6 @@ export const academicoItems: ResultItem[] = [
   {
     title: localized("Gestión de Proyectos basados en PMBOK 8va Edición", "Project Management based on PMBOK 8th Edition"),
     url: "CIP · Netcram",
-    href: "https://drive.google.com/file/d/1Fn9P_v-XMERYm7YBAEk2tEGPzyBa-ZTK/view",
     year: "2026",
     tags: "certificación certification pmbok gestión management",
     description: localized("Curso del CIP y módulos de aprendizaje de Netcram: Principios, Dominios de Desempeño y Procesos.", "CIP course and Netcram learning modules: Principles, Performance Domains and Processes."),

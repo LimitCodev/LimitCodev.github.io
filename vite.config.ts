@@ -2,6 +2,10 @@ import { defineConfig } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { buildPages } from './paginas'
+import { projects } from './src/data/projects'
+
+const buildDate = new Date().toISOString().slice(0, 10)
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -9,11 +13,18 @@ export default defineConfig({
   base: '/',
   // Fecha del build para «Última actualización» (antes se cambiaba a mano en 7 idiomas).
   define: {
-    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+    __BUILD_DATE__: JSON.stringify(buildDate),
   },
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: 'paginas-de-proyectos',
+      apply: 'build',
+      generateBundle() {
+        for (const file of buildPages(projects, buildDate)) this.emitFile({ type: 'asset', ...file })
+      },
+    },
   ],
   resolve: {
     alias: {
