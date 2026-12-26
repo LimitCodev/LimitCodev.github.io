@@ -72,16 +72,18 @@ interface SearchDropdownProps {
   query: string;
   active: number;
   isDark: boolean;
+  t: (key: string) => string;
   onPick: (text: string) => void;
   onRemove: (e: React.MouseEvent, text: string) => void;
   onHover: (index: number) => void;
 }
 
-export function SearchDropdown({ entries, query, active, isDark, onPick, onRemove, onHover }: SearchDropdownProps) {
+export function SearchDropdown({ entries, query, active, isDark, t, onPick, onRemove, onHover }: SearchDropdownProps) {
   if (!entries.length) return null;
   const icon = `w-4 h-4 flex-shrink-0 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`;
   return (
     <ul
+      id="sugerencias"
       role="listbox"
       className={`absolute top-full left-0 right-0 mt-1 py-1 rounded-lg shadow-lg z-50 ${
         isDark ? 'bg-[#303134] border border-[#5f6368]' : 'bg-white border border-gray-300'
@@ -108,7 +110,7 @@ export function SearchDropdown({ entries, query, active, isDark, onPick, onRemov
           {entry.fromHistory && (
             <button
               type="button"
-              aria-label="Quitar del historial"
+              aria-label={t('removeHistory')}
               onClick={(e) => onRemove(e, entry.text)}
               className={`p-1 rounded ${isDark ? 'hover:bg-white/10' : 'hover:bg-black/10'}`}
             >

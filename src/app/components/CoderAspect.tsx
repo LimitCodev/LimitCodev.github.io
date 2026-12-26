@@ -8,14 +8,15 @@ interface CoderAspectProps {
   isDark: boolean;
   language: Language;
   t: (key: string) => string;
+  panel: React.ReactNode;
 }
 
-export function CoderAspect({ isDark, language, t }: CoderAspectProps) {
+export function CoderAspect({ isDark, language, t, panel }: CoderAspectProps) {
   return (
-    <ResultList items={coderItems} isDark={isDark} language={language} t={t}>
+    <ResultList items={coderItems} isDark={isDark} language={language} t={t} panel={panel}>
       {/* Coding Platforms Section */}
       <div className="mt-12">
-        <h2 className={`text-2xl mb-2 ${isDark ? 'text-white' : 'text-black'}`}>
+        <h2 className={`text-2xl mb-2 break-words hyphens-auto ${isDark ? 'text-white' : 'text-black'}`}>
           {t('codingPlatforms')}
         </h2>
         <p className={`text-sm mb-6 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`}>

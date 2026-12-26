@@ -33,3 +33,30 @@ export const githubImage = (href?: string) => {
 };
 
 export const hostOf = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+// Distancia de edición, para «Quizás quisiste decir».
+const distance = (a: string, b: string) => {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + Number(a[i - 1] !== b[j - 1]));
+    }
+    row = next;
+  }
+  return row[b.length];
+};
+
+// La palabra conocida más parecida a una mal escrita; undefined si ninguna está a 2 letras o menos.
+export const suggest = (query: string, texts: string[]) => {
+  const q = normalize(query.trim());
+  if (q.length < 4 || q.includes(' ')) return undefined;
+  let best: string | undefined;
+  let min = 3;
+  for (const word of new Set(texts.join(' ').split(/[^\p{L}\p{N}]+/u))) {
+    if (word.length < 4) continue;
+    const d = distance(q, normalize(word));
+    if (d < min) { min = d; best = word; }
+  }
+  return best;
+};

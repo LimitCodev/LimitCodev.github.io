@@ -53,12 +53,7 @@ export function PlatformCard({ platform, isDark, language }: PlatformCardProps) 
         />}
       </div>
 
-      {/* Stats - Always visible on mobile, hover on desktop */}
-      <div
-        className={`space-y-2 transition-all duration-300 md:overflow-hidden ${
-          isHovered ? 'md:opacity-100 md:max-h-40' : 'md:opacity-0 md:max-h-0'
-        }`}
-      >
+      <div className="space-y-2">
         {platform.stats[language].map((stat, index) => (
           <div
             key={index}
