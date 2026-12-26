@@ -1,4 +1,5 @@
 import type { Project } from './src/data/projects';
+import { readFileSync } from 'node:fs';
 import { displayYear } from './src/utils/search.ts';
 
 // Una página HTML por proyecto e idioma. La app es una sola URL y abre las secciones con botones: sin estas páginas
@@ -10,6 +11,11 @@ const LANGS = {
   en: { base: '/en/projects/', projects: 'Projects', home: 'Portfolio', code: 'Code', demo: 'Live demo', all: 'All projects', other: 'Español', intro: `Projects by ${NAME} (LimitCodev), backend, data and AI developer in Lima, Peru.` },
 } as const;
 type Lang = keyof typeof LANGS;
+
+// El mismo logo que la portada (src/app/components/Logo.tsx), con su fuente incluida.
+const LOGO_FONT = readFileSync(new URL('./src/styles/fonts.css', import.meta.url), 'utf8');
+const LOGO = [['J', '#4285f4'], ['o', '#ea4335'], ['o', '#fbbc04'], ['s', '#4285f4'], ['u', '#34a853'], ['e', '#ea4335']]
+  .map(([letter, color]) => `<span style="color:${color}">${letter}</span>`).join('');
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const summary = (s: string) => (s.length <= 155 ? s : `${s.slice(0, s.lastIndexOf(' ', 152))}…`);
@@ -35,18 +41,24 @@ function page(lang: Lang, slug: string, title: string, description: string, imag
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.style.colorScheme=t}catch(e){}</script>
 <style>
+${LOGO_FONT}
 :root{color-scheme:light dark}
 body{max-width:44rem;margin:0 auto;padding:1.5rem 1rem 3rem;font:1.0625rem/1.6 system-ui,sans-serif;background:light-dark(#fff,#202124);color:light-dark(#202124,#e8eaed)}
 a{color:light-dark(#1a0dab,#8ab4f8)}
-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
+.joosue{margin-right:auto;font:500 1.875rem/1 Joosue,sans-serif;letter-spacing:-.025em;text-decoration:none}
+a{text-underline-offset:.2em}
+.links a{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.4rem 1rem;border:1px solid;border-radius:99px;text-decoration:none}
+.links a:hover{text-decoration:underline}
 h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 .5rem}
 img{max-width:100%;height:auto;border-radius:.5rem}
 li{margin:.75rem 0}
 ${brand ? `html{background:${brand.bg}}body{background:${brand.bg};color:${brand.fg}}a{color:${brand.accent}}.logo{display:block;width:4rem;margin-top:2rem;padding:.4rem;box-sizing:border-box;background:${brand.tile}}\n` : ''}</style>
 </head>
 <body>
-<nav><a href="/">Alex Ynocencio · ${LANGS[lang].home}</a><a href="${LANGS[lang].base}">${LANGS[lang].projects}</a><a href="${LANGS[other].base}${slug}" hreflang="${other}" lang="${other}">${LANGS[other === 'en' ? 'es' : 'en'].other}</a></nav>
+<nav><a class="joosue" href="/" aria-label="Joosue · ${LANGS[lang].home}">${LOGO}</a><a href="${LANGS[lang].base}">${LANGS[lang].projects}</a><a href="${LANGS[other].base}${slug}" hreflang="${other}" lang="${other}">${LANGS[other === 'en' ? 'es' : 'en'].other}</a></nav>
 <main>
 ${body}
 </main>
@@ -69,7 +81,7 @@ export function buildPages(projects: Project[], date: string) {
           `${p.brand ? `<img class="logo" src="${p.brand.logo}" alt="">\n` : ''}<h1>${esc(p.title[lang])}</h1>
 <p>${esc(displayYear(p.year, lang))} · ${NAME}</p>
 ${p.image ? `<img src="${p.image}" alt="${esc(p.title[lang])}">\n` : ''}<p>${esc(p.description[lang])}</p>
-<p>${links.map(([label, href]) => `<a href="${esc(href)}">${label}</a>`).join(' · ')}</p>
+<p class="links">${links.map(([label, href]) => `<a href="${esc(href)}">${label}</a>`).join('')}</p>
 <p><a href="${t.base}">${t.all}</a></p>`,
           { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title[lang], description: p.description[lang], url: `${SITE}${t.base}${p.id}/`, inLanguage: lang, sameAs: links.map(([, href]) => href), contributor: author }, p.brand),
       });

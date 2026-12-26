@@ -10,7 +10,7 @@ const files = buildPages([
 assert.deepEqual(files.map((f) => f.fileName), ['proyectos/uno/index.html', 'proyectos/index.html', 'en/projects/uno/index.html', 'en/projects/index.html', 'sitemap.xml']);
 const html = files[0].source;
 assert.ok(html.includes('<h1>A &lt;b&gt; &amp; &quot;c&quot;</h1>'));
-assert.equal(html.match(/<\/script>/g)?.length, 1);
+assert.equal(html.match(/<\/script>/g)?.length, 2); // datos estructurados y tema: el texto del proyecto no añade otro
 assert.ok(html.includes('hreflang="en" href="https://limitcodev.github.io/en/projects/uno/"'));
 assert.equal(files.at(-1)!.source.match(/<loc>/g)?.length, 5);
 assert.ok(html.includes('src="/logos/x.svg"') && html.includes('background:#010203'));
