@@ -14,7 +14,7 @@ type Lang = keyof typeof LANGS;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const summary = (s: string) => (s.length <= 155 ? s : `${s.slice(0, s.lastIndexOf(' ', 152))}…`);
 
-function page(lang: Lang, slug: string, title: string, description: string, image: string, body: string, data: object) {
+function page(lang: Lang, slug: string, title: string, description: string, image: string, body: string, data: object, brand?: Project['brand']) {
   const url = (l: Lang) => `${SITE}${LANGS[l].base}${slug}`;
   const other: Lang = lang === 'es' ? 'en' : 'es';
   return `<!DOCTYPE html>
@@ -43,7 +43,7 @@ nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
 h1{font-size:1.75rem;line-height:1.25;margin:2rem 0 .5rem}
 img{max-width:100%;height:auto;border-radius:.5rem}
 li{margin:.75rem 0}
-</style>
+${brand ? `html{background:${brand.bg}}body{background:${brand.bg};color:${brand.fg}}a{color:${brand.accent}}.logo{display:block;width:4rem;margin-top:2rem;padding:.4rem;box-sizing:border-box;background:${brand.tile}}\n` : ''}</style>
 </head>
 <body>
 <nav><a href="/">Alex Ynocencio · ${LANGS[lang].home}</a><a href="${LANGS[lang].base}">${LANGS[lang].projects}</a><a href="${LANGS[other].base}${slug}" hreflang="${other}" lang="${other}">${LANGS[other === 'en' ? 'es' : 'en'].other}</a></nav>
@@ -66,12 +66,12 @@ export function buildPages(projects: Project[], date: string) {
       files.push({
         fileName: `${t.base.slice(1)}${p.id}/index.html`,
         source: page(lang, `${p.id}/`, p.title[lang], p.description[lang], p.image ?? '/og-image.png',
-          `<h1>${esc(p.title[lang])}</h1>
+          `${p.brand ? `<img class="logo" src="${p.brand.logo}" alt="">\n` : ''}<h1>${esc(p.title[lang])}</h1>
 <p>${esc(displayYear(p.year, lang))} · ${NAME}</p>
 ${p.image ? `<img src="${p.image}" alt="${esc(p.title[lang])}">\n` : ''}<p>${esc(p.description[lang])}</p>
 <p>${links.map(([label, href]) => `<a href="${esc(href)}">${label}</a>`).join(' · ')}</p>
 <p><a href="${t.base}">${t.all}</a></p>`,
-          { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title[lang], description: p.description[lang], url: `${SITE}${t.base}${p.id}/`, inLanguage: lang, sameAs: links.map(([, href]) => href), contributor: author }),
+          { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title[lang], description: p.description[lang], url: `${SITE}${t.base}${p.id}/`, inLanguage: lang, sameAs: links.map(([, href]) => href), contributor: author }, p.brand),
       });
     }
     files.push({

@@ -4,7 +4,7 @@ import { buildPages } from './paginas.ts';
 const text = (s: string) => ({ es: s, en: s, pt: s, de: s, fr: s, it: s, hi: s });
 const base = { aspect: 'coder' as const, link: 'https://github.com/a/b', year: '2026-12' };
 const files = buildPages([
-  { ...base, id: 'uno', title: text('A <b> & "c"'), description: text('</script>') },
+  { ...base, id: 'uno', brand: { logo: '/logos/x.svg', tile: '#fff', bg: '#010203', fg: '#fff', accent: '#abc' }, title: text('A <b> & "c"'), description: text('</script>') },
   { ...base, id: 'dos', title: text('Pausado'), description: text('🚧 En mantenimiento') },
 ], '2026-12-26');
 assert.deepEqual(files.map((f) => f.fileName), ['proyectos/uno/index.html', 'proyectos/index.html', 'en/projects/uno/index.html', 'en/projects/index.html', 'sitemap.xml']);
@@ -13,4 +13,6 @@ assert.ok(html.includes('<h1>A &lt;b&gt; &amp; &quot;c&quot;</h1>'));
 assert.equal(html.match(/<\/script>/g)?.length, 1);
 assert.ok(html.includes('hreflang="en" href="https://limitcodev.github.io/en/projects/uno/"'));
 assert.equal(files.at(-1)!.source.match(/<loc>/g)?.length, 5);
+assert.ok(html.includes('src="/logos/x.svg"') && html.includes('background:#010203'));
+assert.ok(!files[1].source.includes('class="logo"'));
 console.log('ok');

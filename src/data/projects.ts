@@ -9,6 +9,7 @@ export interface Project {
   demo?: string; // demo en vivo, si existe
   year: string;
   image?: string; // captura propia en public/previews/
+  brand?: { logo: string; tile: string; bg: string; fg: string; accent: string }; // logo y colores propios del proyecto, tomados de su página
   tags?: string; // palabras extra para el buscador (tecnologías, eventos); no se muestran
 }
 
@@ -25,18 +26,19 @@ export const projects: Project[] = [
   {
     id: "proofstep",
     title: localized("ProofStep - Reglas de Jira Automation", "ProofStep - Jira Automation rule checker"),
-    description: localized("App de Atlassian Forge que compara dos versiones de una regla de Jira Automation y muestra el caso exacto en que difieren, o demuestra que hacen lo mismo según nuestro modelo. Código abierto (MIT). Enviada a Codegeist 2026.", "Atlassian Forge app that compares two versions of a Jira Automation rule and shows the exact case where they differ, or proves they do the same thing against our model. Open source (MIT). Submitted to Codegeist 2026."),
+    description: localized("App de Atlassian Forge que compara dos versiones de una regla de Jira Automation y muestra el caso exacto en que difieren, o demuestra que hacen lo mismo según nuestro modelo. Código abierto (MIT). Enviada a Codegeist 2026, con página propia que incluye un video de demostración.", "Atlassian Forge app that compares two versions of a Jira Automation rule and shows the exact case where they differ, or proves they do the same thing against our model. Open source (MIT). Submitted to Codegeist 2026, with its own site, which includes a demo video."),
     aspect: "coder",
     link: "https://github.com/unac-team-challenges/proofstep",
     demo: "https://unac-team-challenges.github.io/proofstep/",
     image: "/previews/proofstep.webp",
+    brand: { logo: "/logos/proofstep.svg", tile: "#f6f0e1", bg: "#06202a", fg: "#f6f0e1", accent: "#6cd0dc" },
     year: "2026-12-22",
     tags: "hackathon hackaton atlassian forge jira rovo typescript devpost open source codigo abierto",
   },
   {
     id: "alli",
     title: localized("Alli - Pronóstico para fumigar papa en Áncash", "Alli - Potato spraying forecast for Áncash, Peru"),
-    description: localized("Web que indica a productores de papa de Áncash a qué hora fumigar. Un modelo de deep learning lleva el pronóstico global GFS de 27 km a 3 km, hora por hora. Líder de un equipo de 4. Hackathon IA PUCP 2026.", "Web app that tells potato farmers in Áncash, Peru, when to spray. A deep learning model refines the global GFS forecast from 27 km to 3 km, hour by hour. Led a team of 4. Hackathon IA PUCP 2026."),
+    description: localized("Web que indica a productores de papa de Áncash a qué hora fumigar. Un modelo de deep learning lleva el pronóstico global GFS de 27 km a 3 km, hora por hora. Participamos en la Hackathon IA PUCP 2026; lideré un equipo de 4.", "Web app that tells potato farmers in Áncash, Peru, when to spray. A deep learning model refines the global GFS forecast from 27 km to 3 km, hour by hour. We took part in Hackathon IA PUCP 2026; I led a team of 4."),
     aspect: "cientifico",
     link: "https://github.com/unac-team-challenges/pucp-hackaton-ia",
     demo: "https://a-que-hora-fumigo.vercel.app",
@@ -56,11 +58,12 @@ export const projects: Project[] = [
   {
     id: "lukia",
     title: localized("LukIA - App de finanzas personales para universitarios", "LukIA - Personal finance app for students"),
-    description: localized("App Android de finanzas personales para universitarios en Perú: registra gastos desde constancias de Yape, Plin o el banco, incluso sin internet. Hecha con React Native, Expo y TypeScript, con API en Rust.", "Android personal finance app and expense tracker for university students in Peru: it logs expenses from Yape, Plin or bank receipts, even offline. Built with React Native, Expo and TypeScript, with a Rust API."),
+    description: localized("App Android de finanzas personales para universitarios en Perú: registra gastos desde constancias de Yape, Plin o el banco, incluso sin internet. Hecha con React Native, Expo y TypeScript, con API en Rust. Beta para Android 7 o superior, con página propia y guía en video.", "Android personal finance app and expense tracker for university students in Peru: it logs expenses from Yape, Plin or bank receipts, even offline. Built with React Native, Expo and TypeScript, with a Rust API. Beta for Android 7 or later, with its own site and a video guide."),
     aspect: "coder",
     link: "https://github.com/lukia-app/lukia",
     demo: "https://lukia-app.github.io/lukia/",
     image: "/previews/lukia.webp",
+    brand: { logo: "/logos/lukia.svg", tile: "#0c0d22", bg: "#0c0d22", fg: "#f4f2ff", accent: "#a78bfa" },
     year: "2026-11",
     tags: "react native expo typescript supabase postgresql finanzas finance ia ai movil mobile",
   },
