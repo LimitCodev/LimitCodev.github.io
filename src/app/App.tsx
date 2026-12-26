@@ -222,14 +222,14 @@ export default function App() {
                 onClick={() => setCurrentAspect('home')}
                 className="hover:opacity-80 transition-opacity flex-shrink-0"
               >
-                <h1 className="text-2xl md:text-4xl">
+                <span className="block text-2xl md:text-4xl">
                   <span className="text-[#4285f4]">J</span>
                   <span className="text-[#ea4335]">o</span>
                   <span className="text-[#fbbc04]">o</span>
                   <span className="text-[#4285f4]">s</span>
                   <span className="text-[#34a853]">u</span>
                   <span className="text-[#ea4335]">e</span>
-                </h1>
+                </span>
               </button>
               
               {/* Search Bar - Only in aspect views */}
@@ -344,13 +344,18 @@ export default function App() {
           <div className="flex flex-col items-center justify-center px-4 min-h-[calc(100vh-200px)]">
             {/* Logo */}
             <div className={`mb-8 ${shouldAnimate ? 'initial-hidden animate-logo-reveal' : ''}`}>
-              <h1 className="text-5xl md:text-7xl">
+              <h1 className="text-center">
+                <span aria-hidden="true" className="block text-5xl md:text-7xl">
                 <span className={`text-[#4285f4] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-100' : ''}`}>J</span>
                 <span className={`text-[#ea4335] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-200' : ''}`}>o</span>
                 <span className={`text-[#fbbc04] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-300' : ''}`}>o</span>
                 <span className={`text-[#4285f4] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-400' : ''}`}>s</span>
                 <span className={`text-[#34a853] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-500' : ''}`}>u</span>
                 <span className={`text-[#ea4335] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-600' : ''}`}>e</span>
+                </span>
+                <span className={`block mt-3 text-base ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'} ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-600' : ''}`}>
+                  Alex Josue Ynocencio Callirgos
+                </span>
               </h1>
             </div>
 
@@ -461,6 +466,8 @@ export default function App() {
       <footer className={`${isDark ? 'bg-[#171717] text-[#9aa0a6]' : 'bg-gray-100 text-gray-600'} py-4`}>
         <div className="px-6 text-sm text-center">
           {t('footerText')}
+          {' · '}
+          <a href={language === 'es' ? '/proyectos/' : '/en/projects/'} className="underline">{t('projectsTitle')}</a>
         </div>
       </footer>
 

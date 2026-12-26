@@ -29,7 +29,8 @@ export function AllProjectsView({ isDark, language, t }: AllProjectsViewProps) {
             key={project.id}
             className={`${
               isDark ? 'bg-[#303134]' : 'bg-gray-50'
-            } rounded-lg p-6 hover:shadow-lg transition-shadow`}
+            } rounded-lg p-6 hover:shadow-lg transition-shadow ${project.brand ? 'border-l-4' : ''}`}
+            style={project.brand && { borderColor: project.brand.accent }}
           >
             <div className="flex gap-6">
               {/* Captura del proyecto (o caja vacía si aún no hay) */}
@@ -43,6 +44,14 @@ export function AllProjectsView({ isDark, language, t }: AllProjectsViewProps) {
               
               {/* Project Content */}
               <div className="flex-1">
+                {project.brand && (
+                  <img
+                    src={project.brand.logo}
+                    alt=""
+                    className="w-10 h-10 p-1 mb-2 rounded-lg"
+                    style={{ backgroundColor: project.brand.tile }}
+                  />
+                )}
                 <a
                   href={project.link || undefined}
                   target="_blank"

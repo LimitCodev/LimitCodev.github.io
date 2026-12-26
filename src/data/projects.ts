@@ -9,16 +9,61 @@ export interface Project {
   demo?: string; // demo en vivo, si existe
   year: string;
   image?: string; // captura propia en public/previews/
+  brand?: { logo: string; tile: string; bg: string; fg: string; accent: string }; // logo y colores propios del proyecto, tomados de su página
   tags?: string; // palabras extra para el buscador (tecnologías, eventos); no se muestran
 }
 
 export const projects: Project[] = [
   {
+    id: "lsinstalled",
+    title: localized("lsinstalled - Inventario y auditoría de Linux", "lsinstalled - Linux inventory and audit CLI"),
+    description: localized("Herramienta de línea de comandos en Rust que dice qué está instalado en un equipo Linux, qué cambió y qué archivos fueron alterados. Pensada para agentes de IA y scripts. Código abierto (MIT).", "Rust command-line tool that reports what is installed on a Linux machine, what changed and which files were altered. Built for AI agents and scripts. Open source (MIT)."),
+    aspect: "coder",
+    link: "https://github.com/LimitCodev/lanza",
+    year: "2026-12-25",
+    tags: "rust cli linux open source codigo abierto agentes agents auditoria audit inventario pacman dpkg rpm",
+  },
+  {
+    id: "proofstep",
+    title: localized("ProofStep - Reglas de Jira Automation", "ProofStep - Jira Automation rule checker"),
+    description: localized("App de Atlassian Forge que compara dos versiones de una regla de Jira Automation y muestra el caso exacto en que difieren, o demuestra que hacen lo mismo según nuestro modelo. Código abierto (MIT). Enviada a Codegeist 2026, con página propia que incluye un video de demostración.", "Atlassian Forge app that compares two versions of a Jira Automation rule and shows the exact case where they differ, or proves they do the same thing against our model. Open source (MIT). Submitted to Codegeist 2026, with its own site, which includes a demo video."),
+    aspect: "coder",
+    link: "https://github.com/unac-team-challenges/proofstep",
+    demo: "https://unac-team-challenges.github.io/proofstep/",
+    image: "/previews/proofstep.webp",
+    brand: { logo: "/logos/proofstep.svg", tile: "#f6f0e1", bg: "#06202a", fg: "#f6f0e1", accent: "#6cd0dc" },
+    year: "2026-12-22",
+    tags: "hackathon hackaton atlassian forge jira rovo typescript devpost open source codigo abierto",
+  },
+  {
+    id: "alli",
+    title: localized("Alli - Pronóstico para fumigar papa en Áncash", "Alli - Potato spraying forecast for Áncash, Peru"),
+    description: localized("Web que indica a productores de papa de Áncash a qué hora fumigar. Un modelo de deep learning lleva el pronóstico global GFS de 27 km a 3 km, hora por hora. Participamos en la Hackathon IA PUCP 2026; lideré un equipo de 4.", "Web app that tells potato farmers in Áncash, Peru, when to spray. A deep learning model refines the global GFS forecast from 27 km to 3 km, hour by hour. We took part in Hackathon IA PUCP 2026; I led a team of 4."),
+    aspect: "cientifico",
+    link: "https://github.com/unac-team-challenges/pucp-hackaton-ia",
+    demo: "https://a-que-hora-fumigo.vercel.app",
+    image: "/previews/alli.webp",
+    year: "2026-12-09",
+    tags: "hackathon hackaton pucp pytorch python unet downscaling clima weather agricultura agriculture ia ai",
+  },
+  {
+    id: "data-league-2026",
+    title: localized("Demanda de crédito de consumo - Data League 2026", "Consumer credit demand - Data League 2026"),
+    description: localized("Modelo que estima qué proporción de cada perfil de clientes recibirá un crédito de consumo y app web que prioriza a quién llamar. Python, LightGBM y React. Equipo de 4, finalista de Data League 2026 (FIEECS, Universidad Nacional de Ingeniería).", "Model that estimates the share of each customer profile that will receive a consumer loan, and a web app that ranks who to call first. Python, LightGBM and React. Team of 4, finalist at Data League 2026 (FIEECS, Universidad Nacional de Ingeniería)."),
+    aspect: "cientifico",
+    link: "https://github.com/unac-team-challenges/dl2026-reto2-frontend",
+    year: "2026-12-05",
+    tags: "datathon competencia competition uni fieecs machine learning lightgbm python react typescript fastapi banca credito credit datos data",
+  },
+  {
     id: "lukia",
-    title: localized("LukIA - Finanzas personales con IA", "LukIA - AI personal finance"),
-    description: localized("App de finanzas personales con IA para universitarios peruanos, hecha en Expo / React Native con TypeScript.", "AI-powered personal finance app for Peruvian university students, built with Expo / React Native and TypeScript."),
+    title: localized("LukIA - App de finanzas personales para universitarios", "LukIA - Personal finance app for students"),
+    description: localized("App Android de finanzas personales para universitarios en Perú: registra gastos desde constancias de Yape, Plin o el banco, incluso sin internet. Hecha con React Native, Expo y TypeScript, con API en Rust. Beta para Android 7 o superior, con página propia y guía en video.", "Android personal finance app and expense tracker for university students in Peru: it logs expenses from Yape, Plin or bank receipts, even offline. Built with React Native, Expo and TypeScript, with a Rust API. Beta for Android 7 or later, with its own site and a video guide."),
     aspect: "coder",
     link: "https://github.com/lukia-app/lukia",
+    demo: "https://lukia-app.github.io/lukia/",
+    image: "/previews/lukia.webp",
+    brand: { logo: "/logos/lukia.svg", tile: "#0c0d22", bg: "#0c0d22", fg: "#f4f2ff", accent: "#a78bfa" },
     year: "2026-11",
     tags: "react native expo typescript supabase postgresql finanzas finance ia ai movil mobile",
   },
@@ -132,24 +177,6 @@ export const projects: Project[] = [
     link: "https://github.com/LimitCodev/Mimo-Project-1",
     year: "2026-04-06",
     tags: "quantum cuantica typescript ibm",
-  },
-  {
-    id: "unac-library",
-    title: localized("UNAC Digital Library", "UNAC Digital Library"),
-    description: localized("🚧 En mantenimiento: pronto agregaré los detalles de este proyecto.", "🚧 Under maintenance: project details coming soon."),
-    aspect: "academico",
-    link: "https://github.com/LimitCodev/unac-digital-library",
-    year: "2025-12-06",
-    tags: "biblioteca library",
-  },
-  {
-    id: "pio-music",
-    title: localized("PIO-Music - Personal Challenge", "PIO-Music - Personal Challenge"),
-    description: localized("🚧 En mantenimiento: pronto agregaré los detalles de este proyecto.", "🚧 Under maintenance: project details coming soon."),
-    aspect: "coder",
-    link: "https://github.com/LimitCodev/PIO-Music---Personal-Challenge",
-    year: "2025-11-30",
-    tags: "react native electron musica music",
   },
   {
     id: "hack-cis-ieee",
