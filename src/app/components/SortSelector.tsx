@@ -30,20 +30,16 @@ export function SortSelector({ isDark, sortBy, onSortChange, t }: SortSelectorPr
             <ChevronDown className="w-4 h-4" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent className={isDark ? 'bg-[#303134] border-[#5f6368]' : ''}>
+        <DropdownMenuContent className={isDark ? 'bg-[#303134] border-[#5f6368] text-white' : ''}>
           <DropdownMenuItem
             onClick={() => onSortChange('date')}
-            className={`${isDark ? 'text-white hover:bg-[#3c4043]' : ''} ${
-              sortBy === 'date' ? 'bg-[#3c4043]' : ''
-            }`}
+            className={sortBy === 'date' ? 'font-semibold' : ''}
           >
             {t('date')}
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => onSortChange('relevance')}
-            className={`${isDark ? 'text-white hover:bg-[#3c4043]' : ''} ${
-              sortBy === 'relevance' ? 'bg-[#3c4043]' : ''
-            }`}
+            className={sortBy === 'relevance' ? 'font-semibold' : ''}
           >
             {t('relevance')}
           </DropdownMenuItem>

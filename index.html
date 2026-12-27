@@ -12,7 +12,23 @@
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       <link rel="manifest" href="/site.webmanifest" />
-      <meta name="theme-color" content="#02060D" />
+      <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+      <meta name="theme-color" content="#202124" media="(prefers-color-scheme: dark)" />
+      <script>
+        // Tema antes de pintar: sin esto, quien usa modo oscuro ve un destello blanco.
+        (function () {
+          var theme;
+          try { theme = localStorage.getItem('theme'); } catch (e) { /* almacenamiento bloqueado */ }
+          if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+        })();
+      </script>
+      <style>
+        html { background: #fff; scrollbar-gutter: stable }
+        html.dark { background: #202124; color-scheme: dark }
+        /* Barra de carga hasta que React pinta */
+        #root:empty::before { content: ''; position: fixed; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853, #4285f4) 0 / 200% 100%; animation: carga 1s linear infinite }
+        @keyframes carga { to { background-position: -200% 0 } }
+      </style>
       <link rel="me" href="https://www.linkedin.com/in/alex-ynocencio" />
       <link rel="me" href="https://github.com/LimitCodev" />
       <link rel="me" href="https://orcid.org/0009-0002-6066-2535" />
@@ -54,7 +70,7 @@
           "award": [
             "Finalista, Data League 2026",
             "Finalista, Jump Chile 2026",
-            "Global Nominee, NASA Space Apps Challenge 2026",
+            "1.er lugar en Lima y Global Nominee, NASA Space Apps Challenge 2026",
             "Finalista, Reto Callao Tech 2026"
           ],
           "knowsAbout": ["Python", "Rust", "TypeScript", "SQL", "AWS", "Machine Learning", "Computer Vision", "Flutter", "Data Science"],
@@ -87,6 +103,7 @@
           Finalista de Jump Chile 2026 con BlueTalk y Global Nominee del NASA Space Apps Challenge 2026.</p>
         <ul>
           <li><a href="/proyectos/">Proyectos</a> · <a href="/en/projects/">Projects</a></li>
+          <!--proyectos-->
           <li><a href="https://www.linkedin.com/in/alex-ynocencio">LinkedIn</a></li>
           <li><a href="https://github.com/LimitCodev">GitHub</a></li>
           <li><a href="https://www.youtube.com/channel/UCVMM8TPjyRt4kkX1gCaPWoQ">YouTube</a></li>

@@ -37,15 +37,17 @@ Cada push a la rama principal compila el sitio y lo publica (`.github/workflows/
 | Qué | Archivo |
 |---|---|
 | Proyectos | `src/data/projects.ts` |
+| Texto ampliado de cada ficha | `src/data/details.ts` |
 | Perfiles y plataformas | `src/data/platforms.ts` |
-| Textos de cada sección | `src/app/components/*Aspect.tsx` |
+| Textos de cada sección | `src/data/aspects.ts` |
 | Traducciones de la interfaz | `src/utils/translations.ts` |
 | Título, descripción, Open Graph y JSON-LD | `index.html` |
-| `sitemap.xml`, `robots.txt` e imagen para compartir | `public/` |
+| Fichas de proyectos, página 404 y `sitemap.xml` | `paginas.ts` (se generan al compilar) |
+| `robots.txt` e imagen para compartir | `public/` |
 
 `public/googlea43bfafb6eee0d2b.html` verifica el sitio en Google Search Console: no lo borres.
+`public/5a60b0eb681e7d6f9407c582ab0a2bcc.txt` es la clave de IndexNow: el despliegue avisa a Bing de los cambios con ella. Es pública por diseño.
 
 ## Créditos
 
-Diseño inicial hecho con Figma Make. Usa componentes de shadcn/ui (licencia MIT) y fotos de Unsplash; detalle en
-[ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+Componentes, iconos y tipografía de terceros, con sus licencias, en [ATTRIBUTIONS.md](ATTRIBUTIONS.md).

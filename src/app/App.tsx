@@ -1,534 +1,336 @@
-import { useState, useRef, useEffect } from 'react';
-import { Search, Mic, Camera, Moon, Sun } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Code, Download, FlaskConical, GraduationCap, FolderKanban, Images, Mail, Moon, Search, Sun, User } from 'lucide-react';
 import { Button } from './components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from './components/ui/dropdown-menu';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-  DialogClose,
-} from './components/ui/dialog';
-import { Textarea } from './components/ui/textarea';
-import { PersonalAspect } from './components/PersonalAspect';
-import { CoderAspect } from './components/CoderAspect';
-import { CientificoAspect } from './components/CientificoAspect';
-import { AcademicoAspect } from './components/AcademicoAspect';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './components/ui/dropdown-menu';
+import { Dialog, DialogContent, DialogTitle } from './components/ui/dialog';
 import { AllProjectsView } from './components/AllProjectsView';
+import { CoderAspect } from './components/CoderAspect';
+import { ContactDialog } from './components/ContactDialog';
+import { ImageResults } from './components/ImageResults';
+import { KnowledgePanel } from './components/KnowledgePanel';
+import { Logo } from './components/Logo';
+import { ResultList } from './components/ResultList';
+import { SearchBar } from './components/SearchBar';
 import { SearchResults } from './components/SearchResults';
-import { SearchDropdown, buildEntries, useSuggestionKeys } from './components/SearchDropdown';
-import { translations, Language } from '../utils/translations';
-import { useSearchHistory } from '../hooks/useSearchHistory';
-import { useInitialAnimation } from '../hooks/useInitialAnimation';
-import profileImage from 'figma:asset/c1f52a07183fdaaac638e216ecaf6b93647b3084.png';
+import { aspectItems } from '../data/aspects';
+import { projects } from '../data/projects';
+import { searchIndex, searchText } from '../data/searchIndex';
+import { localized, translations, type Language } from '../utils/translations';
+import { matches } from '../utils/search';
+import { parseRoute, routeUrl, type Route, type View } from '../utils/route';
+import profileImage from '@/assets/perfil.png';
 
-// Cada idioma con su propio nombre (endónimo): así lo reconoce quien lo habla, esté la web en el idioma que esté.
 declare const __BUILD_DATE__: string; // la define vite.config.ts
 
-const languages = [
-  { code: 'de' as Language, name: 'Deutsch', short: 'DE' },
-  { code: 'en' as Language, name: 'English', short: 'EN' },
-  { code: 'es' as Language, name: 'Español', short: 'ES' },
-  { code: 'fr' as Language, name: 'Français', short: 'FR' },
-  { code: 'hi' as Language, name: 'हिन्दी', short: 'HI' },
-  { code: 'it' as Language, name: 'Italiano', short: 'IT' },
-  { code: 'pt' as Language, name: 'Português', short: 'PT' },
+// Cada idioma con su propio nombre (endónimo): así lo reconoce quien lo habla, esté la web en el idioma que esté.
+const languages: { code: Language; name: string }[] = [
+  { code: 'de', name: 'Deutsch' },
+  { code: 'en', name: 'English' },
+  { code: 'es', name: 'Español' },
+  { code: 'fr', name: 'Français' },
+  { code: 'hi', name: 'हिन्दी' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'pt', name: 'Português' },
 ];
 
-type AspectType = 'home' | 'personal' | 'coder' | 'cientifico' | 'academico' | 'allProjects' | 'search';
+// Cada idioma tiene su PDF en public/cv/ (los genera cv/compilar.sh).
+const cvFiles: Record<Language, string> = {
+  es: 'Espanol', en: 'English', de: 'Aleman', fr: 'Frances', hi: 'Hindu', it: 'Italiano', pt: 'Portugues',
+};
 
-const COOLDOWN_TIME = 5 * 60 * 1000; // 5 minutes in milliseconds
+const intro = localized(
+  'Desarrollador de software: backend, datos e IA. Estudio Ingeniería de Sistemas en la Universidad Nacional del Callao, Perú.',
+  'Software developer: backend, data and AI. I study Systems Engineering at Universidad Nacional del Callao, Peru.',
+);
+const skip = localized('Saltar al contenido', 'Skip to content');
+// Nombres propios: iguales en todos los idiomas.
+const featured = [['lsinstalled', 'lsinstalled'], ['proofstep', 'ProofStep'], ['lukia', 'LukIA'], ['bluetalk', 'BlueTalk'], ['detective-del-peru', 'Detective del Perú']];
+
+const sections: { view: View; label: string; icon: typeof User; color: string }[] = [
+  { view: 'allProjects', label: 'tabProjects', icon: FolderKanban, color: '#ea4335' },
+  { view: 'images', label: 'tabImages', icon: Images, color: '#fbbc04' },
+  { view: 'personal', label: 'personal', icon: User, color: '#4285f4' },
+  { view: 'coder', label: 'coder', icon: Code, color: '#34a853' },
+  { view: 'cientifico', label: 'scientific', icon: FlaskConical, color: '#4285f4' },
+  { view: 'academico', label: 'academic', icon: GraduationCap, color: '#ea4335' },
+];
+
+// localStorage puede estar bloqueado (modo privado): la web debe funcionar igual, solo que sin recordar.
+const recall = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* sin memoria */ } };
+
+const hlParam = () => new URLSearchParams(location.search).get('hl');
+const initialLanguage = (): Language =>
+  [hlParam(), recall('hl'), ...navigator.languages.map((l) => l.slice(0, 2))].find((l): l is Language => !!l && Object.hasOwn(translations, l)) ?? 'en';
+
+// Anima el cambio de vista donde el navegador puede; si no, cambia sin más.
+function withTransition(update: () => void) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { update(); return undefined; }
+  return document.startViewTransition(() => flushSync(update));
+}
 
 export default function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [language, setLanguage] = useState<Language>('en');
-  const [currentAspect, setCurrentAspect] = useState<AspectType>('home');
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark')); // lo decide index.html antes de pintar
+  const [language, setLanguage] = useState<Language>(initialLanguage);
+  const [route, setRoute] = useState<Route>(() => parseRoute(location.search));
+  const [text, setText] = useState(route.q);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [message, setMessage] = useState('');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [showHistoryDropdown, setShowHistoryDropdown] = useState(false);
-  const [lastMessageTime, setLastMessageTime] = useState<number | null>(null);
-  const [cooldownRemaining, setCooldownRemaining] = useState(0);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const { history, addToHistory, removeFromHistory } = useSearchHistory();
-  const { shouldAnimate, isAnimating } = useInitialAnimation();
+  const main = useRef<HTMLElement>(null);
+  const firstHome = useRef(route.view === 'home'); // la entrada del logo se ve una sola vez
+
+  const t = (key: string) => translations[language][key as keyof typeof translations.es] || key;
+  const { view, q } = route;
+
+  const show = (next: Route) => { setRoute(next); setText(next.q); };
+  const go = (nextView: View, nextQ = '') => {
+    const next = { view: nextView, q: nextQ };
+    const url = routeUrl(next, hlParam());
+    if (url !== location.pathname + location.search) history.pushState(null, '', url);
+    firstHome.current = false;
+    withTransition(() => show(next));
+    main.current?.focus({ preventScroll: true }); // el botón pulsado puede haber desaparecido: sin esto el foco vuelve al inicio
+    window.scrollTo(0, 0);
+  };
+  const search = (query: string) => go(view === 'images' || view === 'allProjects' ? view : 'search', query);
+
+  useEffect(() => {
+    const back = () => { firstHome.current = false; show(parseRoute(location.search)); };
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, []);
 
   // El idioma visible cambia en el cliente: <html lang> debe seguirlo (lectores de pantalla y traductores).
   useEffect(() => { document.documentElement.lang = language; }, [language]);
+  useLayoutEffect(() => { document.documentElement.classList.toggle('dark', isDark); }, [isDark]);
+  useEffect(() => {
+    const section = sections.find((s) => s.view === view);
+    const name = [q, section && t(section.label)].filter(Boolean).join(' - ');
+    document.title = name ? `${name} - Joosue` : `Alex Ynocencio (LimitCodev) | ${language === 'es' ? 'Portafolio' : 'Portfolio'}`;
+  }, [view, q, language]);
 
-  const t = (key: string) => {
-    return translations[language][key as keyof typeof translations.es] || key;
+  const chooseLanguage = (code: Language) => {
+    setLanguage(code);
+    remember('hl', code);
+    history.replaceState(null, '', routeUrl(route, code));
   };
 
-  const toggleTheme = () => {
-    setTheme(theme === 'light' ? 'dark' : 'light');
+  const toggleTheme = (e: React.MouseEvent) => {
+    const root = document.documentElement;
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    root.style.setProperty('--x', `${left + width / 2}px`);
+    root.style.setProperty('--y', `${top + height / 2}px`);
+    root.classList.add('cambio-tema');
+    remember('theme', isDark ? 'light' : 'dark');
+    const done = () => root.classList.remove('cambio-tema');
+    const transition = withTransition(() => setIsDark(!isDark));
+    if (transition) transition.finished.finally(done); else done();
   };
 
-  const handleSendMessage = () => {
-    if (lastMessageTime !== null) {
-      const currentTime = Date.now();
-      const timeSinceLastMessage = currentTime - lastMessageTime;
-      if (timeSinceLastMessage < COOLDOWN_TIME) {
-        setCooldownRemaining(COOLDOWN_TIME - timeSinceLastMessage);
-        return;
-      }
+  // Con texto abre el primer resultado; sin texto, un proyecto al azar.
+  const lucky = () => {
+    const ready = projects.filter((p) => !p.description.es.startsWith('🚧'));
+    if (!text.trim()) {
+      const project = ready[Math.floor(Math.random() * ready.length)];
+      location.href = `${language === 'es' ? '/proyectos/' : '/en/projects/'}${project.id}/`;
+      return;
     }
-    window.location.href = `mailto:callirgos.josue2015@gmail.com?subject=${encodeURIComponent('Contacto desde tu portafolio')}&body=${encodeURIComponent(message)}`;
-    setMessage('');
-    setIsContactOpen(false);
-    setLastMessageTime(Date.now());
+    const first = searchIndex.find((item) => (item.demo || item.href) && matches(text, searchText(item, language)));
+    if (first) location.href = (first.demo ?? first.href)!; else go('search', text.trim());
   };
 
-  // Cada idioma tiene su PDF en public/cv/ (los genera cv/compilar.sh).
-  const cvFiles: Record<Language, string> = {
-    es: 'Espanol', en: 'English', de: 'Aleman', fr: 'Frances', hi: 'Hindu', it: 'Italiano', pt: 'Portugues',
-  };
+  const link = isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]';
+  const muted = isDark ? 'text-[#9aa0a6]' : 'text-gray-600';
+  const hover = isDark ? 'hover:bg-white/10' : 'hover:bg-black/5';
+  const outline = isDark ? 'dark:bg-transparent dark:border-[#5f6368] text-[#8ab4f8] dark:hover:bg-[#303134] hover:text-[#8ab4f8]' : 'border-gray-300';
+  const googleButton = `h-9 px-4 text-sm rounded-md border border-transparent ${isDark ? 'bg-[#303134] text-[#e8eaed] hover:border-[#5f6368]' : 'bg-[#f8f9fa] text-[#3c4043] hover:border-gray-300 hover:shadow-sm'}`;
 
-  const handleDownloadCV = () => {
-    const link = document.createElement('a');
-    link.href = `/cv/CV_${cvFiles[language]}.pdf`;
-    link.setAttribute('download', `CV_Alex_Ynocencio_${language.toUpperCase()}.pdf`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      addToHistory(searchQuery);
-      setCurrentAspect('search');
-      setShowHistoryDropdown(false);
-    }
-  };
-
-  // Búsqueda por voz con la Web Speech API (Chrome, Edge, Safari). Donde no existe, el micrófono queda como adorno.
-  const SpeechRecognitionApi =
-    typeof window !== 'undefined' ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition : undefined;
-  const [listening, setListening] = useState(false);
-  const speechLang: Record<Language, string> = {
-    es: 'es-PE', en: 'en-US', de: 'de-DE', fr: 'fr-FR', hi: 'hi-IN', it: 'it-IT', pt: 'pt-BR',
-  };
-
-  const handleVoiceSearch = () => {
-    if (!SpeechRecognitionApi || listening) return;
-    const recognition = new SpeechRecognitionApi();
-    recognition.lang = speechLang[language];
-    recognition.onresult = (event: any) => {
-      const heard = event.results[0][0].transcript.trim();
-      if (!heard) return;
-      setSearchQuery(heard);
-      addToHistory(heard);
-      setCurrentAspect('search');
-      setShowHistoryDropdown(false);
-    };
-    recognition.onend = () => setListening(false);
-    recognition.onerror = () => setListening(false);
-    setListening(true);
-    recognition.start();
-  };
-
-  const micButton = (size: string) => (
-    <button
-      type="button"
-      onClick={handleVoiceSearch}
-      disabled={!SpeechRecognitionApi}
-      aria-label={t('voiceSearch')}
-      title={listening ? t('listening') : t('voiceSearch')}
-      className="flex-shrink-0 disabled:cursor-default"
-    >
-      <Mic className={`${size} ${listening ? 'text-[#ea4335] animate-pulse' : isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-    </button>
+  const cvButton = (
+    <Button asChild variant="outline" className={`text-xs md:text-sm px-3 md:px-4 ${outline}`}>
+      <a href={`/cv/CV_${cvFiles[language]}.pdf`} download={`CV_Alex_Ynocencio_${language.toUpperCase()}.pdf`} title={t('cvNote').replace(/^\*/, '')} aria-label={`${t('downloadCV')} (${language.toUpperCase()})`}>
+        <Download aria-hidden="true" className="hidden sm:block" />
+        <span className="hidden sm:inline">{t('downloadCV')}</span>
+        <span className="sm:hidden">CV</span>
+        <span className="opacity-80">{language.toUpperCase()}</span>
+      </a>
+    </Button>
   );
-
-  const handleRemoveHistory = (e: React.MouseEvent, query: string) => {
-    e.stopPropagation();
-    removeFromHistory(query);
-  };
-  // Sugerencias al escribir (historial + títulos del portafolio), con teclado.
-  const suggestionEntries = buildEntries(searchQuery, history, language);
-  const pickSuggestion = (text: string) => {
-    setSearchQuery(text);
-    addToHistory(text);
-    setCurrentAspect('search');
-    setShowHistoryDropdown(false);
-  };
-  const suggestions = useSuggestionKeys(suggestionEntries, pickSuggestion, () => setShowHistoryDropdown(false));
-  const searchDropdown = showHistoryDropdown && (
-    <SearchDropdown
-      entries={suggestionEntries}
-      query={searchQuery}
-      active={suggestions.active}
-      isDark={theme === 'dark'}
-      onPick={pickSuggestion}
-      onRemove={handleRemoveHistory}
-      onHover={suggestions.setActive}
+  const openContact = () => { setIsProfileOpen(false); setIsContactOpen(true); };
+  const panel = (
+    <KnowledgePanel
+      isDark={isDark}
+      language={language}
+      t={t}
+      actions={<>{cvButton}<Button variant="outline" className={outline} onClick={openContact}><Mail aria-hidden="true" />{t('contact')}</Button></>}
     />
   );
-
-
-  const getCurrentLanguage = () => {
-    return languages.find(l => l.code === language);
-  };
-
-  const isDark = theme === 'dark';
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (searchInputRef.current && !searchInputRef.current.contains(event.target as Node)) {
-        setShowHistoryDropdown(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  // Update cooldown remaining
-  useEffect(() => {
-    if (lastMessageTime !== null) {
-      const interval = setInterval(() => {
-        const currentTime = Date.now();
-        const timeSinceLastMessage = currentTime - lastMessageTime;
-        if (timeSinceLastMessage < COOLDOWN_TIME) {
-          setCooldownRemaining(COOLDOWN_TIME - timeSinceLastMessage);
-        } else {
-          setCooldownRemaining(0);
-          clearInterval(interval);
-        }
-      }, 1000);
-      return () => clearInterval(interval);
-    }
-  }, [lastMessageTime]);
+  const searchBar = (large: boolean) => (
+    <SearchBar large={large} value={text} onChange={setText} onSearch={search} onImages={() => go('images', q)} isDark={isDark} language={language} t={t} />
+  );
+  const common = { isDark, language, t };
 
   return (
-    <div className={`min-h-screen flex flex-col ${isDark ? 'bg-[#202124]' : 'bg-white'}`}>
-      {/* Header */}
-      <header className="flex flex-wrap sm:flex-nowrap items-center justify-between px-4 sm:px-6 py-4 gap-x-4 gap-y-3">
-        {/* Logo and Search Bar - Left side */}
-        {/* En celular el contenedor «desaparece» (contents): logo y botones van arriba y el buscador baja a su propia fila */}
-        <div className="contents sm:flex items-center gap-4 flex-1 min-w-0">
-          {currentAspect !== 'home' && (
+    <div className={`min-h-dvh flex flex-col ${isDark ? 'bg-[#202124]' : 'bg-white'}`}>
+      <a href="#contenido" onClick={(e) => { e.preventDefault(); main.current?.focus(); }} className={`sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:px-4 focus:py-2 focus:rounded-md focus:shadow-md ${isDark ? 'focus:bg-[#303134] text-white' : 'focus:bg-white text-black'}`}>{skip[language]}</a>
+      <header className="flex flex-wrap lg:flex-nowrap items-center justify-between px-4 sm:px-6 py-4 gap-x-4 gap-y-3">
+        {/* En celular y tableta el contenedor «desaparece» (contents): logo y botones van arriba y el buscador baja a su propia fila */}
+        <div className="contents lg:flex items-center gap-6 flex-1 min-w-0">
+          {view !== 'home' && (
             <>
-              <button
-                onClick={() => setCurrentAspect('home')}
-                className="hover:opacity-80 transition-opacity flex-shrink-0"
-              >
-                <span className="block text-2xl md:text-4xl">
-                  <span className="text-[#4285f4]">J</span>
-                  <span className="text-[#ea4335]">o</span>
-                  <span className="text-[#fbbc04]">o</span>
-                  <span className="text-[#4285f4]">s</span>
-                  <span className="text-[#34a853]">u</span>
-                  <span className="text-[#ea4335]">e</span>
-                </span>
+              <button type="button" onClick={() => go('home')} aria-label="Joosue" className="flex-shrink-0">
+                <Logo className="text-3xl" />
               </button>
-              
-              {/* Search Bar - Only in aspect views */}
-              <div className="flex-1 max-w-2xl relative order-last basis-full sm:order-none sm:basis-auto" ref={searchInputRef}>
-                <form onSubmit={handleSearch}>
-                  <div
-                    className={`flex items-center gap-3 px-4 py-2 rounded-full ${
-                      isDark ? 'bg-[#303134] border border-[#5f6368]' : 'bg-white border border-gray-300 shadow-sm'
-                    } hover:shadow-md transition-shadow`}
-                  >
-                    <Search className={`w-4 h-4 flex-shrink-0 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => { setSearchQuery(e.target.value); setShowHistoryDropdown(true); suggestions.setActive(-1); }}
-                      onKeyDown={suggestions.onKeyDown}
-                      role="combobox"
-                      aria-expanded={showHistoryDropdown && suggestionEntries.length > 0}
-                      aria-autocomplete="list"
-                      onFocus={() => setShowHistoryDropdown(true)}
-                      className={`flex-1 bg-transparent outline-none text-sm ${
-                        isDark ? 'text-white' : 'text-black'
-                      }`}
-                      placeholder={t('search')}
-                    />
-                    {micButton('w-4 h-4')}
-                    <Camera aria-hidden="true" className={`w-4 h-4 flex-shrink-0 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                  </div>
-                </form>
-                
-                {searchDropdown}
-              </div>
+              <div className="flex-1 min-w-0 max-w-2xl order-last basis-full lg:order-none lg:basis-auto">{searchBar(false)}</div>
             </>
           )}
-          
-          {currentAspect === 'home' && <div></div>}
         </div>
 
-        {/* Right side menu */}
-        <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
-          {/* Language Selector */}
+        <div className="ml-auto flex items-center gap-1 md:gap-2 flex-shrink-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className={`text-xs md:text-sm hover:underline flex items-center gap-1 md:gap-2 ${isDark ? 'text-white' : 'text-black'}`}>
-                <span className="hidden sm:inline">{t('language')}</span>
-                <span className={`${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`}>
-                  {getCurrentLanguage()?.short}
-                </span>
+              <button type="button" aria-label={`${t('language')}: ${language.toUpperCase()}`} className={`h-9 px-2 rounded-md text-xs md:text-sm flex items-center gap-2 ${hover} ${isDark ? 'text-white' : 'text-black'}`}>
+                <span className="hidden md:inline">{t('language')}</span>
+                <span className={muted}>{language.toUpperCase()}</span>
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className={isDark ? 'bg-[#303134] border-[#5f6368]' : ''}>
-              {languages.map((lang) => (
+            <DropdownMenuContent align="end" className={isDark ? 'bg-[#303134] border-[#5f6368] text-white' : ''}>
+              {languages.map(({ code, name }) => (
                 <DropdownMenuItem
-                  key={lang.code}
-                  onClick={() => setLanguage(lang.code)}
-                  className={`${isDark ? 'text-white hover:bg-[#3c4043]' : ''} ${
-                    language === lang.code ? 'bg-[#3c4043]' : ''
-                  }`}
+                  key={code}
+                  lang={code}
+                  onClick={() => chooseLanguage(code)}
+                  aria-current={language === code}
+                  className={language === code ? `font-semibold ${link}` : ''}
                 >
-                  {lang.name}
+                  {name}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Contact Button */}
-          <button
-            onClick={() => setIsContactOpen(true)}
-            className={`text-xs md:text-sm hover:underline ${isDark ? 'text-white' : 'text-black'} hidden sm:block`}
-          >
-            {t('contact')}
+          <button type="button" onClick={openContact} aria-label={t('contact')} title={t('contact')} className={`h-9 px-2 rounded-md text-xs md:text-sm ${hover} ${isDark ? 'text-white' : 'text-black'}`}>
+            <span className="hidden md:inline">{t('contact')}</span>
+            <Mail aria-hidden="true" className="w-4 h-4 md:hidden" />
           </button>
 
-          {/* Theme Toggle */}
-          <button
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Light mode' : 'Dark mode'}
-            className={`p-2 rounded-full hover:bg-[#303134] ${isDark ? 'text-white' : 'text-black'}`}
-          >
+          <button type="button" onClick={toggleTheme} aria-label={t(isDark ? 'lightMode' : 'darkMode')} className={`p-2 rounded-full ${hover} ${isDark ? 'text-white' : 'text-black'}`}>
             {isDark ? <Sun className="w-4 h-4 md:w-5 md:h-5" /> : <Moon className="w-4 h-4 md:w-5 md:h-5" />}
           </button>
 
-          {/* Download CV Button */}
-          <div className="relative">
-            <Button
-              onClick={handleDownloadCV}
-              variant="outline"
-              className={`text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 ${
-                isDark
-                  ? 'bg-transparent border-[#5f6368] text-[#8ab4f8] hover:bg-[#303134]'
-                  : 'border-gray-300'
-              }`}
-            >
-              <span className="hidden sm:inline">{t('downloadCV')}</span>
-              <span className="sm:hidden">CV</span>
-            </Button>
-          </div>
+          {cvButton}
 
-          {/* Profile Image */}
-          <img
-            src={profileImage}
-            alt="Profile"
-            onClick={() => setIsProfileOpen(true)}
-            className="w-6 h-6 md:w-8 md:h-8 rounded-full cursor-pointer object-cover hover:opacity-80 transition-opacity"
-          />
+          <button type="button" onClick={() => setIsProfileOpen(true)} aria-label={t('openProfile')} title={t('openProfile')} className="ml-1 rounded-full hover:opacity-80">
+            <img src={profileImage} alt="" className="w-8 h-8 rounded-full object-cover" />
+          </button>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1">
-        {currentAspect === 'home' && (
-          <div className="flex flex-col items-center justify-center px-4 min-h-[calc(100vh-200px)]">
-            {/* Logo */}
-            <div className={`mb-8 ${shouldAnimate ? 'initial-hidden animate-logo-reveal' : ''}`}>
-              <h1 className="text-center">
-                <span aria-hidden="true" className="block text-5xl md:text-7xl">
-                <span className={`text-[#4285f4] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-100' : ''}`}>J</span>
-                <span className={`text-[#ea4335] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-200' : ''}`}>o</span>
-                <span className={`text-[#fbbc04] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-300' : ''}`}>o</span>
-                <span className={`text-[#4285f4] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-400' : ''}`}>s</span>
-                <span className={`text-[#34a853] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-500' : ''}`}>u</span>
-                <span className={`text-[#ea4335] ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-600' : ''}`}>e</span>
-                </span>
-                <span className={`block mt-3 text-base ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'} ${shouldAnimate ? 'initial-hidden animate-letter-pop delay-600' : ''}`}>
-                  Alex Josue Ynocencio Callirgos
-                </span>
-              </h1>
+      {/* Pestañas de resultados */}
+      {view !== 'home' && (
+        <nav className={`border-b overflow-x-auto [scrollbar-width:none] ${isDark ? 'border-[#3c4043]' : 'border-gray-200'}`}>
+          <div className="max-w-4xl lg:max-w-6xl mx-auto px-2 sm:px-6 flex">
+            {[...(q ? [{ view: 'search' as View, label: 'tabAll', icon: Search }] : []), ...sections].map(({ view: v, label, icon: Icon }) => (
+              <a
+                key={v}
+                href={routeUrl({ view: v, q: ['search', 'images', 'allProjects'].includes(v) ? q : '' }, hlParam())}
+                onClick={(e) => {
+                  if (e.ctrlKey || e.metaKey || e.shiftKey) return; // abrir en otra pestaña
+                  e.preventDefault();
+                  go(v, ['search', 'images', 'allProjects'].includes(v) ? q : '');
+                }}
+                aria-current={v === view ? 'page' : undefined}
+                ref={v === view ? (tab) => tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) : undefined}
+                className={`flex items-center gap-1.5 px-3 py-2.5 text-sm whitespace-nowrap border-b-[3px] ${
+                  v === view
+                    ? isDark ? 'border-[#8ab4f8] text-[#8ab4f8]' : 'border-[#1a73e8] text-[#1a73e8]'
+                    : `border-transparent ${muted} ${isDark ? 'hover:text-white' : 'hover:text-black'}`
+                }`}
+              >
+                <Icon aria-hidden="true" className="w-4 h-4" />
+                {t(label)}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+
+      <main id="contenido" ref={main} tabIndex={-1} className="flex-1 flex flex-col outline-none">
+        {view !== 'home' && <h1 className="sr-only">{[q, t(sections.find((s) => s.view === view)?.label ?? 'tabAll')].filter(Boolean).join(' - ')}</h1>}
+        {view === 'home' && (
+          <div className="flex-1 flex flex-col items-center justify-center px-4 pb-16">
+            <h1 className="mb-7 text-center">
+              <Logo className="text-7xl md:text-8xl" animate={firstHome.current} />
+              <span className={`block mt-3 text-base ${muted}`}>Alex Josue Ynocencio Callirgos</span>
+            </h1>
+            <p className={`-mt-4 mb-7 max-w-xl text-center text-sm leading-relaxed text-balance ${muted}`}>{intro[language]}</p>
+
+            <div className="w-full max-w-xl">{searchBar(true)}</div>
+
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <button type="button" className={googleButton} onClick={() => (text.trim() ? search(text.trim()) : go('allProjects'))}>{t('searchJoosue')}</button>
+              <button type="button" className={googleButton} onClick={lucky}>{t('lucky')}</button>
             </div>
 
-            {/* Search Bar */}
-            <div className={`w-full max-w-2xl mb-8 relative ${shouldAnimate ? 'initial-hidden animate-slide-in-up delay-700' : ''}`} ref={searchInputRef}>
-              <form onSubmit={handleSearch}>
-                <div
-                  className={`flex items-center gap-4 px-4 py-3 rounded-full ${
-                    isDark ? 'bg-[#303134] border border-[#5f6368]' : 'bg-white border border-gray-300 shadow-md'
-                  } hover:shadow-lg transition-shadow`}
-                >
-                  <Search className={`w-5 h-5 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => { setSearchQuery(e.target.value); setShowHistoryDropdown(true); suggestions.setActive(-1); }}
-                      onKeyDown={suggestions.onKeyDown}
-                      role="combobox"
-                      aria-expanded={showHistoryDropdown && suggestionEntries.length > 0}
-                      aria-autocomplete="list"
-                    onFocus={() => setShowHistoryDropdown(true)}
-                    className={`flex-1 bg-transparent outline-none ${
-                      isDark ? 'text-white' : 'text-black'
-                    }`}
-                    placeholder={t('search')}
-                  />
-                  {micButton('w-5 h-5')}
-                  <Camera aria-hidden="true" className={`w-5 h-5 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`} />
-                </div>
-              </form>
+            {/* Donde Google pone «Ofrecido por Google en:», aquí van los proyectos */}
+            <p className={`mt-7 text-sm leading-loose text-center ${muted}`}>
+              {t('tabProjects')}:{' '}
+              {featured.map(([id, name]) => (
+                <a key={id} href={`${language === 'es' ? '/proyectos/' : '/en/projects/'}${id}/`} className={`inline-block mx-1.5 hover:underline ${link}`}>{name}</a>
+              ))}
+            </p>
 
-              {searchDropdown}
-            </div>
-
-            {/* Aspectos Section */}
-            <div className={`text-center mb-6 ${shouldAnimate ? 'initial-hidden animate-fade-in-scale delay-800' : ''}`}>
-              <h2 className={`text-sm mb-4 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`}>
-                {t('aspects')}
-              </h2>
-              <div className="flex flex-wrap gap-3 justify-center">
-                <Button
-                  onClick={() => setCurrentAspect('personal')}
-                  className={`${
-                    isDark
-                      ? 'bg-[#303134] text-white hover:bg-[#3c4043] border border-[#5f6368]'
-                      : 'bg-[#f8f9fa] text-black hover:bg-gray-200 border border-gray-300'
-                  } px-6 py-2`}
+            {/* Accesos directos, como en la pestaña nueva de Chrome */}
+            <nav aria-label={t('aspects')} className="mt-9 grid grid-cols-3 sm:grid-cols-6 gap-1">
+              {sections.map(({ view: v, label, icon: Icon, color }) => (
+                <a
+                  key={v}
+                  href={routeUrl({ view: v, q: '' }, hlParam())}
+                  onClick={(e) => {
+                    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                    e.preventDefault();
+                    go(v);
+                  }}
+                  className={`w-24 py-3 rounded-lg flex flex-col items-center gap-2 text-xs ${hover} ${isDark ? 'text-[#e8eaed]' : 'text-[#3c4043]'}`}
                 >
-                  {t('personal')}
-                </Button>
-                <Button
-                  onClick={() => setCurrentAspect('coder')}
-                  className={`${
-                    isDark
-                      ? 'bg-[#303134] text-white hover:bg-[#3c4043] border border-[#5f6368]'
-                      : 'bg-[#f8f9fa] text-black hover:bg-gray-200 border border-gray-300'
-                  } px-6 py-2`}
-                >
-                  {t('coder')}
-                </Button>
-                <Button
-                  onClick={() => setCurrentAspect('cientifico')}
-                  className={`${
-                    isDark
-                      ? 'bg-[#303134] text-white hover:bg-[#3c4043] border border-[#5f6368]'
-                      : 'bg-[#f8f9fa] text-black hover:bg-gray-200 border border-gray-300'
-                  } px-6 py-2`}
-                >
-                  {t('scientific')}
-                </Button>
-                <Button
-                  onClick={() => setCurrentAspect('academico')}
-                  className={`${
-                    isDark
-                      ? 'bg-[#303134] text-white hover:bg-[#3c4043] border border-[#5f6368]'
-                      : 'bg-[#f8f9fa] text-black hover:bg-gray-200 border border-gray-300'
-                  } px-6 py-2`}
-                >
-                  {t('academic')}
-                </Button>
-              </div>
-            </div>
-
-            {/* Show All Projects Button */}
-            <button
-              onClick={() => setCurrentAspect('allProjects')}
-              className={`text-sm ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'} hover:underline ${shouldAnimate ? 'initial-hidden animate-fade-in-scale delay-900' : ''}`}
-            >
-              {t('showAllProjects')}
-            </button>
-            
-            {/* Last Updated */}
-            <div className={`mt-8 text-xs ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'} ${shouldAnimate ? 'initial-hidden animate-fade-in-scale delay-1000' : ''}`}>
-              {t('lastUpdated')}: {new Date(`${__BUILD_DATE__}T12:00:00`).toLocaleDateString(language)}
-            </div>
+                  <span className={`w-12 h-12 rounded-full flex items-center justify-center ${isDark ? 'bg-[#303134]' : 'bg-[#f1f3f4]'}`}>
+                    <Icon aria-hidden="true" className="w-5 h-5" style={{ color }} />
+                  </span>
+                  {t(label)}
+                </a>
+              ))}
+            </nav>
           </div>
         )}
 
-        {currentAspect === 'personal' && <PersonalAspect isDark={isDark} language={language} t={t} />}
-        {currentAspect === 'coder' && <CoderAspect isDark={isDark} language={language} t={t} />}
-        {currentAspect === 'cientifico' && <CientificoAspect isDark={isDark} language={language} t={t} />}
-        {currentAspect === 'academico' && <AcademicoAspect isDark={isDark} language={language} t={t} />}
-        {currentAspect === 'allProjects' && <AllProjectsView isDark={isDark} language={language} t={t} />}
-        {currentAspect === 'search' && <SearchResults isDark={isDark} language={language} t={t} query={searchQuery} onOpenAspect={setCurrentAspect} />}
+        {view === 'search' && <SearchResults {...common} query={q} panel={panel} onOpenAspect={(aspect) => go(aspect)} onSearch={search} />}
+        {view === 'images' && <ImageResults {...common} query={q} onSearch={search} />}
+        {view === 'allProjects' && <AllProjectsView {...common} query={q} onSearch={search} />}
+        {view === 'coder' && <CoderAspect {...common} panel={panel} />}
+        {(view === 'personal' || view === 'cientifico' || view === 'academico') && (
+          <ResultList key={view} {...common} items={aspectItems[view]} panel={panel} header={view === 'personal' && <div className="mb-8 lg:hidden">{panel}</div>} />
+        )}
       </main>
 
-      {/* Footer */}
-      <footer className={`${isDark ? 'bg-[#171717] text-[#9aa0a6]' : 'bg-gray-100 text-gray-600'} py-4`}>
-        <div className="px-6 text-sm text-center">
-          {t('footerText')}
-          {' · '}
-          <a href={language === 'es' ? '/proyectos/' : '/en/projects/'} className="underline">{t('projectsTitle')}</a>
+      <footer className={`text-sm ${isDark ? 'bg-[#171717] text-[#9aa0a6]' : 'bg-[#f2f2f2] text-[#5f6368]'}`}>
+        <div className={`px-6 py-3 border-b ${isDark ? 'border-[#3c4043]' : 'border-gray-300'}`}>Lima, {t('country')}</div>
+        <div className="px-6 py-3 flex flex-wrap justify-between gap-x-8 gap-y-2">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a href={language === 'es' ? '/proyectos/' : '/en/projects/'} className="hover:underline">{t('projectsTitle')}</a>
+            <a href="https://github.com/LimitCodev" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
+            <a href="https://www.linkedin.com/in/alex-ynocencio" target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
+            <a href="https://orcid.org/0009-0002-6066-2535" target="_blank" rel="noopener noreferrer" className="hover:underline">ORCID</a>
+          </div>
+          <span>{t('lastUpdated')}: {new Date(`${__BUILD_DATE__}T12:00:00`).toLocaleDateString(language)}</span>
         </div>
       </footer>
 
-      {/* Contact Dialog */}
-      <Dialog open={isContactOpen} onOpenChange={setIsContactOpen}>
-        <DialogContent className={isDark ? 'bg-[#303134] text-white border-[#5f6368]' : ''}>
-          <DialogHeader>
-            <DialogTitle>{t('contactTitle')}</DialogTitle>
-          </DialogHeader>
-          <div className="py-4">
-            <Textarea
-              placeholder={t('contactPlaceholder')}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className={`min-h-[150px] ${
-                isDark ? 'bg-[#202124] border-[#5f6368] text-white' : ''
-              }`}
-            />
-          </div>
-          <DialogFooter>
-            <DialogClose asChild>
-              <Button
-                variant="outline"
-                className={isDark ? 'bg-transparent border-[#5f6368] text-white hover:bg-[#3c4043]' : ''}
-              >
-                {t('cancel')}
-              </Button>
-            </DialogClose>
-            <Button
-              onClick={handleSendMessage}
-              className={isDark ? 'bg-[#8ab4f8] text-black hover:bg-[#aecbfa]' : ''}
-              disabled={cooldownRemaining > 0}
-            >
-              {cooldownRemaining > 0 ? `${t('send')} (${Math.ceil(cooldownRemaining / 1000)}s)` : t('send')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ContactDialog open={isContactOpen} onOpenChange={setIsContactOpen} isDark={isDark} t={t} />
 
-      {/* Profile Dialog */}
       <Dialog open={isProfileOpen} onOpenChange={setIsProfileOpen}>
-        <DialogContent className={`${isDark ? 'bg-[#303134] text-white border-[#5f6368]' : ''} max-w-md`}>
-          <div className="flex flex-col items-center">
-            <div className={`p-2 rounded-lg ${isDark ? 'border-2 border-[#5f6368]' : 'border-2 border-gray-300'} mb-4`}>
-              <img
-                src={profileImage}
-                alt="Profile"
-                className="w-48 h-48 rounded-lg object-cover"
-              />
-            </div>
-            <div className="w-full space-y-3">
-              <h2 className={`text-xl font-semibold text-center ${isDark ? 'text-white' : 'text-black'}`}>
-                {t('fullName')}
-              </h2>
-              <div className={`text-sm ${isDark ? 'text-[#bdc1c6]' : 'text-gray-700'}`}>
-                <p><span className="font-semibold">{t('nationality')}:</span> {t('nationalityValue')}</p>
-                <p className="mt-3"><span className="font-semibold">{t('skills')}:</span></p>
-                <p className="mt-1">{t('skillsList')}</p>
-              </div>
-            </div>
-          </div>
+        <DialogContent aria-describedby={undefined} className={`max-w-md max-h-[90dvh] overflow-y-auto ${isDark ? 'bg-[#303134] text-white border-[#5f6368]' : ''}`}>
+          <DialogTitle className="sr-only">Alex Ynocencio</DialogTitle>
+          <div className="mt-4">{panel}</div>
         </DialogContent>
       </Dialog>
     </div>

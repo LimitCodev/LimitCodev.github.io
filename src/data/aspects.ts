@@ -96,7 +96,7 @@ export const coderItems: ResultItem[] = [
     title: localized("Datos e Inteligencia Artificial", "Data and Artificial Intelligence"),
     url: skills,
     tags: "ia ai machine learning datos data bases de datos databases",
-    description: localized("PostgreSQL (pgvector), MySQL, TiDB, pandas, LightGBM, YOLO, LLM, RAG, Power BI.", "PostgreSQL (pgvector), MySQL, TiDB, pandas, LightGBM, YOLO, LLM, RAG, Power BI."),
+    description: localized("PostgreSQL (pgvector), MySQL, TiDB, DBeaver, pandas, NumPy, scikit-learn, LightGBM, XGBoost, PyTorch, YOLO, LLM, RAG, MCP, Power BI.", "PostgreSQL (pgvector), MySQL, TiDB, DBeaver, pandas, NumPy, scikit-learn, LightGBM, XGBoost, PyTorch, YOLO, LLM, RAG, MCP, Power BI."),
   },
   {
     title: localized("Nube y DevOps", "Cloud and DevOps"),
@@ -105,10 +105,16 @@ export const coderItems: ResultItem[] = [
     description: localized("AWS (Lambda, ECS, S3, Bedrock), Terraform, GitHub Actions, Podman, Docker, Vercel, Azure, GCP.", "AWS (Lambda, ECS, S3, Bedrock), Terraform, GitHub Actions, Podman, Docker, Vercel, Azure, GCP."),
   },
   {
-    title: localized("Calidad y Entorno", "Quality and Tooling"),
+    title: localized("Pruebas y Herramientas", "Testing and Tools"),
     url: skills,
     tags: "pruebas tests testing herramientas tools linux",
-    description: localized("pytest, Vitest, Playwright, Arch Linux, Neovim, lazygit, Bruno, Claude Code, herdr.", "pytest, Vitest, Playwright, Arch Linux, Neovim, lazygit, Bruno, Claude Code, herdr."),
+    description: localized("pytest, Vitest, Playwright, Bruno (API), k6 (carga), AWS SAM (nube en local), Vim, Neovim, tmux, Git, GitHub CLI, lazygit, lazydocker, LaTeX.", "pytest, Vitest, Playwright, Bruno (API), k6 (load), AWS SAM (local cloud), Vim, Neovim, tmux, Git, GitHub CLI, lazygit, lazydocker, LaTeX."),
+  },
+  {
+    title: localized("Linux, Redes y Seguridad", "Linux, Networking and Security"),
+    url: skills,
+    tags: "cifrado encryption vpn redes networks ciberseguridad cybersecurity contenedores",
+    description: localized("Arch Linux, contenedores rootless, AppArmor, LUKS, Tailscale (VPN), Wireshark, Nmap.", "Arch Linux, rootless containers, AppArmor, LUKS, Tailscale (VPN), Wireshark, Nmap."),
   },
   {
     title: localized("IoT y Sistemas Embebidos", "IoT and Embedded Systems"),
@@ -138,12 +144,12 @@ export const cientificoItems: ResultItem[] = [
     description: localized("Detección con YOLO26n, seguimiento con BoT-SORT y monitor de permanencia en zonas restringidas del Puerto del Callao.", "YOLO26n detection, BoT-SORT tracking and dwell monitoring in restricted zones of the Port of Callao."),
   },
   {
-    title: localized("Chica del Clima - Datos de calidad del aire de la NASA", "Chica del Clima - NASA air-quality data"),
+    title: localized("Chica del Clima - Riesgo del aire por zona", "Chica del Clima - Air risk by zone"),
     url: "github.com/LimitCodev/2025_NASA_Space_Apps_Challenge",
     href: "https://github.com/LimitCodev/2025_NASA_Space_Apps_Challenge",
     year: "2025-10",
     tags: "nasa hackathon hackaton aire air",
-    description: localized("Integración y normalización de NASA TEMPO, OpenAQ y Open-Meteo para estimar el riesgo de poblaciones vulnerables por zona.", "Integration and normalisation of NASA TEMPO, OpenAQ and Open-Meteo to estimate the risk of vulnerable groups by zone."),
+    description: localized("Prototipo que estima el riesgo del aire por zona con el clima de Open-Meteo y un NO2 simulado, inspirado en NASA TEMPO.", "Prototype that estimates air risk by zone with Open-Meteo weather and simulated NO2, inspired by NASA TEMPO."),
   },
   {
     title: localized("Sistema de Monitoreo Sísmico con ESP32", "ESP32 Seismic Monitoring System"),
@@ -194,14 +200,14 @@ export const academicoItems: ResultItem[] = [
     description: localized("Certificado por participar con BlueTalk en la categoría Proyectos abiertos (19 al 23 de octubre de 2026).", "Certificate for taking part with BlueTalk in the Open Projects category (19 to 23 October 2026)."),
   },
   {
-    title: localized("Logro - Global Nominee (NASA Space Apps Challenge 2026)", "Achievement - Global Nominee (NASA Space Apps Challenge 2026)"),
+    title: localized("Logro - 1.er lugar en Lima y Global Nominee (NASA Space Apps Challenge 2026)", "Achievement - 1st place in Lima and Global Nominee (NASA Space Apps Challenge 2026)"),
     url: "spaceappschallenge.org",
-    href: "https://www.spaceappschallenge.org/",
+    href: "https://www.spaceappschallenge.org/2026/find-a-team/deletephp/",
     demo: "https://detective-peru.vercel.app",
     image: "/previews/detective.webp",
     year: "2026-11",
     tags: "logros achievements hackathon hackaton nasa detective",
-    description: localized("Detective del Perú fue nominado por la sede de la Universidad Continental para la evaluación global. Con certificado Galactic Problem Solver.", "Detective del Perú was nominated by the Universidad Continental local event for global judging. With a Galactic Problem Solver certificate."),
+    description: localized("Con Detective del Perú (equipo DeletePHP): primer lugar en la sede Lima, compartido con OrbitaFire, y pase a la evaluación global de la NASA. Con certificado Galactic Problem Solver.", "With Detective del Perú (team DeletePHP): first place at the Lima local event, shared with OrbitaFire, and selected for NASA's global judging. With a Galactic Problem Solver certificate."),
   },
   {
     title: localized("Logro - Finalista de Data League 2026", "Achievement - Finalist, Data League 2026"),

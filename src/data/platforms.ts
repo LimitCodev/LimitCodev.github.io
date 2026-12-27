@@ -1,7 +1,7 @@
 import { Language } from '../utils/translations';
-import mimoLogo from 'figma:asset/6a85f52cf81aa07feeb1f6276a6b964fb4f16a98.png';
-import codeforcesLogo from 'figma:asset/c81a8ca19d19387010ddd279b3b18b7203ad207f.png';
-import hackerrankLogo from 'figma:asset/d77a430d1edd83370bc8a4b66138f531e45a64bc.png';
+import mimoLogo from '@/assets/mimo.png';
+import codeforcesLogo from '@/assets/codeforces.png';
+import hackerrankLogo from '@/assets/hackerrank.png';
 
 // Plataformas donde practico de vez en cuando (sin perfil que mostrar todavía).
 const practico: Platform['stats'] = {
@@ -53,7 +53,7 @@ export const platforms: Platform[] = [
   {
     id: 'leetcode',
     name: 'LeetCode',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png',
+    logo: '/logos/leetcode.svg',
     url: '',
     stats: practico,
     color: '#FFA116',
@@ -69,7 +69,7 @@ export const platforms: Platform[] = [
   {
     id: 'stackoverflow',
     name: 'Stack Overflow',
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/e/ef/Stack_Overflow_icon.svg',
+    logo: '/logos/stackoverflow.svg',
     url: '',
     stats: practico,
     color: '#F48024',
@@ -77,7 +77,7 @@ export const platforms: Platform[] = [
   {
     id: 'codechef',
     name: 'CodeChef',
-    logo: 'https://cdn.codechef.com/images/cc-logo.svg',
+    logo: '/logos/codechef.svg',
     url: '',
     stats: practico,
     color: '#5B4638',

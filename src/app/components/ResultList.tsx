@@ -14,6 +14,7 @@ interface ResultListProps {
   t: (key: string) => string;
   sortable?: boolean;
   header?: React.ReactNode;
+  panel?: React.ReactNode; // lo que se ve a la derecha hasta que se señala un resultado
   children?: React.ReactNode; // contenido extra bajo la lista (p. ej. plataformas en Coder)
   onOpenAspect?: (aspect: AspectId) => void;
 }
@@ -21,7 +22,7 @@ interface ResultListProps {
 // Resultados «estilo buscador» con vista previa, como las Instant Previews de Google:
 // en escritorio, al pasar el mouse o enfocar un resultado sale su vista previa a la derecha;
 // en celular, la lupa junto al título la abre debajo del resultado.
-export function ResultList({ items, isDark, language, t, sortable = true, header, children, onOpenAspect }: ResultListProps) {
+export function ResultList({ items, isDark, language, t, sortable = true, header, panel, children, onOpenAspect }: ResultListProps) {
   const [sortBy, setSortBy] = useState<'date' | 'relevance'>('relevance');
   const [active, setActive] = useState<ResultItem | null>(null);
   const [openOnMobile, setOpenOnMobile] = useState<ResultItem | null>(null);
@@ -53,17 +54,19 @@ export function ResultList({ items, isDark, language, t, sortable = true, header
                   <div className={`text-sm mb-1 break-all ${muted}`}>{urlLabel(item.url, language)}</div>
 
                   <div className="flex items-start gap-2">
-                    {item.href ? (
-                      <a href={item.href} target="_blank" rel="noopener noreferrer" className={`${titleClass} hover:underline`}>
-                        {title}
-                      </a>
-                    ) : internal ? (
-                      <button type="button" onClick={() => onOpenAspect!(item.aspect!)} className={`${titleClass} text-left hover:underline`}>
-                        {title}
-                      </button>
-                    ) : (
-                      <span className={titleClass}>{title}</span>
-                    )}
+                    <h2>
+                      {item.href ? (
+                        <a href={item.href} target="_blank" rel="noopener noreferrer" className={`${titleClass} hover:underline`}>
+                          {title}
+                        </a>
+                      ) : internal ? (
+                        <button type="button" onClick={() => onOpenAspect!(item.aspect!)} className={`${titleClass} text-left hover:underline`}>
+                          {title}
+                        </button>
+                      ) : (
+                        <span className={titleClass}>{title}</span>
+                      )}
+                    </h2>
                     <button
                       type="button"
                       onClick={() => {
@@ -98,11 +101,14 @@ export function ResultList({ items, isDark, language, t, sortable = true, header
         </div>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-24">
+          <div className="sticky top-6">
             {active ? (
               <ResultPreview item={active} isDark={isDark} language={language} t={t} onOpenAspect={onOpenAspect} />
             ) : (
-              <p className={`text-sm mt-10 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`}>{t('previewHint')}</p>
+              <>
+                {panel}
+                <p className={`text-sm mt-4 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-500'}`}>{t('previewHint')}</p>
+              </>
             )}
           </div>
         </aside>

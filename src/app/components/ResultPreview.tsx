@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import type { Language } from '../../utils/translations';
 import type { AspectId, ResultItem } from '../../data/aspects';
 import { urlLabel } from '../../data/aspects';
 import { displayYear, githubImage, hostOf } from '../../utils/search';
+import { Shot } from './Shot';
 
 interface ResultPreviewProps {
   item: ResultItem;
@@ -19,9 +19,6 @@ const aspectKey: Record<AspectId, string> = {
 
 // Vista previa con forma de ventana de navegador antiguo: barra con la URL y la «página» debajo.
 export function ResultPreview({ item, isDark, language, t, onOpenAspect }: ResultPreviewProps) {
-  const image = item.image ?? githubImage(item.href);
-  const [imageFailed, setImageFailed] = useState(false);
-  useEffect(() => setImageFailed(false), [image]);
 
   const button = `inline-flex items-center gap-1 text-sm px-3 py-1.5 rounded border ${
     isDark ? 'border-[#5f6368] text-[#8ab4f8] hover:bg-[#3c4043]' : 'border-gray-300 text-[#1a0dab] hover:bg-gray-50'
@@ -45,15 +42,7 @@ export function ResultPreview({ item, isDark, language, t, onOpenAspect }: Resul
         </span>
       </div>
 
-      {image && !imageFailed && (
-        <img
-          src={image}
-          alt=""
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-          className="w-full aspect-[2/1] object-cover"
-        />
-      )}
+      <Shot src={item.image ?? githubImage(item.href)} className="w-full aspect-[2/1] object-cover" />
 
       <div className="p-4 space-y-3">
         <div>
