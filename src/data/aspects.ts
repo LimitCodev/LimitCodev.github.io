@@ -138,12 +138,12 @@ export const cientificoItems: ResultItem[] = [
     description: localized("Detección con YOLO26n, seguimiento con BoT-SORT y monitor de permanencia en zonas restringidas del Puerto del Callao.", "YOLO26n detection, BoT-SORT tracking and dwell monitoring in restricted zones of the Port of Callao."),
   },
   {
-    title: localized("Chica del Clima - Datos de calidad del aire de la NASA", "Chica del Clima - NASA air-quality data"),
+    title: localized("Chica del Clima - Riesgo del aire por zona", "Chica del Clima - Air risk by zone"),
     url: "github.com/LimitCodev/2025_NASA_Space_Apps_Challenge",
     href: "https://github.com/LimitCodev/2025_NASA_Space_Apps_Challenge",
     year: "2025-10",
     tags: "nasa hackathon hackaton aire air",
-    description: localized("Integración y normalización de NASA TEMPO, OpenAQ y Open-Meteo para estimar el riesgo de poblaciones vulnerables por zona.", "Integration and normalisation of NASA TEMPO, OpenAQ and Open-Meteo to estimate the risk of vulnerable groups by zone."),
+    description: localized("Prototipo que estima el riesgo del aire por zona con el clima de Open-Meteo y un NO2 simulado, inspirado en NASA TEMPO.", "Prototype that estimates air risk by zone with Open-Meteo weather and simulated NO2, inspired by NASA TEMPO."),
   },
   {
     title: localized("Sistema de Monitoreo Sísmico con ESP32", "ESP32 Seismic Monitoring System"),

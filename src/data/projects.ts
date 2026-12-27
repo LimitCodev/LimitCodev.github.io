@@ -190,7 +190,7 @@ export const projects: Project[] = [
   {
     id: "chica-del-clima",
     title: localized("Chica del Clima - NASA Space Apps Challenge", "Chica del Clima - NASA Space Apps Challenge"),
-    description: localized("Dashboard que convierte datos oficiales de calidad del aire en un nivel de riesgo para poblaciones vulnerables. En un equipo de 4 me encargué del backend: integré y normalicé NASA TEMPO, OpenAQ y Open-Meteo, con NO2 troposférico, PM2.5 y AQI, pronóstico a 24 horas y análisis de vulnerabilidad por zona. Certificado Galactic Problem Solver.", "Dashboard that turns official air-quality data into a risk level for vulnerable groups. In a team of 4 I owned the backend: I integrated and normalised NASA TEMPO, OpenAQ and Open-Meteo, with tropospheric NO2, PM2.5 and AQI, 24-hour forecasts and vulnerability analysis by zone. Galactic Problem Solver certificate."),
+    description: localized("Prototipo de hackathon que estima el riesgo del aire para poblaciones vulnerables por zona. En un equipo de 4 me encargué del backend: FastAPI con el clima en vivo de Open-Meteo y un NO2 simulado, inspirado en la misión TEMPO de la NASA. Certificado Galactic Problem Solver.", "Hackathon prototype that estimates air risk for vulnerable groups by zone. In a team of 4 I owned the backend: FastAPI with live Open-Meteo weather and simulated NO2, inspired by NASA's TEMPO mission. Galactic Problem Solver certificate."),
     aspect: "cientifico",
     link: "https://github.com/LimitCodev/2025_NASA_Space_Apps_Challenge",
     year: "2025-10-05",

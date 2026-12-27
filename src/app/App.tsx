@@ -16,7 +16,7 @@ import { SearchResults } from './components/SearchResults';
 import { aspectItems } from '../data/aspects';
 import { projects } from '../data/projects';
 import { searchIndex, searchText } from '../data/searchIndex';
-import { translations, type Language } from '../utils/translations';
+import { localized, translations, type Language } from '../utils/translations';
 import { matches } from '../utils/search';
 import { parseRoute, routeUrl, type Route, type View } from '../utils/route';
 import profileImage from 'figma:asset/c1f52a07183fdaaac638e216ecaf6b93647b3084.png';
@@ -38,6 +38,13 @@ const languages: { code: Language; name: string }[] = [
 const cvFiles: Record<Language, string> = {
   es: 'Espanol', en: 'English', de: 'Aleman', fr: 'Frances', hi: 'Hindu', it: 'Italiano', pt: 'Portugues',
 };
+
+const intro = localized(
+  'Desarrollador de software: backend, datos e IA. Estudio Ingeniería de Sistemas en la Universidad Nacional del Callao, Perú.',
+  'Software developer: backend, data and AI. I study Systems Engineering at Universidad Nacional del Callao, Peru.',
+);
+// Nombres propios: iguales en todos los idiomas.
+const featured = [['lsinstalled', 'lsinstalled'], ['proofstep', 'ProofStep'], ['lukia', 'LukIA'], ['bluetalk', 'BlueTalk'], ['detective-del-peru', 'Detective del Perú']];
 
 const sections: { view: View; label: string; icon: typeof User; color: string }[] = [
   { view: 'allProjects', label: 'tabProjects', icon: FolderKanban, color: '#ea4335' },
@@ -251,6 +258,7 @@ export default function App() {
               <Logo className="text-7xl md:text-8xl" animate={firstHome.current} />
               <span className={`block mt-3 text-base ${muted}`}>Alex Josue Ynocencio Callirgos</span>
             </h1>
+            <p className={`-mt-4 mb-7 max-w-xl text-center text-sm leading-relaxed text-balance ${muted}`}>{intro[language]}</p>
 
             <div className="w-full max-w-xl">{searchBar(true)}</div>
 
@@ -258,6 +266,14 @@ export default function App() {
               <button type="button" className={googleButton} onClick={() => (text.trim() ? search(text.trim()) : go('allProjects'))}>{t('searchJoosue')}</button>
               <button type="button" className={googleButton} onClick={lucky}>{t('lucky')}</button>
             </div>
+
+            {/* Donde Google pone «Ofrecido por Google en:», aquí van los proyectos */}
+            <p className={`mt-7 text-sm leading-loose text-center ${muted}`}>
+              {t('tabProjects')}:{' '}
+              {featured.map(([id, name]) => (
+                <a key={id} href={`${language === 'es' ? '/proyectos/' : '/en/projects/'}${id}/`} className={`inline-block mx-1.5 hover:underline ${link}`}>{name}</a>
+              ))}
+            </p>
 
             {/* Accesos directos, como en la pestaña nueva de Chrome */}
             <nav aria-label={t('aspects')} className="mt-9 grid grid-cols-3 sm:grid-cols-6 gap-1">

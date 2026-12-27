@@ -1,6 +1,6 @@
 // Comprobación de las páginas estáticas: node paginas.check.ts
 import assert from 'node:assert/strict';
-import { buildPages } from './paginas.ts';
+import { buildPages, homeLinks } from './paginas.ts';
 const text = (s: string) => ({ es: s, en: s, pt: s, de: s, fr: s, it: s, hi: s });
 const base = { aspect: 'coder' as const, link: 'https://github.com/a/b', year: '2026-12' };
 const files = buildPages([
@@ -15,4 +15,7 @@ assert.ok(html.includes('hreflang="en" href="https://limitcodev.github.io/en/pro
 assert.equal(files.at(-1)!.source.match(/<loc>/g)?.length, 5);
 assert.ok(html.includes('src="/logos/x.svg"') && html.includes('background:#010203'));
 assert.ok(!files[1].source.includes('class="logo"'));
+const largo = `${'a'.repeat(90)}. ${'b'.repeat(90)}. ${'c'.repeat(90)}.`;
+const metas = homeLinks([{ ...base, id: 'x', title: text('X'), description: text(largo) }, { ...base, id: 'y', title: text('Y'), description: text('🚧') }]);
+assert.ok(metas.includes(`${'b'.repeat(90)}.</li>`) && !metas.includes('ccc') && !metas.includes('…') && !metas.includes('/y/'));
 console.log('ok');

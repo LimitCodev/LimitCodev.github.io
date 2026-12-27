@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { buildPages } from './paginas'
+import { buildPages, homeLinks } from './paginas'
 import { projects } from './src/data/projects'
 
 const buildDate = new Date().toISOString().slice(0, 10)
@@ -21,6 +21,7 @@ export default defineConfig({
     {
       name: 'paginas-de-proyectos',
       apply: 'build',
+      transformIndexHtml: (html) => html.replace('<!--proyectos-->', homeLinks(projects)),
       generateBundle() {
         for (const file of buildPages(projects, buildDate)) this.emitFile({ type: 'asset', ...file })
       },

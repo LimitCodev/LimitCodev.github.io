@@ -18,7 +18,11 @@ const LOGO = [['J', '#4285f4'], ['o', '#ea4335'], ['o', '#fbbc04'], ['s', '#4285
   .map(([letter, color]) => `<span style="color:${color}">${letter}</span>`).join('');
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const summary = (s: string) => (s.length <= 155 ? s : `${s.slice(0, s.lastIndexOf(' ', 152))}…`);
+// Frases enteras mientras quepan: Google recorta lo que sobra, pero un texto cortado a media frase se lee peor.
+const summary = (s: string) => {
+  const end = Math.max(s.lastIndexOf('. ', 200), s.length <= 200 ? s.length - 1 : -1);
+  return end >= 60 ? s.slice(0, end + 1) : `${s.slice(0, s.lastIndexOf(' ', 152))}…`;
+};
 
 function page(lang: Lang, slug: string, title: string, description: string, image: string, body: string, data: object, brand?: Project['brand']) {
   const url = (l: Lang) => `${SITE}${LANGS[l].base}${slug}`;
@@ -66,6 +70,10 @@ ${body}
 </html>
 `;
 }
+
+// Enlaces a los proyectos en el HTML de la portada, para los robots que no ejecutan JavaScript.
+export const homeLinks = (projects: Project[]) => projects.filter((p) => !p.description.es.startsWith('🚧'))
+  .map((p) => `<li><a href="${LANGS.es.base}${p.id}/">${esc(p.title.es)}</a>: ${esc(summary(p.description.es))}</li>`).join('\n          ');
 
 export function buildPages(projects: Project[], date: string) {
   const ready = projects.filter((p) => !p.description.es.startsWith('🚧'));
