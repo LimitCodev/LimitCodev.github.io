@@ -6,7 +6,7 @@ import { NoResults } from './NoResults';
 import { ResultList } from './ResultList';
 
 // Respuesta directa: estas búsquedas muestran la ficha, que tiene los botones de CV y contacto.
-const ABOUT_ME = ['cv', 'curriculum', 'curriculum vitae', 'resume', 'lebenslauf', 'contacto', 'contact', 'correo', 'email', 'kontakt', 'contato', 'contatto', 'alex', 'alex ynocencio', 'limitcodev'];
+const ABOUT_ME = ['cv', 'curriculum', 'curriculo', 'curriculum vitae', 'resume', 'lebenslauf', 'contacto', 'contact', 'correo', 'email', 'kontakt', 'contato', 'contatto', 'alex', 'alex ynocencio', 'limitcodev'];
 
 interface SearchResultsProps {
   isDark: boolean;
