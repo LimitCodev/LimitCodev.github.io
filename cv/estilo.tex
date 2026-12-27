@@ -9,7 +9,23 @@
   \usepackage[T1]{fontenc}
   \usepackage{lmodern}
 \fi
-\usepackage[a4paper, top=1.1cm, bottom=1.0cm, left=1.5cm, right=1.5cm]{geometry}
+
+% ---------- MEDIDAS: cambia estos números para ajustar el diseño ----------
+\usepackage[a4paper, top=0.8cm, bottom=0.4cm, left=1.5cm, right=1.5cm]{geometry} % márgenes
+\newcommand{\letra}{\fontsize{9.2}{10.5}\selectfont} % tamaño de letra y alto de línea
+\newlength{\entrefilas}\setlength{\entrefilas}{1.4pt}     % entre filas (habilidades, logros, certificados)
+\newlength{\entrebloques}\setlength{\entrebloques}{4pt}   % entre proyectos y entre trabajos
+\newlength{\antesseccion}\setlength{\antesseccion}{3.2pt}   % antes de cada título de sección
+% Si pasa a 2 páginas, baja primero \entrebloques y \entrefilas.
+% --------------------------------------------------------------------------
+
+% ---------- LETRAS: una para cada cosa ----------
+% Negrita = nombre (puesto, proyecto, logro, certificado, tecnología clave)
+% Normal  = institución, descripción y fecha
+% Cursiva = herramientas de un proyecto
+% Azul    = enlace
+% ------------------------------------------------
+
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
@@ -24,9 +40,9 @@
 \setlength{\parindent}{0pt}
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=2em
 
-\titleformat{\section}{\Large\bfseries}{}{0pt}{}[\vspace{-3.5pt}\titlerule]
-\titlespacing{\section}{0pt}{6.5pt}{3.5pt}
-\setlist[itemize]{label=$\circ$, leftmargin=1.9em, labelsep=0.5em, itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt, after=\vspace{2.2pt}}
+\titleformat{\section}{\Large\bfseries}{}{0pt}{}[\vspace{-2.6pt}\titlerule]
+\titlespacing{\section}{0pt}{\antesseccion}{3.2pt}
+\setlist[itemize]{label=$\circ$, leftmargin=1.9em, labelsep=0.5em, itemsep=0pt, parsep=0pt, topsep=0pt, partopsep=0pt, after=\vspace{\entrebloques}}
 
 \newcommand{\enlace}[2]{\href{#1}{\textcolor{enlace}{#2}}}
 % Icono sin texto oculto: al copiar o leer el PDF (ATS) no salen caracteres basura.
@@ -34,18 +50,22 @@
 \newcommand{\dato}[3]{\mbox{\href{#2}{\icono{#1}\,\ #3}}}
 \newcommand{\separa}{\hspace{1.4em}}
 % \fila{negrita}{resto}{derecha}: todas las filas empiezan con la misma sangría
-\newcommand{\fila}[3]{\hspace*{0.5em}\textbf{#1}#2\hfill\mbox{#3}\par\vspace{0.9pt}}
-\newcommand{\habil}[2]{\hangindent=0.5em\hspace*{0.5em}\textbf{#1:} #2\par\vspace{0.9pt}}
+\newcommand{\fila}[3]{\hspace*{0.5em}\textbf{#1}#2\hfill\mbox{#3}\par\vspace{\entrefilas}}
+\newcommand{\habil}[2]{\hangindent=0.5em\hspace*{0.5em}\textbf{#1:} #2\par\vspace{\entrefilas}}
 \newcommand{\stack}[1]{ \textit{\small #1}}
-\newcommand{\fecha}[1]{\textit{#1}}
+\newcommand{\herramientas}[1]{\item \textit{#1}}
+\newcommand{\fecha}[1]{#1}
+% \cert{enlace}{fecha}: «Certificado» en azul, pegado a la izquierda de la fecha
+\newcommand{\cert}[2]{\enlace{#1}{Certificado}\ \ \makebox[4.2em][r]{#2}}
+\newcommand{\drivecert}[2]{\cert{https://drive.google.com/file/d/#1/view}{#2}}
 \newcommand{\s}{ \textcolor{gris}{|} }
 % Teléfono: vacío en el CV público. compilar.sh --privado lo define antes de cargar este archivo.
 \ifdefined\telefono\else\def\telefono{}\fi
-\newcommand{\cabecera}[2]{%
+\newcommand{\cabecera}[2]{\letra
   \begin{center}
     {\Huge\bfseries Alex Ynocencio}\\[3pt]
     {\large #1}\\[2pt]
-    #2: \enlace{https://limitcodev.github.io/}{\texttt{limitcodev.github.io}}\\[5pt]
+    #2: \enlace{https://limitcodev.github.io/}{limitcodev.github.io}\\[5pt]
     {\small
     \ifx\telefono\empty\else\dato{\faPhone*}{https://wa.me/\telefonoWa}{\telefono}\separa\fi
     \dato{\faEnvelope}{mailto:callirgos.josue2015@gmail.com}{callirgos.josue2015@gmail.com}\separa
