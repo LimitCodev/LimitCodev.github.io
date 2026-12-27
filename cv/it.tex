@@ -1,82 +1,90 @@
 \documentclass[10pt, a4paper]{article}
 \usepackage[italian]{babel}
+\newcommand{\textocert}{Certificato}
 \input{estilo}
+\hypersetup{pdftitle={CV - Alex Ynocencio}, pdfauthor={Alex Josue Ynocencio Callirgos}, pdflang={it}}
 
 \begin{document}
+\cabecera{Software Developer | Backend, dati e IA}{Portfolio}
 
-% --- Intestazione ---
-\begin{center}
-  {\LARGE\bfseries Alex Ynocencio}\\[4pt]
-  Software Developer · Backend, dati e IA\\[4pt]
-  {\small
-  \telefono
-  \href{mailto:callirgos.josue2015@gmail.com}{callirgos.josue2015@gmail.com}\\[2pt]
-  \enlace{https://www.linkedin.com/in/alex-ynocencio/}{linkedin.com/in/alex-ynocencio}\sep
-  \enlace{https://github.com/LimitCodev}{github.com/LimitCodev}\sep
-  \enlace{https://limitcodev.github.io/}{limitcodev.github.io}}
-\end{center}
-
-% --- Istruzione ---
-\section{Istruzione}
-\entrada{Universidad Nacional del Callao}{Callao, Perù}{Ingegneria dei Sistemi · terzo superiore del corso}{2024 -- 2028 (previsto)}
-
-% --- Esperienza ---
-\section{Esperienza}
-\entrada{InfinitIA}{Set 2026 -- oggi}{Software Developer · startup di IA}{Lima, ibrido}
-\begin{itemize}
-  \item Sviluppo backend in Python e Rust con API in streaming (SSE) e interfacce in React e TypeScript.
-  \item Faccio il deploy su AWS con Terraform; dati in PostgreSQL (pgvector) e Athena; LLM tramite Amazon Bedrock.
-  \item Mantengo CI/CD su GitHub Actions e test (pytest, Vitest, Playwright); ogni modifica è una PR revisionata.
-\end{itemize}
-\bloque
-\entrada{BlueTalk Innovation}{Set 2026 -- oggi}{CTO · team di 5}{\enlace{https://bluetalk-beta.vercel.app}{bluetalk-beta.vercel.app}}
-\begin{itemize}
-  \item Guido lo sviluppo di un'app di comunicazione aumentativa e alternativa (CAA) per bambini autistici.
-  \item App Android offline in Flutter/Dart con 435 test automatici; API in Rust e CDN su AWS.
-\end{itemize}
-\bloque
-\entrada{Giuria Nazionale Elettorale (JNE)}{Apr 2026}{Osservatore Elettorale Distrettuale (FISDIS)}{}
-\begin{itemize}
-  \item Ho supervisionato i seggi e il rispetto della legge elettorale alle Elezioni Generali 2026 del Perù.
-\end{itemize}
-
-% --- Progetti ---
-\section{Progetti}
-\entrada{VigiaCallao\sep\textnormal{\textit{Python, YOLO, Flask, Socket.IO}}}{\enlace{https://github.com/LimitCodev/VigiaCallao}{GitHub}\sep 2026}{}{}
-\begin{itemize}
-  \item Video in tempo reale per il Porto del Callao: rileva oggetti con YOLO e invia avvisi in diretta.
-\end{itemize}
-\entrada{Detective del Perú -- NASA Space Apps 2026\sep\textnormal{\textit{Rust (Axum), Python}}}{\enlace{https://detective-peru.vercel.app}{Demo}\sep\enlace{https://github.com/unac-team-challenges/nasa-challenge-frontend}{GitHub}\sep 2026}{}{}
-\begin{itemize}
-  \item Tendenze climatiche per ogni regione del Perù (NASA POWER, GPM IMERG) con il test di Mann-Kendall.
-\end{itemize}
-\entrada{UNACedula\sep\textnormal{\textit{Node.js (Express), TiDB}}}{\enlace{https://unacedula.vercel.app}{Demo}\sep 2026}{}{}
-\begin{itemize}
-  \item Voto universitario con demo pubblica: voti firmati (HMAC), niente doppio voto e 26 test di attacco.
-\end{itemize}
-\entrada{Modello di propensione -- BCP DataFest 2026\sep\textnormal{\textit{Python, LightGBM}}}{\enlace{https://github.com/LimitCodev/pipeline-datafest-2026}{GitHub}\sep 2026}{}{}
-\begin{itemize}
-  \item Pipeline end-to-end: Gini di 0,2479 sul mese di validazione, contro 0,2256 della baseline.
-\end{itemize}
-
-% --- Risultati ---
-\section{Risultati}
-\linea{Finalista, Jump Chile 2026}{ (BlueTalk): top 10 nella finale a Santiago; unica squadra peruviana}{Nov 2026}
-\linea{Global Nominee, NASA Space Apps Challenge 2026}{ -- sede Universidad Continental}{Nov 2026}
-\linea{Finalista, Reto Callao Tech 2026}{ -- \enlace{https://drive.google.com/file/d/1hcyT9XxvSF03BhdMRCb-vInzagWpYaax/view}{Congresso del Perù (CCIT)}}{Lug 2026}
-\linea{Galactic Problem Solver, NASA Space Apps 2025}{\sep\textbf{Torneo peruviano di programmazione}, UPC}{2025}
-
-% --- Competenze tecniche ---
 \section{Competenze tecniche}
-\textbf{Linguaggi:} Python, TypeScript, JavaScript, Rust, SQL, Dart, PHP, C++, Kotlin\par\vspace{2pt}
-\textbf{Backend e frontend:} FastAPI, Flask, Axum, Node.js, Next.js, React, Vite, Tailwind CSS, Flutter, React Native\par\vspace{2pt}
-\textbf{Dati e IA:} PostgreSQL (pgvector), MySQL, pandas, LightGBM, YOLO, LLM (Amazon Bedrock), RAG\par\vspace{2pt}
-\textbf{Cloud e QA:} AWS (Lambda, ECS, S3), Terraform, GitHub Actions, Docker, Podman, pytest, Vitest, Playwright\par\vspace{2pt}
-\textbf{Lingue:} spagnolo (madrelingua), inglese (base)
+\habil{Linguaggi di programmazione}{Python, TypeScript, JavaScript, Rust, SQL, Dart, PHP, C++, Kotlin}
+\habil{Backend e frontend}{FastAPI, Flask, Axum, Node.js, Next.js, React, Vite, Tailwind CSS, Flutter, React Native}
+\habil{Dati}{PostgreSQL (pgvector), MySQL, pandas, NumPy}
+\habil{IA e machine learning}{scikit-learn, LightGBM, XGBoost, PyTorch, YOLO, LLM (Bedrock), RAG, MCP}
+\habil{Cloud e DevOps}{AWS (Lambda, ECS, S3), Terraform, GitHub Actions, Docker, Podman}
+\habil{Linux, reti e sicurezza}{Arch Linux, container rootless, AppArmor, LUKS, Tailscale (VPN), Wireshark, Nmap}
+\habil{Test}{pytest, Vitest, Playwright, Bruno (API), k6 (carico), AWS SAM (cloud in locale)}
+\habil{Strumenti}{Vim, Neovim, tmux, Git, GitHub CLI, lazygit, lazydocker, DBeaver (database), LaTeX}
+\habil{Lingue}{Spagnolo (madrelingua), inglese (base)}
 
-% --- Certificazioni ---
+\section{Esperienza}
+\fila{Software Developer}{, InfinitIA (startup di IA)}{\fecha{Set 2026 -- oggi}}
+\begin{itemize}
+  \item Sviluppo backend in \textbf{Python} e \textbf{Rust} con API in streaming (SSE) e interfacce in React e TypeScript.
+  \item Faccio il deploy su \textbf{AWS} con \textbf{Terraform}; dati in PostgreSQL (pgvector) e Athena; LLM con Amazon Bedrock.
+  \item Mantengo CI/CD su GitHub Actions e test automatici; ogni modifica passa da una PR revisionata.
+\end{itemize}
+\fila{CTO}{, BlueTalk Innovation}{\enlace{https://bluetalk-beta.vercel.app}{Web}\ \ \fecha{Set 2026 -- oggi}}
+\begin{itemize}
+  \item Guido un'app Android di comunicazione aumentativa per bambini autistici.
+  \item App offline in Flutter/Dart con \textbf{435 test automatici}; API in Rust e distribuzione via CDN su AWS.
+\end{itemize}
+\fila{Ispettore Distrettuale (FISDIS)}{, Jurado Nacional de Elecciones (autorità elettorale del Perù)}{\fecha{Apr 2026}}
+\begin{itemize}
+  \item Ho controllato i seggi e il rispetto delle norme elettorali alle Elezioni Generali 2026.
+\end{itemize}
+
+\section{Progetti}
+\fila{ProofStep}{ -- Codegeist 2026, Atlassian}{\enlace{https://unac-team-challenges.github.io/proofstep/}{Web}\s\enlace{https://github.com/unac-team-challenges/proofstep}{Repo}\ \ \derecha{Dic 2026}}
+\begin{itemize}
+  \herramientas{Rust (WebAssembly), TypeScript, Forge, Rovo}
+  \item App che confronta due versioni di una regola di Jira Automation e avvisa, con un esempio, se differiscono.
+\end{itemize}
+\fila{Alli}{ -- Hackathon IA, PUCP}{\enlace{https://a-que-hora-fumigo.vercel.app}{Demo}\s\enlace{https://github.com/unac-team-challenges/pucp-hackaton-ia}{Repo}\ \ \derecha{Dic 2026}}
+\begin{itemize}
+  \herramientas{Python, PyTorch}
+  \item Web app che indica ai produttori di patate di Áncash (Perù) a che ora trattare. Ho guidato un team di 4.
+\end{itemize}
+\fila{Domanda di credito}{ -- Data League 2026, Universidad Nacional de Ingeniería}{\enlace{https://limitcodev.github.io/en/projects/data-league-2026/}{Web}\s\enlace{https://github.com/unac-team-challenges/dl2026-reto2-frontend}{Repo}\ \ \derecha{Dic 2026}}
+\begin{itemize}
+  \herramientas{Python, LightGBM, React}
+  \item Modello e web app che stimano quali clienti prenderanno un credito, per sapere chi chiamare per primo.
+\end{itemize}
+\fila{LukIA}{ -- Universidad Nacional del Callao}{\enlace{https://lukia-app.github.io/lukia/}{Web}\s\enlace{https://github.com/lukia-app/lukia}{Repo}\ \ \derecha{Nov 2026}}
+\begin{itemize}
+  \herramientas{React Native, TypeScript, Rust}
+  \item App Android in beta che aiuta gli universitari a controllare le spese con le ricevute di Yape o Plin.
+\end{itemize}
+\fila{Detective del Perú}{ -- Space Apps Challenge 2026, NASA}{\enlace{https://detective-peru.vercel.app}{Demo}\s\enlace{https://github.com/unac-team-challenges/nasa-challenge-frontend}{Repo}\ \ \derecha{Nov 2026}}
+\begin{itemize}
+  \herramientas{Rust (Axum), Python}
+  \item Sito che mostra come cambia il clima in ogni regione del Perù con dati satellitari della NASA.
+\end{itemize}
+\fila{VigiaCallao}{ -- Reto Callao Tech 2026, Congresso del Perù}{\enlace{https://github.com/LimitCodev/VigiaCallao}{Repo}\ \ \derecha{Lug 2026}}
+\begin{itemize}
+  \herramientas{Python, YOLO, Flask, Flutter}
+  \item Sistema video in tempo reale che sorveglia le zone riservate del Porto del Callao e avvisa l'operatore.
+\end{itemize}
+
+\section{Istruzione}
+\fila{Universidad Nacional del Callao}{}{Callao, Perù}
+\fila{}{Ingegneria dei Sistemi, laurea in corso -- \textbf{Terzo superiore del corso}}{2024 -- 2028 (previsto)}
+
+\section{Riconoscimenti}
+\fila{Finalista, Data League 2026}{, Universidad Nacional de Ingeniería}{Dic 2026}
+\fila{Finalista, Jump Chile 2026}{, Pontificia Universidad Católica de Chile}{Nov 2026}
+\fila{1º posto e Global Nominee, NASA Space Apps Lima 2026}{, NASA}{\enlace{https://www.spaceappschallenge.org/2026/find-a-team/deletephp/}{Web}\s\drivecert{1v3pJnYQ9tnZe4jGnVTnXzSLfXxreu0ho}{Nov 2026}}
+\fila{RobotiFest UCR 2026}{, Universidad de Costa Rica}{\drivecert{14MnNvg5qXX1Gv09NsxWyM-RfBRHqhPAA}{Ott 2026}}
+\fila{Finalista, Reto Callao Tech 2026}{, Congresso del Perù}{\drivecert{1hcyT9XxvSF03BhdMRCb-vInzagWpYaax}{Lug 2026}}
+\fila{Galactic Problem Solver, NASA Space Apps Challenge 2025}{, NASA}{\drivecert{1L6f8nJNxbonqMQjJrEAU1bTJpitkozWK}{Ott 2025}}
+
 \section{Certificazioni}
-\linea{}{Project Management, PMBOK 8ª ed. (120 h), CIP\sep Bootcamp Azure AI Engineer, Código Facilito}{2025 -- 2026}
-\linea{}{Python, HackerRank\sep GCP, BigData Academy\sep Ethical Hacking e SQL Server, CTIC-UNI}{2024 -- 2025}
+\fila{Project Management basato sul PMBOK 8ª edizione}{, Colegio de Ingenieros del Perú}{Giu 2026}
+\fila{Bootcamp Azure AI Engineer Associate}{, Código Facilito}{\drivecert{1espyftaQvg0vTbdsh71b09twKuevoWCp}{Ott 2025}}
+\fila{Primi passi su GCP}{, BigData Academy}{\drivecert{1nTmGGSYyi2FGgwX4yGdCT7e2sV0motLq}{Ott 2025}}
+\fila{Python (Basic)}{, HackerRank}{\cert{https://www.hackerrank.com/certificates/aa11fee4baa6}{Lug 2025}}
+\fila{Corso Frontend Developer}{, Platzi}{\drivecert{1zOzNvDpvkxeMtacAHGugJoCe-FCs3yoh}{Mar 2025}}
+\fila{Penetration testing di applicazioni web}{, CTIC-UNI}{\drivecert{1BAD4gY2se3m6WoOLdiWo_G9wCvJLSjzK}{Dic 2024}}
 
 \end{document}
