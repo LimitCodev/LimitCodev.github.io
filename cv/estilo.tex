@@ -56,7 +56,10 @@
 \newcommand{\herramientas}[1]{\item \textit{#1}}
 \newcommand{\fecha}[1]{#1}
 % \cert{enlace}{fecha}: «Certificado» en azul, pegado a la izquierda de la fecha
-\newcommand{\cert}[2]{\enlace{#1}{Certificado}\ \ \makebox[4.2em][r]{#2}}
+\providecommand{\textocert}{Certificado} % cada idioma define el suyo
+\newcommand{\derecha}[1]{\makebox[\anchofecha][r]{#1}}
+\providecommand{\anchofecha}{4.2em}
+\newcommand{\cert}[2]{\enlace{#1}{\textocert}\ \ \derecha{#2}}
 \newcommand{\drivecert}[2]{\cert{https://drive.google.com/file/d/#1/view}{#2}}
 \newcommand{\s}{ \textcolor{gris}{|} }
 % Teléfono: vacío en el CV público. compilar.sh --privado lo define antes de cargar este archivo.

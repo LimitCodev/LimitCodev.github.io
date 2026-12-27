@@ -1,6 +1,8 @@
 \documentclass[10pt, a4paper]{article}
 % Solo XeTeX (tectonic): el texto en devanagari usa Noto Serif Devanagari y el latino, Latin Modern.
 \usepackage[english]{babel}
+\newcommand{\textocert}{प्रमाणपत्र}
+\newcommand{\anchofecha}{5.6em}
 \input{estilo}
 \newfontfamily\devanagari{Noto Serif Devanagari}[Scale=0.88, Script=Devanagari, UprightFont=* Regular, BoldFont=* Bold]
 % Cambia de fuente al entrar y salir de un tramo en devanagari (U+0900-U+097F)
@@ -20,9 +22,12 @@
 \section{तकनीकी कौशल}
 \habil{प्रोग्रामिंग भाषाएँ}{Python, TypeScript, JavaScript, Rust, SQL, Dart, PHP, C++, Kotlin}
 \habil{बैकएंड और फ्रंटएंड}{FastAPI, Flask, Axum, Node.js, Next.js, React, Vite, Tailwind CSS, Flutter, React Native}
-\habil{डेटा और AI}{PostgreSQL (pgvector), MySQL, pandas, LightGBM, PyTorch, YOLO, LLM (Bedrock), RAG}
-\habil{क्लाउड और DevOps}{AWS (Lambda, ECS, S3), Terraform, GitHub Actions, Docker, Podman, Linux (Arch)}
-\habil{टेस्टिंग}{pytest, Vitest, Playwright}
+\habil{डेटा}{PostgreSQL (pgvector), MySQL, pandas, NumPy}
+\habil{AI और मशीन लर्निंग}{scikit-learn, LightGBM, XGBoost, PyTorch, YOLO, LLM (Bedrock), RAG, MCP}
+\habil{क्लाउड और DevOps}{AWS (Lambda, ECS, S3), Terraform, GitHub Actions, Docker, Podman}
+\habil{Linux, नेटवर्क और सुरक्षा}{Arch Linux, rootless कंटेनर, AppArmor, LUKS, Tailscale (VPN), Wireshark, Nmap}
+\habil{टेस्टिंग}{pytest, Vitest, Playwright, Bruno (API), k6 (लोड), AWS SAM (लोकल क्लाउड)}
+\habil{टूल्स}{Vim, Neovim, tmux, Git, GitHub CLI, lazygit, lazydocker, DBeaver (डेटाबेस), LaTeX}
 \habil{भाषाएँ}{स्पेनिश (मातृभाषा), अंग्रेज़ी (प्रारंभिक)}
 
 \section{अनुभव}
@@ -32,7 +37,7 @@
   \item \textbf{Terraform} से \textbf{AWS} पर डिप्लॉय करता हूँ; PostgreSQL (pgvector) और Athena में डेटा; Amazon Bedrock से LLM।
   \item GitHub Actions पर CI/CD और स्वचालित टेस्ट सँभालता हूँ; हर बदलाव समीक्षित PR से गुज़रता है।
 \end{itemize}
-\fila{CTO}{, BlueTalk Innovation (5 सदस्यों की टीम)}{\enlace{https://bluetalk-beta.vercel.app}{Web} \fecha{सितंबर 2026 -- वर्तमान}}
+\fila{CTO}{, BlueTalk Innovation}{\enlace{https://bluetalk-beta.vercel.app}{Web}\ \ \fecha{सितंबर 2026 -- वर्तमान}}
 \begin{itemize}
   \item ऑटिज़्म वाले बच्चों के लिए संवर्धित संचार के Android ऐप का नेतृत्व करता हूँ।
   \item Flutter/Dart में ऑफ़लाइन ऐप, \textbf{435 स्वचालित टेस्ट} के साथ; Rust में API और AWS पर CDN से वितरण।
@@ -43,51 +48,55 @@
 \end{itemize}
 
 \section{प्रोजेक्ट्स}
-\fila{ProofStep}{ -- Codegeist 2026, Atlassian\stack{TypeScript, Forge, Rovo}}{\enlace{https://unac-team-challenges.github.io/proofstep/}{Web}\s\enlace{https://github.com/unac-team-challenges/proofstep}{Repo} \fecha{दिसंबर 2026}}
+\fila{ProofStep}{ -- Codegeist 2026, Atlassian}{\enlace{https://unac-team-challenges.github.io/proofstep/}{Web}\s\enlace{https://github.com/unac-team-challenges/proofstep}{Repo}\ \ \derecha{दिसंबर 2026}}
 \begin{itemize}
-  \item ऐप जो Jira Automation नियम के दो संस्करणों की तुलना करके ठीक वह स्थिति दिखाता है जहाँ वे अलग हैं।
+  \herramientas{Rust (WebAssembly), TypeScript, Forge, Rovo}
+  \item ऐप जो Jira Automation नियम के दो संस्करणों की तुलना करता है और अंतर होने पर उदाहरण के साथ बताता है।
 \end{itemize}
-\fila{Alli}{ -- Hackathon IA PUCP\stack{Python, PyTorch}}{\enlace{https://a-que-hora-fumigo.vercel.app}{Demo}\s\enlace{https://github.com/unac-team-challenges/pucp-hackaton-ia}{Repo} \fecha{दिसंबर 2026}}
+\fila{Alli}{ -- Hackathon IA, PUCP}{\enlace{https://a-que-hora-fumigo.vercel.app}{Demo}\s\enlace{https://github.com/unac-team-challenges/pucp-hackaton-ia}{Repo}\ \ \derecha{दिसंबर 2026}}
 \begin{itemize}
-  \item 4 सदस्यों की टीम का नेतृत्व किया: U-Net मॉडल किसानों के लिए मौसम पूर्वानुमान को 27 km से \textbf{3 km} तक सूक्ष्म करता है।
+  \herramientas{Python, PyTorch}
+  \item वेब ऐप जो पेरू के Áncash के आलू किसानों को छिड़काव का सही समय बताता है। 4 सदस्यों की टीम का नेतृत्व किया।
 \end{itemize}
-\fila{ऋण की माँग}{ -- Data League 2026\stack{Python, LightGBM, React}}{\enlace{https://limitcodev.github.io/en/projects/data-league-2026/}{Web}\s\enlace{https://github.com/unac-team-challenges/dl2026-reto2-frontend}{Repo} \fecha{दिसंबर 2026}}
+\fila{ऋण की माँग}{ -- Data League 2026, Universidad Nacional de Ingeniería}{\enlace{https://limitcodev.github.io/en/projects/data-league-2026/}{Web}\s\enlace{https://github.com/unac-team-challenges/dl2026-reto2-frontend}{Repo}\ \ \derecha{दिसंबर 2026}}
 \begin{itemize}
-  \item ग्राहक प्रोफ़ाइल के अनुसार माँग का मॉडल और ऑफ़लाइन वेब ऐप जो बताता है कि पहले किसे कॉल करें।
+  \herramientas{Python, LightGBM, React}
+  \item मॉडल और वेब ऐप जो अनुमान लगाते हैं कि कौन से ग्राहक ऋण लेंगे, ताकि पता चले कि पहले किसे कॉल करें।
 \end{itemize}
-\fila{LukIA}{\stack{React Native, TypeScript, Rust}}{\enlace{https://lukia-app.github.io/lukia/}{Web}\s\enlace{https://github.com/lukia-app/lukia}{Repo} \fecha{नवंबर 2026}}
+\fila{LukIA}{ -- Universidad Nacional del Callao}{\enlace{https://lukia-app.github.io/lukia/}{Web}\s\enlace{https://github.com/lukia-app/lukia}{Repo}\ \ \derecha{नवंबर 2026}}
 \begin{itemize}
-  \item विश्वविद्यालय के छात्रों के लिए Android वित्त ऐप, बीटा में: Yape या Plin की रसीदों से खर्च दर्ज करता है।
+  \herramientas{React Native, TypeScript, Rust}
+  \item बीटा में Android ऐप जो छात्रों को Yape या Plin की रसीदों से अपने खर्च पर नज़र रखने में मदद करता है।
 \end{itemize}
-\fila{Detective del Perú}{ -- NASA Space Apps\stack{Rust (Axum), Python}}{\enlace{https://detective-peru.vercel.app}{Demo}\s\enlace{https://github.com/unac-team-challenges/nasa-challenge-frontend}{Repo} \fecha{नवंबर 2026}}
+\fila{Detective del Perú}{ -- Space Apps Challenge 2026, NASA}{\enlace{https://detective-peru.vercel.app}{Demo}\s\enlace{https://github.com/unac-team-challenges/nasa-challenge-frontend}{Repo}\ \ \derecha{नवंबर 2026}}
 \begin{itemize}
-  \item NASA के उपग्रह डेटा और Mann-Kendall टेस्ट से पेरू के हर क्षेत्र के जलवायु रुझान।
+  \herramientas{Rust (Axum), Python}
+  \item वेबसाइट जो NASA के उपग्रह डेटा से दिखाती है कि पेरू के हर क्षेत्र में जलवायु कैसे बदल रही है।
 \end{itemize}
-\fila{VigiaCallao}{ -- Reto Callao Tech\stack{Python, YOLO, Flask, Flutter}}{\enlace{https://github.com/LimitCodev/VigiaCallao}{Repo} \fecha{जुलाई 2026}}
+\fila{VigiaCallao}{ -- Reto Callao Tech 2026, पेरू की कांग्रेस}{\enlace{https://github.com/LimitCodev/VigiaCallao}{Repo}\ \ \derecha{जुलाई 2026}}
 \begin{itemize}
-  \item कयाओ बंदरगाह के लिए रियल-टाइम वीडियो: घटनाएँ पहचानकर ऑपरेटर कंसोल पर अलर्ट भेजता है।
+  \herramientas{Python, YOLO, Flask, Flutter}
+  \item रियल-टाइम वीडियो सिस्टम जो कयाओ बंदरगाह के प्रतिबंधित क्षेत्रों की निगरानी करता है और ऑपरेटर को सचेत करता है।
 \end{itemize}
 
 \section{शिक्षा}
 \fila{Universidad Nacional del Callao}{}{कयाओ, पेरू}
-\hspace*{0.5em}\textit{सिस्टम्स इंजीनियरिंग में स्नातक, जारी} -- \textbf{कक्षा के शीर्ष एक-तिहाई में}\hfill 2024 -- 2028 \textcolor{gris}{(अपेक्षित)}
+\fila{}{सिस्टम्स इंजीनियरिंग में स्नातक, जारी -- \textbf{कक्षा के शीर्ष एक-तिहाई में}}{2024 -- 2028 (अपेक्षित)}
 
 \section{उपलब्धियाँ}
-\fila{फाइनलिस्ट, Data League 2026}{ (6 टीमों का ग्रैंड फ़ाइनल), Universidad Nacional de Ingeniería}{दिसंबर 2026}
-\fila{फाइनलिस्ट, Jump Chile 2026}{ (टॉप 10, पेरू की एकमात्र टीम), Centro de Innovación UC}{नवंबर 2026}
-\fila{Global Nominee, NASA Space Apps Challenge 2026}{ \drive{1v3pJnYQ9tnZe4jGnVTnXzSLfXxreu0ho}{भागीदारी प्रमाणपत्र}}{नवंबर 2026}
-\fila{प्रतिभागी, RobotiFest UCR 2026}{, Universidad de Costa Rica \drive{14MnNvg5qXX1Gv09NsxWyM-RfBRHqhPAA}{प्रमाणपत्र}}{अक्टूबर 2026}
-\fila{फाइनलिस्ट, Reto Callao Tech 2026}{, पेरू की कांग्रेस \drive{1hcyT9XxvSF03BhdMRCb-vInzagWpYaax}{प्रमाणपत्र}}{जुलाई 2026}
-\fila{Galactic Problem Solver, NASA Space Apps Challenge 2025}{ \drive{1L6f8nJNxbonqMQjJrEAU1bTJpitkozWK}{प्रमाणपत्र}}{अक्टूबर 2025}
+\fila{फाइनलिस्ट, Data League 2026}{, Universidad Nacional de Ingeniería}{दिसंबर 2026}
+\fila{फाइनलिस्ट, Jump Chile 2026}{, Pontificia Universidad Católica de Chile}{नवंबर 2026}
+\fila{प्रथम स्थान, NASA Space Apps Peru 2026}{, NASA}{\drivecert{1v3pJnYQ9tnZe4jGnVTnXzSLfXxreu0ho}{नवंबर 2026}}
+\fila{RobotiFest UCR 2026}{, Universidad de Costa Rica}{\drivecert{14MnNvg5qXX1Gv09NsxWyM-RfBRHqhPAA}{अक्टूबर 2026}}
+\fila{फाइनलिस्ट, Reto Callao Tech 2026}{, पेरू की कांग्रेस}{\drivecert{1hcyT9XxvSF03BhdMRCb-vInzagWpYaax}{जुलाई 2026}}
+\fila{Galactic Problem Solver, NASA Space Apps Challenge 2025}{, NASA}{\drivecert{1L6f8nJNxbonqMQjJrEAU1bTJpitkozWK}{अक्टूबर 2025}}
 
 \section{प्रमाणपत्र}
-\fila{PMBOK 8वें संस्करण पर आधारित प्रोजेक्ट मैनेजमेंट}{ (120 घंटे), Colegio de Ingenieros del Perú}{जून 2026}
-\fila{Bootcamp Azure AI Engineer Associate}{, \drive{1espyftaQvg0vTbdsh71b09twKuevoWCp}{Código Facilito}}{अक्टूबर 2025}
-\fila{GCP के साथ पहले कदम}{, \drive{1nTmGGSYyi2FGgwX4yGdCT7e2sV0motLq}{BigData Academy}}{अक्टूबर 2025}
-\fila{Python (Basic)}{, \enlace{https://www.hackerrank.com/certificates/aa11fee4baa6}{HackerRank}}{जुलाई 2025}
-\fila{Frontend Developer कोर्स}{, \drive{1zOzNvDpvkxeMtacAHGugJoCe-FCs3yoh}{Platzi}}{मार्च 2025}
-\fila{Git और GitHub कोर्स}{, \drive{14GA_x4JC2Oy0zmGpHhCO1kN5WkFsWlyj}{Platzi}}{मार्च 2025}
-\fila{वेब एप्लिकेशन पेनेट्रेशन टेस्टिंग}{, \drive{1BAD4gY2se3m6WoOLdiWo_G9wCvJLSjzK}{CTIC-UNI}}{दिसंबर 2024}
-\fila{SQL Server: डेटाबेस 2}{, \drive{1Z5vhgwJsjxU8184_8-qTCPXlyfjJEFkj}{CTIC-UNI}}{दिसंबर 2024}
+\fila{PMBOK 8वें संस्करण पर आधारित प्रोजेक्ट मैनेजमेंट}{, Colegio de Ingenieros del Perú}{जून 2026}
+\fila{Bootcamp Azure AI Engineer Associate}{, Código Facilito}{\drivecert{1espyftaQvg0vTbdsh71b09twKuevoWCp}{अक्टूबर 2025}}
+\fila{GCP के साथ पहले कदम}{, BigData Academy}{\drivecert{1nTmGGSYyi2FGgwX4yGdCT7e2sV0motLq}{अक्टूबर 2025}}
+\fila{Python (Basic)}{, HackerRank}{\cert{https://www.hackerrank.com/certificates/aa11fee4baa6}{जुलाई 2025}}
+\fila{Frontend Developer कोर्स}{, Platzi}{\drivecert{1zOzNvDpvkxeMtacAHGugJoCe-FCs3yoh}{मार्च 2025}}
+\fila{वेब एप्लिकेशन पेनेट्रेशन टेस्टिंग}{, CTIC-UNI}{\drivecert{1BAD4gY2se3m6WoOLdiWo_G9wCvJLSjzK}{दिसंबर 2024}}
 
 \end{document}
