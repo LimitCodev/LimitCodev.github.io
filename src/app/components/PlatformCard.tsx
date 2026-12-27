@@ -11,12 +11,11 @@ interface PlatformCardProps {
 
 export function PlatformCard({ platform, isDark, language }: PlatformCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const Card = platform.url ? 'a' : 'div'; // sin perfil público no hay enlace
 
   return (
-    <a
-      href={platform.url || undefined}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Card
+      {...(platform.url && { href: platform.url, target: '_blank', rel: 'noopener noreferrer' })}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={`block p-6 rounded-lg transition-all duration-300 ${
@@ -73,6 +72,6 @@ export function PlatformCard({ platform, isDark, language }: PlatformCardProps) 
         }`}
         style={{ backgroundColor: platform.color }}
       />
-    </a>
+    </Card>
   );
 }

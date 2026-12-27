@@ -43,6 +43,7 @@ const intro = localized(
   'Desarrollador de software: backend, datos e IA. Estudio Ingeniería de Sistemas en la Universidad Nacional del Callao, Perú.',
   'Software developer: backend, data and AI. I study Systems Engineering at Universidad Nacional del Callao, Peru.',
 );
+const skip = localized('Saltar al contenido', 'Skip to content');
 // Nombres propios: iguales en todos los idiomas.
 const featured = [['lsinstalled', 'lsinstalled'], ['proofstep', 'ProofStep'], ['lukia', 'LukIA'], ['bluetalk', 'BlueTalk'], ['detective-del-peru', 'Detective del Perú']];
 
@@ -76,6 +77,7 @@ export default function App() {
   const [text, setText] = useState(route.q);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const main = useRef<HTMLElement>(null);
   const firstHome = useRef(route.view === 'home'); // la entrada del logo se ve una sola vez
 
   const t = (key: string) => translations[language][key as keyof typeof translations.es] || key;
@@ -88,6 +90,7 @@ export default function App() {
     if (url !== location.pathname + location.search) history.pushState(null, '', url);
     firstHome.current = false;
     withTransition(() => show(next));
+    main.current?.focus({ preventScroll: true }); // el botón pulsado puede haber desaparecido: sin esto el foco vuelve al inicio
     window.scrollTo(0, 0);
   };
   const search = (query: string) => go(view === 'images' || view === 'allProjects' ? view : 'search', query);
@@ -149,7 +152,7 @@ export default function App() {
         <Download aria-hidden="true" className="hidden sm:block" />
         <span className="hidden sm:inline">{t('downloadCV')}</span>
         <span className="sm:hidden">CV</span>
-        <span className="opacity-70">{language.toUpperCase()}</span>
+        <span className="opacity-80">{language.toUpperCase()}</span>
       </a>
     </Button>
   );
@@ -169,6 +172,7 @@ export default function App() {
 
   return (
     <div className={`min-h-dvh flex flex-col ${isDark ? 'bg-[#202124]' : 'bg-white'}`}>
+      <a href="#contenido" onClick={(e) => { e.preventDefault(); main.current?.focus(); }} className={`sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:px-4 focus:py-2 focus:rounded-md focus:shadow-md ${isDark ? 'focus:bg-[#303134] text-white' : 'focus:bg-white text-black'}`}>{skip[language]}</a>
       <header className="flex flex-wrap lg:flex-nowrap items-center justify-between px-4 sm:px-6 py-4 gap-x-4 gap-y-3">
         {/* En celular y tableta el contenedor «desaparece» (contents): logo y botones van arriba y el buscador baja a su propia fila */}
         <div className="contents lg:flex items-center gap-6 flex-1 min-w-0">
@@ -251,7 +255,8 @@ export default function App() {
         </nav>
       )}
 
-      <main className="flex-1 flex flex-col">
+      <main id="contenido" ref={main} tabIndex={-1} className="flex-1 flex flex-col outline-none">
+        {view !== 'home' && <h1 className="sr-only">{[q, t(sections.find((s) => s.view === view)?.label ?? 'tabAll')].filter(Boolean).join(' - ')}</h1>}
         {view === 'home' && (
           <div className="flex-1 flex flex-col items-center justify-center px-4 pb-16">
             <h1 className="mb-7 text-center">

@@ -5,7 +5,8 @@ import react from '@vitejs/plugin-react'
 import { buildPages, homeLinks } from './paginas'
 import { projects } from './src/data/projects'
 
-const buildDate = new Date().toISOString().slice(0, 10)
+// AAAA-MM-DD en hora de Lima: en UTC, de noche ya es mañana
+const buildDate = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' })
 
 // https://vitejs.dev/config/
 export default defineConfig({

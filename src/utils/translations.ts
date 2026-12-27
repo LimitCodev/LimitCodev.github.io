@@ -40,7 +40,6 @@ export const translations = {
     // Coding Platforms
     codingPlatforms: 'Plataformas de Programación',
     platformsSubtitle: 'Plataformas donde practico y desarrollo habilidades',
-    progress: 'Progreso',
     
     // Academic Aspect
     previewHint: 'Pasa el mouse sobre un resultado para ver su vista previa',
@@ -116,7 +115,6 @@ export const translations = {
     // Coding Platforms
     codingPlatforms: 'Programming Platforms',
     platformsSubtitle: 'Platforms where I practice and develop skills',
-    progress: 'Progress',
     
     // Academic Aspect
     previewHint: 'Hover over a result to see its preview',
@@ -192,7 +190,6 @@ export const translations = {
     // Coding Platforms
     codingPlatforms: 'Plataformas de Programação',
     platformsSubtitle: 'Plataformas onde pratico e desenvolvo habilidades',
-    progress: 'Progresso',
     
     // Academic Aspect
     previewHint: 'Passe o mouse sobre um resultado para ver a prévia',
@@ -268,7 +265,6 @@ export const translations = {
     // Coding Platforms
     codingPlatforms: 'Programmierplattformen',
     platformsSubtitle: 'Plattformen, auf denen ich praktiziere und Fähigkeiten entwickle',
-    progress: 'Fortschritt',
     
     // Academic Aspect
     previewHint: 'Fahre mit der Maus über ein Ergebnis, um die Vorschau zu sehen',
@@ -344,7 +340,6 @@ export const translations = {
     // Coding Platforms
     codingPlatforms: 'Plateformes de Programmation',
     platformsSubtitle: 'Plateformes où je pratique et développe des compétences',
-    progress: 'Progression',
     
     // Academic Aspect
     previewHint: 'Survolez un résultat pour voir son aperçu',
@@ -420,7 +415,6 @@ export const translations = {
     // Coding Platforms
     codingPlatforms: 'Piattaforme di Programmazione',
     platformsSubtitle: 'Piattaforme dove pratico e sviluppo abilità',
-    progress: 'Progresso',
     
     // Academic Aspect
     previewHint: 'Passa il mouse su un risultato per vederne l’anteprima',
@@ -496,7 +490,6 @@ export const translations = {
     // Coding Platforms
     codingPlatforms: 'कोडिंग प्लेटफॉर्म',
     platformsSubtitle: 'प्लेटफॉर्म जहाँ मैं अभियास करता हूँ और कौशल विकसित करता हूँ',
-    progress: 'प्रगति',
     
     // Academic Aspect
     previewHint: 'पूर्वावलोकन देखने के लिए किसी परिणाम पर माउस ले जाएँ',
@@ -534,12 +527,6 @@ export const translations = {
 };
 
 export type Language = keyof typeof translations;
-export type TranslationKey = keyof typeof translations.es;
-
-export function getTranslation(lang: Language, key: TranslationKey): string {
-  return translations[lang][key] || translations.es[key];
-}
-
 // shortcut: pt, de, fr, it y hi muestran el inglés; agregar su traducción si se vuelven prioritarios
 export const localized = (es: string, en: string): Record<Language, string> => ({
   es, en, pt: en, de: en, fr: en, it: en, hi: en,

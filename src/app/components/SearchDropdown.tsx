@@ -92,6 +92,7 @@ export function SearchDropdown({ entries, query, active, isDark, t, onPick, onRe
       {entries.map((entry, index) => (
         <li
           key={`${entry.fromHistory}-${entry.text}`}
+          id={`sugerencia-${index}`}
           role="option"
           aria-selected={index === active}
           onMouseEnter={() => onHover(index)}

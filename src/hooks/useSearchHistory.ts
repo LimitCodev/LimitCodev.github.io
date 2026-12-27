@@ -1,57 +1,27 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const STORAGE_KEY = 'joosue_search_history';
 const MAX_HISTORY_ITEMS = 10;
 
+const read = (): string[] => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+    return Array.isArray(stored) ? stored.filter((item) => typeof item === 'string') : [];
+  } catch { return []; } // bloqueado o dañado: se empieza sin historial
+};
+
 export function useSearchHistory() {
-  const [history, setHistory] = useState<string[]>([]);
+  const [history, setHistory] = useState(read);
 
-  // Load history from localStorage on mount
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        setHistory(JSON.parse(stored));
-      }
-    } catch (error) {
-      console.error('Error loading search history:', error);
-    }
-  }, []);
-
-  // Save to localStorage whenever history changes
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-    } catch (error) {
-      console.error('Error saving search history:', error);
-    }
-  }, [history]);
-
-  const addToHistory = (query: string) => {
-    if (!query.trim()) return;
-
-    setHistory(prev => {
-      // Remove if exists
-      const filtered = prev.filter(item => item !== query);
-      // Add to beginning
-      const newHistory = [query, ...filtered];
-      // Limit to MAX_HISTORY_ITEMS
-      return newHistory.slice(0, MAX_HISTORY_ITEMS);
-    });
-  };
-
-  const removeFromHistory = (query: string) => {
-    setHistory(prev => prev.filter(item => item !== query));
-  };
-
-  const clearHistory = () => {
-    setHistory([]);
+  // Se guarda aquí y no en un efecto: al buscar desde la portada la barra se desmonta antes de que el efecto corra.
+  const save = (next: string[]) => {
+    setHistory(next);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* sin memoria */ }
   };
 
   return {
     history,
-    addToHistory,
-    removeFromHistory,
-    clearHistory,
+    addToHistory: (query: string) => { if (query.trim()) save([query, ...history.filter((item) => item !== query)].slice(0, MAX_HISTORY_ITEMS)); },
+    removeFromHistory: (query: string) => save(history.filter((item) => item !== query)),
   };
 }

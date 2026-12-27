@@ -17,6 +17,13 @@ const LOGO_FONT = readFileSync(new URL('./src/styles/fonts.css', import.meta.url
 const LOGO = [['J', '#4285f4'], ['o', '#ea4335'], ['o', '#fbbc04'], ['s', '#4285f4'], ['u', '#34a853'], ['e', '#ea4335']]
   .map(([letter, color]) => `<span style="color:${color}">${letter}</span>`).join('');
 
+// Ancho y alto de una captura, leídos de su cabecera (WebP con pérdida): sin ellos el texto salta al cargar la imagen.
+const imageSize = (image: string) => {
+  const b = readFileSync(new URL(`./public${image}`, import.meta.url));
+  if (b.toString('latin1', 12, 16) !== 'VP8 ') throw new Error(`${image}: se esperaba un WebP simple con pérdida`);
+  return `width="${b.readUInt16LE(26) & 0x3fff}" height="${b.readUInt16LE(28) & 0x3fff}"`;
+};
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Frases enteras mientras quepan: Google recorta lo que sobra, pero un texto cortado a media frase se lee peor.
 const summary = (s: string) => {
@@ -88,7 +95,7 @@ export function buildPages(projects: Project[], date: string) {
         source: page(lang, `${p.id}/`, p.title[lang], p.description[lang], p.image ?? '/og-image.png',
           `${p.brand ? `<img class="logo" src="${p.brand.logo}" alt="">\n` : ''}<h1>${esc(p.title[lang])}</h1>
 <p>${esc(displayYear(p.year, lang))} · ${NAME}</p>
-${p.image ? `<img src="${p.image}" alt="${esc(p.title[lang])}">\n` : ''}<p>${esc(p.description[lang])}</p>
+${p.image ? `<img src="${p.image}" ${imageSize(p.image)} alt="${esc(p.title[lang])}">\n` : ''}<p>${esc(p.description[lang])}</p>
 <p class="links">${links.map(([label, href]) => `<a href="${esc(href)}">${label}</a>`).join('')}</p>
 <p><a href="${t.base}">${t.all}</a></p>`,
           { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title[lang], description: p.description[lang], url: `${SITE}${t.base}${p.id}/`, inLanguage: lang, sameAs: links.map(([, href]) => href), contributor: author }, p.brand),

@@ -95,6 +95,7 @@ export function SearchBar({ large = false, value, onChange, onSearch, onImages, 
             aria-label={t('search')}
             aria-expanded={open && entries.length > 0}
             aria-controls="sugerencias"
+            aria-activedescendant={open && keys.active >= 0 ? `sugerencia-${keys.active}` : undefined}
             aria-autocomplete="list"
             placeholder={t('search')}
             className={`flex-1 min-w-0 bg-transparent outline-none text-base ${large ? '' : 'sm:text-sm'} ${isDark ? 'text-white' : 'text-black'}`}

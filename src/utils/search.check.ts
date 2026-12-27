@@ -5,6 +5,8 @@ import { parseRoute, routeUrl } from './route.ts';
 assert.ok(matches('hackaton', 'NASA hackathon'));
 assert.ok(matches('Hackatón nasa', 'nasa HACKATHON 2026'));
 assert.ok(!matches('rust python', 'solo python'));
+assert.ok(matches('ia', 'Modelo de IA') && !matches('ia', 'una categoría'));
+assert.ok(matches('sql', 'MySQL') && matches('c++', 'C++ y Rust'));
 assert.ok(dateKey('2026-11') > dateKey('2026-07-01'));
 assert.ok(dateKey('2026') > dateKey('2025-12'));
 assert.equal(dateKey(undefined), -1);

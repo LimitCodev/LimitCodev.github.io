@@ -56,14 +56,13 @@ export function AllProjectsView({ isDark, language, t, query, onSearch }: AllPro
                     style={{ backgroundColor: project.brand.tile }}
                   />
                 )}
-                <a
-                  href={project.link || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`text-2xl ${isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]'} hover:underline cursor-pointer block mb-2`}
-                >
-                  {project.title[language]}
-                </a>
+                <h3 className="text-2xl mb-2">
+                  {project.link ? (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" className={`${isDark ? 'text-[#8ab4f8]' : 'text-[#1a0dab]'} hover:underline`}>
+                      {project.title[language]}
+                    </a>
+                  ) : project.title[language]}
+                </h3>
                 
                 <div className={`text-sm mb-3 ${isDark ? 'text-[#9aa0a6]' : 'text-gray-600'}`}>
                   {displayYear(project.year, language)}

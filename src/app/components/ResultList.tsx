@@ -54,17 +54,19 @@ export function ResultList({ items, isDark, language, t, sortable = true, header
                   <div className={`text-sm mb-1 break-all ${muted}`}>{urlLabel(item.url, language)}</div>
 
                   <div className="flex items-start gap-2">
-                    {item.href ? (
-                      <a href={item.href} target="_blank" rel="noopener noreferrer" className={`${titleClass} hover:underline`}>
-                        {title}
-                      </a>
-                    ) : internal ? (
-                      <button type="button" onClick={() => onOpenAspect!(item.aspect!)} className={`${titleClass} text-left hover:underline`}>
-                        {title}
-                      </button>
-                    ) : (
-                      <span className={titleClass}>{title}</span>
-                    )}
+                    <h2>
+                      {item.href ? (
+                        <a href={item.href} target="_blank" rel="noopener noreferrer" className={`${titleClass} hover:underline`}>
+                          {title}
+                        </a>
+                      ) : internal ? (
+                        <button type="button" onClick={() => onOpenAspect!(item.aspect!)} className={`${titleClass} text-left hover:underline`}>
+                          {title}
+                        </button>
+                      ) : (
+                        <span className={titleClass}>{title}</span>
+                      )}
+                    </h2>
                     <button
                       type="button"
                       onClick={() => {
