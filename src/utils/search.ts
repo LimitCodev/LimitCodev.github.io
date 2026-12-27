@@ -5,18 +5,18 @@ export const normalize = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/th/g, 't');
 
 // Cada palabra de la búsqueda debe aparecer en el texto (como un buscador). Las de 1 o 2 letras, al inicio de una
-// palabra: si no, «ia» saldría en «categoría» y «r» en todo.
+// palabra: si no, «ia» saldría en «categoría» y «r» en todo. «lang:rust year:2026» equivale a «rust 2026».
 export const matches = (query: string, text: string) => {
   const haystack = normalize(text);
   const words = haystack.split(/[^\p{L}\p{N}+#]+/u);
-  return normalize(query).split(/\s+/).filter(Boolean).every((word) =>
+  return normalize(query).replace(/(^|\s)(lang|year):/g, '$1').split(/\s+/).filter(Boolean).every((word) =>
     word.length < 3 ? words.some((w) => w.startsWith(word)) : haystack.includes(word));
 };
 
 const yearMonth = (year?: string) => year?.match(/(\d{4})(?:-(\d{2}))?/);
 
 // Clave numérica para ordenar por fecha (más reciente primero). Sin fecha va al final.
-// ponytail: solo entiende AAAA y AAAA-MM; si aparecen otros formatos, normalizar los datos.
+// Límite: solo entiende AAAA y AAAA-MM; si aparecen otros formatos, normalizar los datos.
 export const dateKey = (year?: string) => {
   const m = yearMonth(year);
   return m ? Number(m[1]) * 100 + Number(m[2] ?? 0) : -1;
