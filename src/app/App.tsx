@@ -19,7 +19,7 @@ import { searchIndex, searchText } from '../data/searchIndex';
 import { localized, translations, type Language } from '../utils/translations';
 import { matches } from '../utils/search';
 import { parseRoute, routeUrl, type Route, type View } from '../utils/route';
-import profileImage from 'figma:asset/c1f52a07183fdaaac638e216ecaf6b93647b3084.png';
+import profileImage from '@/assets/perfil.png';
 
 declare const __BUILD_DATE__: string; // la define vite.config.ts
 

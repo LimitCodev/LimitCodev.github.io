@@ -70,7 +70,7 @@ export const projects: Project[] = [
   {
     id: "detective-del-peru",
     title: localized("Detective del Perú - NASA Space Apps Challenge 2026", "Detective del Perú - NASA Space Apps Challenge 2026"),
-    description: localized("Tendencias climáticas por departamento del Perú con datos satelitales de la NASA: pruebas de Mann-Kendall y pendiente de Sen con corrección de Benjamini-Hochberg, API de solo lectura en Rust (Axum) y procesamiento en Python con NASA POWER y GPM IMERG. Nominado por la sede local para la evaluación global (Global Nominee).", "Climate trends for each region of Peru from NASA satellite data: Mann-Kendall tests and Sen's slope with Benjamini-Hochberg correction, a read-only Rust (Axum) API and Python processing with NASA POWER and GPM IMERG. Nominated by the local event for global judging (Global Nominee)."),
+    description: localized("Tendencias climáticas por departamento del Perú con datos satelitales de la NASA: pruebas de Mann-Kendall y pendiente de Sen con corrección de Benjamini-Hochberg, API de solo lectura en Rust (Axum) y procesamiento en Python con NASA POWER y GPM IMERG. Primer lugar en la sede Lima (compartido) y Global Nominee: pasó a la evaluación global de la NASA.", "Climate trends for each region of Peru from NASA satellite data: Mann-Kendall tests and Sen's slope with Benjamini-Hochberg correction, a read-only Rust (Axum) API and Python processing with NASA POWER and GPM IMERG. First place at the Lima local event (shared) and Global Nominee: it advanced to NASA's global judging."),
     aspect: "cientifico",
     link: "https://github.com/unac-team-challenges/nasa-challenge-frontend",
     demo: "https://detective-peru.vercel.app",

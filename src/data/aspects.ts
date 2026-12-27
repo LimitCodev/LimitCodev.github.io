@@ -96,7 +96,7 @@ export const coderItems: ResultItem[] = [
     title: localized("Datos e Inteligencia Artificial", "Data and Artificial Intelligence"),
     url: skills,
     tags: "ia ai machine learning datos data bases de datos databases",
-    description: localized("PostgreSQL (pgvector), MySQL, TiDB, pandas, LightGBM, YOLO, LLM, RAG, Power BI.", "PostgreSQL (pgvector), MySQL, TiDB, pandas, LightGBM, YOLO, LLM, RAG, Power BI."),
+    description: localized("PostgreSQL (pgvector), MySQL, TiDB, DBeaver, pandas, NumPy, scikit-learn, LightGBM, XGBoost, PyTorch, YOLO, LLM, RAG, MCP, Power BI.", "PostgreSQL (pgvector), MySQL, TiDB, DBeaver, pandas, NumPy, scikit-learn, LightGBM, XGBoost, PyTorch, YOLO, LLM, RAG, MCP, Power BI."),
   },
   {
     title: localized("Nube y DevOps", "Cloud and DevOps"),
@@ -105,10 +105,16 @@ export const coderItems: ResultItem[] = [
     description: localized("AWS (Lambda, ECS, S3, Bedrock), Terraform, GitHub Actions, Podman, Docker, Vercel, Azure, GCP.", "AWS (Lambda, ECS, S3, Bedrock), Terraform, GitHub Actions, Podman, Docker, Vercel, Azure, GCP."),
   },
   {
-    title: localized("Calidad y Entorno", "Quality and Tooling"),
+    title: localized("Pruebas y Herramientas", "Testing and Tools"),
     url: skills,
     tags: "pruebas tests testing herramientas tools linux",
-    description: localized("pytest, Vitest, Playwright, Arch Linux, Neovim, lazygit, Bruno, Claude Code, herdr.", "pytest, Vitest, Playwright, Arch Linux, Neovim, lazygit, Bruno, Claude Code, herdr."),
+    description: localized("pytest, Vitest, Playwright, Bruno (API), k6 (carga), AWS SAM (nube en local), Vim, Neovim, tmux, Git, GitHub CLI, lazygit, lazydocker, LaTeX.", "pytest, Vitest, Playwright, Bruno (API), k6 (load), AWS SAM (local cloud), Vim, Neovim, tmux, Git, GitHub CLI, lazygit, lazydocker, LaTeX."),
+  },
+  {
+    title: localized("Linux, Redes y Seguridad", "Linux, Networking and Security"),
+    url: skills,
+    tags: "cifrado encryption vpn redes networks ciberseguridad cybersecurity contenedores",
+    description: localized("Arch Linux, contenedores rootless, AppArmor, LUKS, Tailscale (VPN), Wireshark, Nmap.", "Arch Linux, rootless containers, AppArmor, LUKS, Tailscale (VPN), Wireshark, Nmap."),
   },
   {
     title: localized("IoT y Sistemas Embebidos", "IoT and Embedded Systems"),
@@ -194,14 +200,14 @@ export const academicoItems: ResultItem[] = [
     description: localized("Certificado por participar con BlueTalk en la categoría Proyectos abiertos (19 al 23 de octubre de 2026).", "Certificate for taking part with BlueTalk in the Open Projects category (19 to 23 October 2026)."),
   },
   {
-    title: localized("Logro - Global Nominee (NASA Space Apps Challenge 2026)", "Achievement - Global Nominee (NASA Space Apps Challenge 2026)"),
+    title: localized("Logro - 1.er lugar en Lima y Global Nominee (NASA Space Apps Challenge 2026)", "Achievement - 1st place in Lima and Global Nominee (NASA Space Apps Challenge 2026)"),
     url: "spaceappschallenge.org",
-    href: "https://www.spaceappschallenge.org/",
+    href: "https://www.spaceappschallenge.org/2026/find-a-team/deletephp/",
     demo: "https://detective-peru.vercel.app",
     image: "/previews/detective.webp",
     year: "2026-11",
     tags: "logros achievements hackathon hackaton nasa detective",
-    description: localized("Detective del Perú fue nominado por la sede de la Universidad Continental para la evaluación global. Con certificado Galactic Problem Solver.", "Detective del Perú was nominated by the Universidad Continental local event for global judging. With a Galactic Problem Solver certificate."),
+    description: localized("Con Detective del Perú (equipo DeletePHP): primer lugar en la sede Lima, compartido con OrbitaFire, y pase a la evaluación global de la NASA. Con certificado Galactic Problem Solver.", "With Detective del Perú (team DeletePHP): first place at the Lima local event, shared with OrbitaFire, and selected for NASA's global judging. With a Galactic Problem Solver certificate."),
   },
   {
     title: localized("Logro - Finalista de Data League 2026", "Achievement - Finalist, Data League 2026"),

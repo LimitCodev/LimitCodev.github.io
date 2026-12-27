@@ -32,8 +32,6 @@ export default defineConfig({
     alias: {
       // Alias para simplificar rutas
       '@': path.resolve(__dirname, './src'),
-      // Alias necesario para que las imágenes de Figma carguen correctamente
-      'figma:asset': path.resolve(__dirname, './src/assets'),
     },
   },
 })

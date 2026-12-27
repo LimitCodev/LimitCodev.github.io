@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 import { localized, type Language } from '../../utils/translations';
-import profileImage from 'figma:asset/c1f52a07183fdaaac638e216ecaf6b93647b3084.png';
+import profileImage from '@/assets/perfil.png';
 
 const about = localized(
   'Estudiante de Ingeniería de Sistemas y desarrollador de software: backend, datos e IA. CTO de BlueTalk, una app de comunicación para niñas y niños con autismo.',
   'Systems Engineering student and software developer: backend, data and AI. CTO of BlueTalk, a communication app for autistic children.',
 );
 const awards = localized(
-  'Finalista de Data League, Jump Chile y Reto Callao Tech; Global Nominee de NASA Space Apps (2026)',
-  'Finalist at Data League, Jump Chile and Reto Callao Tech; NASA Space Apps Global Nominee (2026)',
+  'Finalista de Data League, Jump Chile y Reto Callao Tech; 1.er lugar en Lima y Global Nominee de NASA Space Apps (2026)',
+  'Finalist at Data League, Jump Chile and Reto Callao Tech; 1st place in Lima and Global Nominee at NASA Space Apps (2026)',
 );
 const profiles = [
   ['GitHub', 'https://github.com/LimitCodev'],
